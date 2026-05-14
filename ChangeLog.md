@@ -1,6 +1,6 @@
 ### 5.2.7 (TBD)
 - Add depth guard to DicomReader to prevent unbounded SQ recursion (#2114)
-
+- new encapsulated pixeldata is now always stored correctly as OB (#2117)
 
 ### 5.2.6 (2026-03-30)
 - Fix FrameGeometry initialization to handle empty position and orientation arrays (#2067)
