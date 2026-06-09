@@ -1,4 +1,5 @@
-### 5.2.7 (TBD)
+### 6.0.0-alpha1 (TBD)
+- Observe per-connection RunningDicomService task exception in DicomServer to prevent UnobservedTaskException leaks on malformed PDUs
 - Add depth guard to DicomReader to prevent unbounded SQ recursion (#2114)
 - new encapsulated pixeldata is now always stored correctly as OB (#2117)
 - breaking change: DicomPixelData.Create(dataset, bool) is split up to DicomPixelData.CreateNew(dataset) and DicomPixelData.CreateFromDataset(dataset)
