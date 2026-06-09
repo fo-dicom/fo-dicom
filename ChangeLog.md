@@ -1,5 +1,5 @@
 ### 6.0.0-alpha1 (TBD)
-- Observe per-connection RunningDicomService task exception in DicomServer to prevent UnobservedTaskException leaks on malformed PDUs (#2148)
+- Fix RawPDU.ToString throwing FormatException on .NET 8 by casting the RawPduType enum to its underlying byte before applying the `X2` format spec
 - Add depth guard to DicomReader to prevent unbounded SQ recursion (#2114)
 - new encapsulated pixeldata is now always stored correctly as OB (#2117)
 - breaking change: DicomPixelData.Create(dataset, bool) is split up to DicomPixelData.CreateNew(dataset) and DicomPixelData.CreateFromDataset(dataset)
