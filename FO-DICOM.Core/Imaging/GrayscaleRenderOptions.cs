@@ -44,12 +44,12 @@ namespace FellowOakDicom.Imaging
         /// <summary>
         /// Pixel data rescale slope
         /// </summary>
-        public double RescaleSlope { get; private set; }
+        public decimal RescaleSlope { get; private set; }
 
         /// <summary>
         /// Pixel data rescale interception
         /// </summary>
-        public double RescaleIntercept { get; private set; }
+        public decimal RescaleIntercept { get; private set; }
 
         /// <summary>
         /// VOI LUT function (LINEAR or SEGMOID)
@@ -69,14 +69,15 @@ namespace FellowOakDicom.Imaging
         /// <summary>
         /// Window width
         /// </summary>
-        public double WindowWidth { get; set; }
+        public decimal WindowWidth { get; set; }
 
         /// <summary>
         /// Window center
         /// </summary>
-        public double WindowCenter { get; set; }
+        public decimal WindowCenter { get; set; }
 
         private bool _useVOILUT = false;
+
         /// <summary>
         /// Use VOI LUT if available
         /// </summary>
@@ -188,8 +189,8 @@ namespace FellowOakDicom.Imaging
         /// <returns>Grayscale render options based on window level data.</returns>
         public static GrayscaleRenderOptions FromWindowLevel(DicomDataset dataset, int frame = 0)
         {
-            if (!dataset.TryGetValue(DicomTag.WindowWidth, 0, out double windowWidth) ||
-                !dataset.TryGetValue(DicomTag.WindowCenter, 0, out double windowCenter))
+            if (!dataset.TryGetValue(DicomTag.WindowWidth, 0, out decimal windowWidth) ||
+                !dataset.TryGetValue(DicomTag.WindowCenter, 0, out decimal windowCenter))
             {
                 return null;
             }
@@ -205,7 +206,7 @@ namespace FellowOakDicom.Imaging
             }
 
             // #1905 LINEAR function requires a windowWidth of >= 1. So if windowWidth is lower, then LINEAR_EXACT has to be applied
-            if (windowWidth < 1.0 && voiLutFunction == "LINEAR")
+            if (windowWidth < 1m && voiLutFunction == "LINEAR")
             {
                 voiLutFunction = "LINEAR_EXACT";
             }
@@ -239,8 +240,8 @@ namespace FellowOakDicom.Imaging
                 return null;
             }
 
-            if (!functional.TryGetValue(DicomTag.WindowWidth, 0, out double windowWidth) ||
-                !functional.TryGetValue(DicomTag.WindowCenter, 0, out double windowCenter))
+            if (!functional.TryGetValue(DicomTag.WindowWidth, 0, out decimal windowWidth) ||
+                !functional.TryGetValue(DicomTag.WindowCenter, 0, out decimal windowCenter))
             {
                 return null;
             }
@@ -253,7 +254,7 @@ namespace FellowOakDicom.Imaging
             }
 
             // #1905 LINEAR function requires a windowWidth of >= 1. So if windowWidth is lower, then LINEAR_EXACT has to be applied
-            if (windowWidth < 1.0 && voiLutFunction == "LINEAR")
+            if (windowWidth < 1m && voiLutFunction == "LINEAR")
             {
                 voiLutFunction = "LINEAR_EXACT";
             }
@@ -299,7 +300,7 @@ namespace FellowOakDicom.Imaging
             }
 
             options.WindowWidth = Math.Abs(largeValue - smallValue);
-            options.WindowCenter = (largeValue + smallValue) / 2.0;
+            options.WindowCenter = (largeValue + smallValue) / 2m;
 
             options.VOILUTFunction = dataset.GetSingleValueOrDefault(DicomTag.VOILUTFunction, "LINEAR");
             options.ColorMap = GetColorMap(dataset);
@@ -327,8 +328,8 @@ namespace FellowOakDicom.Imaging
                 options.WindowWidth = 1;
                 options.WindowCenter = 1;
                 options.VOILUTFunction = "LINEAR";
-                options.RescaleSlope = 1.0;
-                options.RescaleIntercept = 0.0;
+                options.RescaleSlope = decimal.One;
+                options.RescaleIntercept = decimal.Zero;
             }
             else
             {
@@ -339,11 +340,11 @@ namespace FellowOakDicom.Imaging
                 var pixels = transcoder.DecodePixelData(dataset, 0);
                 var range = pixels.GetMinMax(padding);
 
-                if (range.Minimum < bits.MinimumValue || range.Minimum == double.MaxValue)
+                if (range.Minimum < bits.MinimumValue || range.Minimum == decimal.MaxValue)
                 {
                     range.Minimum = bits.MinimumValue;
                 }
-                if (range.Maximum > bits.MaximumValue || range.Maximum == double.MinValue)
+                if (range.Maximum > bits.MaximumValue || range.Maximum == decimal.MinValue)
                 {
                     range.Maximum = bits.MaximumValue;
                 }
@@ -353,7 +354,7 @@ namespace FellowOakDicom.Imaging
                 var (min, max) = options.GetModalityOutputRange(range.Minimum, range.Maximum);
 
                 options.WindowWidth = Math.Max(1, Math.Abs(max - min));
-                options.WindowCenter = (max + min) / 2.0;
+                options.WindowCenter = (max + min) / 2m;
 
                 options.VOILUTFunction = dataset.GetSingleValueOrDefault(DicomTag.VOILUTFunction, "LINEAR");
             }
@@ -390,7 +391,7 @@ namespace FellowOakDicom.Imaging
             }
 
             options.WindowWidth = Math.Abs(max - min);
-            options.WindowCenter = (max + min) / 2.0;
+            options.WindowCenter = (max + min) / 2m;
 
             options.VOILUTFunction = dataset.GetSingleValueOrDefault(DicomTag.VOILUTFunction, "LINEAR");
             options.ColorMap = GetColorMap(dataset);
@@ -512,7 +513,7 @@ namespace FellowOakDicom.Imaging
                        : ColorTable.Monochrome2;
         }
 
-        public static GrayscaleRenderOptions CreateLinearOption(BitDepth bits, double minValue, double maxValue)
+        public static GrayscaleRenderOptions CreateLinearOption(BitDepth bits, decimal minValue, decimal maxValue)
             => new GrayscaleRenderOptions(bits)
             {
                 WindowWidth = maxValue - minValue,
