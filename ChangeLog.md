@@ -1,4 +1,5 @@
 ### 5.2.7 (TBD)
+- Update fo-dicom.Imaging.ImageSharp to ImageSharp 4.1.3 and add its assembly-scoped Six Labors Community build-time license.
 - Bound the inflated size of a deflated dataset in DicomReader to prevent memory exhaustion from a crafted Deflated Explicit VR Little Endian file; the limit is configurable through `DicomFile.MaxInflatedDatasetLength` and defaults to 512 MiB  (#2166)
 - Fix RawPDU.ToString throwing FormatException on .NET 8+ (Enum.TryFormat now rejects multi-character format specs like `X2`) by casting the enum to its underlying byte (#2146)
 - Add depth guard to DicomReader to prevent unbounded SQ recursion (#2114)
