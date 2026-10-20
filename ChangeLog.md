@@ -4,7 +4,10 @@
 - new encapsulated pixeldata is now always stored correctly as OB (#2117)
 - breaking change: DicomPixelData.Create(dataset, bool) is split up to DicomPixelData.CreateNew(dataset) and DicomPixelData.CreateFromDataset(dataset)
 - Release resource and semaphore if creating a SCP failes (#2116)
-- Fix `ByteBufferByteSource.GetBytes` copying too many bytes and advancing `Position` too far when a read spans more than one buffer, and reject an output buffer too small for `count` bytes at `index` before reading
+- more performant logging via generated logger methods (#2130)
+- DicomCodeValue now also handles LongCodeValue and UrnCodeValue correctly (#2125)
+- Remove weak TLS version from default implementation (#2127)
+- Fix `ByteBufferByteSource.GetBytes` copying too many bytes and advancing `Position` too far when a read spans more than one buffer, and reject an output buffer too small for `count` bytes at `index` before reading (#2200)
 
 ### 5.2.6 (2026-03-30)
 - Fix FrameGeometry initialization to handle empty position and orientation arrays (#2067)
