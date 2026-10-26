@@ -4,6 +4,7 @@
 
 using FellowOakDicom.IO;
 using System;
+using System.Linq;
 
 namespace FellowOakDicom.Imaging.LUT
 {
@@ -55,11 +56,10 @@ namespace FellowOakDicom.Imaging.LUT
 
         public bool IsValid => false; //always recalculate
 
+        // LUT Data need not be monotonically increasing, so the output range spans all entries rather than the first and last.
+        public double MinimumOutputValue => _LUTDataArray.Take(_nrOfEntries).Min();
 
-        // The LUT is not necessarily monotonic (e.g. inverted DSA LUTs), so the range is taken over all entries, not the first/last one.
-        public double MinimumOutputValue => _minimumOutputValue;
-
-        public double MaximumOutputValue => _maximumOutputValue;
+        public double MaximumOutputValue => _LUTDataArray.Take(_nrOfEntries).Max();
 
         public int NumberOfBitsPerEntry => _nrOfBitsPerEntry;
 
