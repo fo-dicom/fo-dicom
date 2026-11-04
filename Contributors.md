@@ -103,3 +103,4 @@
 * [Abraham Tehrani](https://github.com/atehrani-statrad)
 * [David Dashti](https://github.com/Dashtid)
 * [Metehan Akdağ](https://github.com/mthnakdag)
+* [Alexey Marinyak](https://github.com/amarinyak)
