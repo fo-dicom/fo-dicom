@@ -26,6 +26,7 @@
 
   <ItemGroup>
     <PackageReference Include="SixLabors.ImageSharp" Version="4.1.3" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.2.1" />
   </ItemGroup>
 
   <ItemGroup>
@@ -37,7 +38,7 @@
       <Pack>True</Pack>
       <PackagePath></PackagePath>
     </None>
-    <None Include="..\..\READMENuget.md" Pack="true" PackagePath="\"/>
+    <None Include="..\..\READMENuget.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 
 </Project>
