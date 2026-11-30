@@ -41,7 +41,7 @@ namespace FellowOakDicom.Tests.Imaging.Codec
         [FactWithCodec]
         public void ChangeTransferSyntax_FileFromRLELosslessToJPEGProcess2_4()
         {
-            var file = DicomFile.Open(TestData.Resolve("10200904.dcm"));
+            var file = DicomFile.Open(TestData.Resolve("4579ce94.dcm"));
             var exception =
                 Record.Exception(
                     () =>
@@ -52,7 +52,7 @@ namespace FellowOakDicom.Tests.Imaging.Codec
         [FactWithCodec]
         public void ChangeTransferSyntax_FileFromRLELosslessToJPEGProcess2_4_WithParameters()
         {
-            var file = DicomFile.Open(TestData.Resolve("10200904.dcm"));
+            var file = DicomFile.Open(TestData.Resolve("4579ce94.dcm"));
             var exception =
                 Record.Exception(
                     () =>
