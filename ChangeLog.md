@@ -1,4 +1,5 @@
 ### 6.0.0-alpha1 (TBD)
+- Bound the inflated size of a deflated dataset in DicomReader to prevent memory exhaustion from a crafted Deflated Explicit VR Little Endian file; the limit is configurable through `DicomFile.MaxInflatedDatasetLength` and defaults to 512 MiB (#2166)
 - Update fo-dicom.Imaging.ImageSharp to ImageSharp 4.1.3 and add its assembly-scoped Six Labors Community build-time license.
 - breaking change: remove obsolete classes and methods (#2124)
 - Observe per-connection RunningDicomService task exception in DicomServer to prevent UnobservedTaskException leaks on malformed PDUs (#2149)
