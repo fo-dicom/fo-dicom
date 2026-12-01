@@ -1,4 +1,5 @@
 ### 6.0.0-alpha1 (TBD)
+- Fix rendering of non-monotonic and inverted VOI/Modality LUTs (e.g. XA DSA rendered completely white), signed VOI LUT first mapped value, VOI LUT applied while UseVOILUT is disabled, and XA/XRF window derived from the Modality LUT (#2218)
 - Bound the inflated size of a deflated dataset in DicomReader to prevent memory exhaustion from a crafted Deflated Explicit VR Little Endian file; the limit is configurable through `DicomFile.MaxInflatedDatasetLength` and defaults to 512 MiB (#2166)
 - Update fo-dicom.Imaging.ImageSharp to ImageSharp 4.1.3 and add its assembly-scoped Six Labors Community build-time license.
 - breaking change: remove obsolete classes and methods (#2124)
