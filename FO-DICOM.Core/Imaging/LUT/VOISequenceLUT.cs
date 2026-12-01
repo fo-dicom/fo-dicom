@@ -20,6 +20,12 @@ namespace FellowOakDicom.Imaging.LUT
 
         private int[] _LUTDataArray;
 
+        private bool _signedInput;
+
+        private int _minimumOutputValue;
+
+        private int _maximumOutputValue;
+
         #region Public Constructors
 
         /// <summary>
@@ -27,8 +33,19 @@ namespace FellowOakDicom.Imaging.LUT
         /// </summary>
         /// <param name="options">Render options</param>
         public VOISequenceLUT(DicomDataset voiLUTSequenceItem)
+            : this(voiLUTSequenceItem, false)
+        {
+        }
+
+        /// <summary>
+        /// Initialize new instance of <see cref="VOISequenceLUT"/> using the specified VOI LUT Descriptor and Data
+        /// </summary>
+        /// <param name="voiLUTSequenceItem">VOI LUT Sequence item</param>
+        /// <param name="signedInput">True if the input of the VOI LUT (output of the modality transform) can be negative</param>
+        public VOISequenceLUT(DicomDataset voiLUTSequenceItem, bool signedInput)
         {
             _voiLUTItem = voiLUTSequenceItem;
+            _signedInput = signedInput;
             Recalculate();
         }
 
@@ -39,9 +56,10 @@ namespace FellowOakDicom.Imaging.LUT
         public bool IsValid => false; //always recalculate
 
 
-        public double MinimumOutputValue => _LUTDataArray[0];
+        // The LUT is not necessarily monotonic (e.g. inverted DSA LUTs), so the range is taken over all entries, not the first/last one.
+        public double MinimumOutputValue => _minimumOutputValue;
 
-        public double MaximumOutputValue => _LUTDataArray[_nrOfEntries - 1];
+        public double MaximumOutputValue => _maximumOutputValue;
 
         public int NumberOfBitsPerEntry => _nrOfBitsPerEntry;
 
@@ -103,6 +121,14 @@ namespace FellowOakDicom.Imaging.LUT
             {
                 throw new DicomImagingException($"Number of entries in VOI LUT Sequence do not match");
             }
+
+            _minimumOutputValue = int.MaxValue;
+            _maximumOutputValue = int.MinValue;
+            for (int i = 0; i < _nrOfEntries; i++)
+            {
+                _minimumOutputValue = Math.Min(_minimumOutputValue, _LUTDataArray[i]);
+                _maximumOutputValue = Math.Max(_maximumOutputValue, _LUTDataArray[i]);
+            }
         }
 
         #endregion
@@ -125,6 +151,11 @@ namespace FellowOakDicom.Imaging.LUT
                 _nrOfEntries = LUTDescriptor.Get<int>(0);
                 _firstInputValue = LUTDescriptor.Get<int>(1);
                 _nrOfBitsPerEntry = LUTDescriptor.Get<int>(2);
+                // PS3.3 C.11.2.1.1: if the LUT input is signed, the first mapped value is SS even when encoded as US (e.g. 0xF800 = -2048).
+                if (_signedInput && _firstInputValue > short.MaxValue)
+                {
+                    _firstInputValue -= 1 << 16;
+                }
             }
             // according to DICOM Standard Section C.11.2.1.1
             if (_nrOfEntries == 0)

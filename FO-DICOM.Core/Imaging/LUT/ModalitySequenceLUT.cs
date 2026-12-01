@@ -27,6 +27,10 @@ namespace FellowOakDicom.Imaging.LUT
 
         private bool _signed;
 
+        private int _minimumOutputValue;
+
+        private int _maximumOutputValue;
+
         #endregion
 
         #region Public Constructors
@@ -48,9 +52,10 @@ namespace FellowOakDicom.Imaging.LUT
 
         public bool IsValid => false; //always recalculate
 
-        public double MinimumOutputValue => _LUTDataArray[0];
+        // The LUT is not necessarily monotonic, so the range is taken over all entries, not the first/last one.
+        public double MinimumOutputValue => _minimumOutputValue;
 
-        public double MaximumOutputValue => _LUTDataArray[_nrOfEntries - 1];
+        public double MaximumOutputValue => _maximumOutputValue;
 
         public double this[double value]
         {
@@ -98,6 +103,15 @@ namespace FellowOakDicom.Imaging.LUT
                     _LUTDataArray = ConvertAll(ByteConverter.ToArray<short>(LUTData.Buffer), x => (int)x);
                     break;
                 }
+            }
+
+            int count = Math.Min(_nrOfEntries, _LUTDataArray.Length);
+            _minimumOutputValue = int.MaxValue;
+            _maximumOutputValue = int.MinValue;
+            for (int i = 0; i < count; i++)
+            {
+                _minimumOutputValue = Math.Min(_minimumOutputValue, _LUTDataArray[i]);
+                _maximumOutputValue = Math.Max(_maximumOutputValue, _LUTDataArray[i]);
             }
         }
 
