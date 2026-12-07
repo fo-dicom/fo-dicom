@@ -37,6 +37,24 @@ namespace FellowOakDicom.Tests
         ///A test for DicomPersonName Constructor
         ///</summary>
         [Fact]
+        public void PersonNameConstructorTest()
+        {
+            var target = new PersonName("Last", "First", "Middle", "Prefix", "Suffix");
+            Assert.Equal("Last^First^Middle^Prefix^Suffix", target.StringValue);
+            target = new PersonName("Last", "First", "Middle", "", "");
+            Assert.Equal("Last^First^Middle", target.StringValue);
+            target = new PersonName( "Last", "First", null, "");
+            Assert.Equal("Last^First", target.StringValue);
+            target = new PersonName("Last", "First", "", null, "Suffix");
+            Assert.Equal("Last^First^^^Suffix", target.StringValue);
+            target = new PersonName( "", "", "", null, null);
+            Assert.Equal("", target.StringValue);
+        }
+
+        /// <summary>
+        ///A test for DicomPersonName Constructor
+        ///</summary>
+        [Fact]
         public void DicomPersonNameConstructorTest1()
         {
             var target = new DicomPersonName(DicomTag.PatientName, "Тарковский", "Андрей", "Арсеньевич");
@@ -70,9 +88,21 @@ namespace FellowOakDicom.Tests
             Assert.Equal("", target.Last);
         }
 
+        [Fact]
+        public void LastTestForPersonName()
+        {
+            var target = new PersonName("Last", "First", "Middle", "Prefix", "Suffix");
+            Assert.Equal("Last", target.Last);
+            target = new PersonName("");
+            Assert.Equal("", target.Last);
+            target = new PersonName("=Doe^John");
+            Assert.Equal("", target.Last);
+            Assert.Equal("Doe", target.LastnameOfRepresentation(PersonNameRepresentation.Ideographic));
+        }
+
         /// <summary>
         ///A test for First
-        ///</summary>
+        ///</summary
         [Fact]
         public void FirstTest()
         {
@@ -82,6 +112,18 @@ namespace FellowOakDicom.Tests
             Assert.Equal("", target.First);
             target = new DicomPersonName(DicomTag.PatientName, "Last=Doe^John");
             Assert.Equal("", target.First);
+        }
+
+        [Fact]
+        public void FirstTestForPersonName()
+        {
+            var target = new PersonName("Last", "First", "Middle", "Prefix", "Suffix");
+            Assert.Equal("First", target.First);
+            target = new PersonName("Last");
+            Assert.Equal("", target.First);
+            target = new PersonName("Last=Doe^John");
+            Assert.Equal("", target.First);
+            Assert.Equal("John", target.FirstnameOfRepresentation(PersonNameRepresentation.Ideographic));
         }
 
         /// <summary>
@@ -98,6 +140,18 @@ namespace FellowOakDicom.Tests
             Assert.Equal("", target.Middle);
         }
 
+        [Fact]
+        public void MiddleTestForPersonName()
+        {
+            var target = new PersonName("Last", "First", "Middle", "Prefix", "Suffix");
+            Assert.Equal("Middle", target.Middle);
+            target = new PersonName("Last^First");
+            Assert.Equal("", target.Middle);
+            target = new PersonName("Last^First=Doe^John^Peter");
+            Assert.Equal("", target.Middle);
+            Assert.Equal("Peter", target.MiddlenameOfRepresentation(PersonNameRepresentation.Ideographic));
+        }
+
         /// <summary>
         ///A test for Prefix
         ///</summary>
@@ -110,6 +164,18 @@ namespace FellowOakDicom.Tests
             Assert.Equal("", target.Prefix);
             target = new DicomPersonName(DicomTag.PatientName, "Last^First^Middle=Doe^John^Peter^MD^xx");
             Assert.Equal("", target.Prefix);
+        }
+
+        [Fact]
+        public void PrefixTestForPersonName()
+        {
+            var target = new PersonName("Last", "First", "Middle", "Prefix", "Suffix");
+            Assert.Equal("Prefix", target.Prefix);
+            target = new PersonName("Last");
+            Assert.Equal("", target.Prefix);
+            target = new PersonName("Last^First^Middle=Doe^John^Peter^MD^xx");
+            Assert.Equal("", target.Prefix);
+            Assert.Equal("MD", target.PrefixOfRepresentation(PersonNameRepresentation.Ideographic));
         }
 
         /// <summary>
@@ -125,5 +191,18 @@ namespace FellowOakDicom.Tests
             target = new DicomPersonName(DicomTag.PatientName, "Last^First^Middle^Prefix=Doe^John^Peter^MD");
             Assert.Equal("", target.Suffix);
         }
+
+        [Fact]
+        public void SuffixTestForPersonName()
+        {
+            var target = new PersonName("Last", "First", "Middle", "Prefix", "Suffix");
+            Assert.Equal("Suffix", target.Suffix);
+            target = new PersonName("Last");
+            Assert.Equal("", target.Suffix);
+            target = new PersonName("Last^First^Middle^Prefix=Doe^John^Peter^MD^xx");
+            Assert.Equal("", target.Suffix);
+            Assert.Equal("xx", target.SuffixOfRepresentation(PersonNameRepresentation.Ideographic));
+        }
+
     }
 }
