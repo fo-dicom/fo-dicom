@@ -135,43 +135,26 @@ namespace FellowOakDicom.Imaging.Render
             else if (pi == PhotometricInterpretation.Monochrome1 || pi == PhotometricInterpretation.Monochrome2
                      || pi == PhotometricInterpretation.PaletteColor)
             {
-                if (pixelData.BitsAllocated == 8 && pixelData.HighBit == 7 && pixelData.BitsStored == 8
-                    && pixelData.Dataset.GetSingleValueOrDefault(DicomTag.PixelRepresentation, PixelRepresentation.Unsigned)
-                        == PixelRepresentation.Unsigned)
+                var bits = pixelData.BitDepth;
+                if (bits.BitsAllocated == 8 && bits.HighBit == 7 && bits.BitsStored == 8 && !bits.IsSigned)
                 {
                     return new GrayscalePixelDataU8(pixelData.Width, pixelData.Height, pixelData.GetFrame(frame));
                 }
-                else if (pixelData.BitsAllocated <= 16)
+                else if (bits.BitsAllocated <= 16)
                 {
-                    return pixelData.PixelRepresentation == PixelRepresentation.Signed
-                        ? new GrayscalePixelDataS16(
-                            pixelData.Width,
-                            pixelData.Height,
-                            pixelData.BitDepth,
-                            pixelData.GetFrame(frame))
-                        : (IPixelData)new GrayscalePixelDataU16(
-                            pixelData.Width,
-                            pixelData.Height,
-                            pixelData.BitDepth,
-                            pixelData.GetFrame(frame));
+                    return bits.IsSigned
+                        ? new GrayscalePixelDataS16(pixelData.Width, pixelData.Height, bits, pixelData.GetFrame(frame))
+                        : (IPixelData)new GrayscalePixelDataU16(pixelData.Width, pixelData.Height, bits, pixelData.GetFrame(frame));
                 }
-                else if (pixelData.BitsAllocated <= 32)
+                else if (bits.BitsAllocated <= 32)
                 {
-                    return pixelData.PixelRepresentation == PixelRepresentation.Signed
-                        ? new GrayscalePixelDataS32(
-                            pixelData.Width,
-                            pixelData.Height,
-                            pixelData.BitDepth,
-                            pixelData.GetFrame(frame))
-                        : (IPixelData)new GrayscalePixelDataU32(
-                            pixelData.Width,
-                            pixelData.Height,
-                            pixelData.BitDepth,
-                            pixelData.GetFrame(frame));
+                    return bits.IsSigned
+                        ? new GrayscalePixelDataS32(pixelData.Width, pixelData.Height, bits, pixelData.GetFrame(frame))
+                        : (IPixelData)new GrayscalePixelDataU32(pixelData.Width, pixelData.Height, bits, pixelData.GetFrame(frame));
                 }
                 else
                 {
-                    throw new DicomImagingException($"Unsupported pixel data value for bits stored: {pixelData.BitsStored}");
+                    throw new DicomImagingException($"Unsupported pixel data value for bits stored: {bits.BitsStored}");
                 }
             }
             else if (pi == PhotometricInterpretation.Rgb || pi == PhotometricInterpretation.YbrFull

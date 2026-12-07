@@ -346,8 +346,7 @@ namespace FellowOakDicom.Imaging
 
                 // Window values are in modality output space, so map the stored range through the Modality LUT.
                 options.ReadModalityLut(dataset);
-                var min = options.ApplyModalityLut(range.Minimum);
-                var max = options.ApplyModalityLut(range.Maximum);
+                var (min, max) = options.GetModalityOutputRange(range.Minimum, range.Maximum);
 
                 options.WindowWidth = Math.Max(1, Math.Abs(max - min));
                 options.WindowCenter = (max + min) / 2.0;
@@ -422,8 +421,7 @@ namespace FellowOakDicom.Imaging
             histogram.ApplyWindow(percent);
 
             options.ReadModalityLut(dataset);
-            var min = options.ApplyModalityLut(histogram.WindowStart);
-            var max = options.ApplyModalityLut(histogram.WindowEnd);
+            var (min, max) = options.GetModalityOutputRange(histogram.WindowStart, histogram.WindowEnd);
 
             options.WindowWidth = Math.Abs(max - min);
             options.WindowCenter = (max + min) / 2.0;
@@ -465,6 +463,25 @@ namespace FellowOakDicom.Imaging
         /// </summary>
         private double ApplyModalityLut(double storedValue)
             => ModalityLUT != null ? ModalityLUT[storedValue] : storedValue * RescaleSlope + RescaleIntercept;
+
+        /// <summary>
+        /// Gets the range of modality output values for stored values from <paramref name="from"/> to <paramref name="to"/>.
+        /// </summary>
+        /// <remarks>
+        /// A Modality LUT Sequence need not be monotonically increasing, so every entry in the stored range is considered,
+        /// not just the entries for its endpoints.
+        /// </remarks>
+        private (double Minimum, double Maximum) GetModalityOutputRange(double from, double to)
+        {
+            if (ModalityLUT is ModalitySequenceLUT sequenceLut)
+            {
+                return sequenceLut.GetOutputRange(from, to);
+            }
+
+            var atFrom = ApplyModalityLut(from);
+            var atTo = ApplyModalityLut(to);
+            return (Math.Min(atFrom, atTo), Math.Max(atFrom, atTo));
+        }
 
         /// <summary>
         /// Reads the VOI LUT Sequence and, if present, enables it by default.

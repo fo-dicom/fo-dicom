@@ -456,6 +456,29 @@ namespace FellowOakDicom.Tests.Bugs
         }
 
         /// <summary>
+        /// High Bit and Pixel Representation may be absent; the pixel data factory must use the defaults
+        /// from <see cref="BitDepth.FromDataset"/> rather than reading the attributes directly and throwing.
+        /// </summary>
+        [Theory]
+        [InlineData(8, 8, 7, typeof(GrayscalePixelDataU8))]
+        [InlineData(16, 12, 11, typeof(GrayscalePixelDataU16))]
+        public void PixelDataFactory_GrayscaleWithoutHighBitOrPixelRepresentation_UsesDefaults(
+            int bitsAllocated, int bitsStored, int highBit, Type expectedType)
+        {
+            var frame = new byte[2 * (bitsAllocated / 8)];
+            frame[0] = 0x7F;
+            var dataset = CreateGrayscaleDataset(
+                2, 1, (ushort)bitsAllocated, (ushort)bitsStored, (ushort)highBit, PixelRepresentation.Unsigned, frame);
+            dataset.Remove(DicomTag.HighBit);
+            dataset.Remove(DicomTag.PixelRepresentation);
+
+            var pixels = PixelDataFactory.Create(DicomPixelData.CreateFromDataset(dataset), 0);
+
+            Assert.IsType(expectedType, pixels);
+            Assert.Equal(127d, pixels.GetPixel(0, 0));
+        }
+
+        /// <summary>
         /// Bits outside Bits Stored must be discarded relative to the in-memory container, not Bits
         /// Allocated. Samples narrower than 16 bits are unpacked into a 16-bit container, so masking
         /// against Bits Allocated left the unused high bit set.
@@ -718,6 +741,78 @@ namespace FellowOakDicom.Tests.Bugs
             Assert.Equal(expectedMax, modalityLut.MaximumOutputValue);
             Assert.Equal(expectedMin, voiLut.MinimumOutputValue);
             Assert.Equal(expectedMax, voiLut.MaximumOutputValue);
+        }
+
+        /// <summary>
+        /// Builds a 4x1 image with the given stored values and a Modality LUT Sequence mapping stored 0..3 to <paramref name="lutData"/>.
+        /// </summary>
+        private static DicomDataset CreateDatasetWithModalityLUTSequence(ushort[] storedValues, ushort[] lutData)
+        {
+            var frame = new byte[storedValues.Length * 2];
+            for (var i = 0; i < storedValues.Length; i++)
+            {
+                frame[2 * i] = (byte)storedValues[i];
+                frame[2 * i + 1] = (byte)(storedValues[i] >> 8);
+            }
+
+            var dataset = CreateGrayscaleDataset(
+                storedValues.Length, 1, 16, 12, 11, PixelRepresentation.Unsigned, frame);
+            dataset.Add(new DicomSequence(
+                DicomTag.ModalityLUTSequence,
+                new DicomDataset
+                {
+                    { DicomTag.LUTDescriptor, (ushort)lutData.Length, (ushort)0, (ushort)16 },
+                    { DicomTag.LUTData, lutData }
+                }));
+            return dataset;
+        }
+
+        /// <summary>
+        /// The window derived from the pixel range must cover every Modality LUT output in that range. For a
+        /// non-monotonic LUT, mapping only the darkest and brightest pixels misses the extremes: here stored
+        /// 0..3 maps to 100, 400, 50, 200, so the window must span 50..400, not 100..200.
+        /// </summary>
+        [Fact]
+        public void GrayscaleRenderOptions_FromMinMax_NonMonotonicModalityLut_CoversAllOutputs()
+        {
+            var dataset = CreateDatasetWithModalityLUTSequence(
+                new ushort[] { 0, 1, 2, 3 }, new ushort[] { 100, 400, 50, 200 });
+
+            var options = GrayscaleRenderOptions.FromMinMax(dataset);
+
+            Assert.Equal(350d, options.WindowWidth);
+            Assert.Equal(225d, options.WindowCenter);
+        }
+
+        /// <summary>
+        /// The window must cover only the part of the Modality LUT the image uses: stored 1..2 maps to 100..300,
+        /// so the window must not widen to the LUT's full output range of 0..1000.
+        /// </summary>
+        [Fact]
+        public void GrayscaleRenderOptions_FromMinMax_PartialModalityLutRange_UsesImageRangeOnly()
+        {
+            var dataset = CreateDatasetWithModalityLUTSequence(
+                new ushort[] { 1, 2, 1, 2 }, new ushort[] { 0, 100, 300, 1000 });
+
+            var options = GrayscaleRenderOptions.FromMinMax(dataset);
+
+            Assert.Equal(200d, options.WindowWidth);
+            Assert.Equal(200d, options.WindowCenter);
+        }
+
+        /// <summary>
+        /// <see cref="GrayscaleRenderOptions.FromHistogram"/> must also consider every Modality LUT output in the window.
+        /// </summary>
+        [Fact]
+        public void GrayscaleRenderOptions_FromHistogram_NonMonotonicModalityLut_CoversAllOutputs()
+        {
+            var dataset = CreateDatasetWithModalityLUTSequence(
+                new ushort[] { 0, 1, 2, 3 }, new ushort[] { 100, 400, 50, 200 });
+
+            var options = GrayscaleRenderOptions.FromHistogram(dataset, 100);
+
+            Assert.Equal(350d, options.WindowWidth);
+            Assert.Equal(225d, options.WindowCenter);
         }
 
         #endregion

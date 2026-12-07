@@ -4,7 +4,6 @@
 
 using FellowOakDicom.IO;
 using System;
-using System.Linq;
 
 namespace FellowOakDicom.Imaging.LUT
 {
@@ -49,10 +48,9 @@ namespace FellowOakDicom.Imaging.LUT
 
         public bool IsValid => false; //always recalculate
 
-        // LUT Data need not be monotonically increasing, so the output range spans all entries rather than the first and last.
-        public double MinimumOutputValue => _LUTDataArray.Take(_nrOfEntries).Min();
+        public double MinimumOutputValue { get; private set; }
 
-        public double MaximumOutputValue => _LUTDataArray.Take(_nrOfEntries).Max();
+        public double MaximumOutputValue { get; private set; }
 
         public double this[double value]
         {
@@ -101,6 +99,24 @@ namespace FellowOakDicom.Imaging.LUT
                     break;
                 }
             }
+
+            // LUT Data need not be monotonically increasing, so the output range spans all entries rather than the first and last.
+            if (_LUTDataArray is { Length: > 0 })
+            {
+                (MinimumOutputValue, MaximumOutputValue) = LutDataRange.Of(_LUTDataArray, 0, _nrOfEntries);
+            }
+        }
+
+        /// <summary>
+        /// Gets the smallest and largest output values for stored values between <paramref name="from"/> and
+        /// <paramref name="to"/>, inclusive, in either order.
+        /// </summary>
+        internal (double Minimum, double Maximum) GetOutputRange(double from, double to)
+        {
+            var last = Math.Min(_nrOfEntries, _LUTDataArray.Length) - 1;
+            var start = Math.Clamp((int)Math.Floor(Math.Min(from, to)) - _firstInputValue, 0, last);
+            var end = Math.Clamp((int)Math.Ceiling(Math.Max(from, to)) - _firstInputValue, 0, last);
+            return LutDataRange.Of(_LUTDataArray, start, end - start + 1);
         }
 
         #endregion
