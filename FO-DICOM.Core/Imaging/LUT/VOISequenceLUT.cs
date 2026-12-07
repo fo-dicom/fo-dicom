@@ -4,7 +4,6 @@
 
 using FellowOakDicom.IO;
 using System;
-using System.Linq;
 
 namespace FellowOakDicom.Imaging.LUT
 {
@@ -56,10 +55,9 @@ namespace FellowOakDicom.Imaging.LUT
 
         public bool IsValid => false; //always recalculate
 
-        // LUT Data need not be monotonically increasing, so the output range spans all entries rather than the first and last.
-        public double MinimumOutputValue => _LUTDataArray.Take(_nrOfEntries).Min();
+        public double MinimumOutputValue { get; private set; }
 
-        public double MaximumOutputValue => _LUTDataArray.Take(_nrOfEntries).Max();
+        public double MaximumOutputValue { get; private set; }
 
         public int NumberOfBitsPerEntry => _nrOfBitsPerEntry;
 
@@ -122,13 +120,8 @@ namespace FellowOakDicom.Imaging.LUT
                 throw new DicomImagingException($"Number of entries in VOI LUT Sequence do not match");
             }
 
-            _minimumOutputValue = int.MaxValue;
-            _maximumOutputValue = int.MinValue;
-            for (int i = 0; i < _nrOfEntries; i++)
-            {
-                _minimumOutputValue = Math.Min(_minimumOutputValue, _LUTDataArray[i]);
-                _maximumOutputValue = Math.Max(_maximumOutputValue, _LUTDataArray[i]);
-            }
+            // LUT Data need not be monotonically increasing, so the output range spans all entries rather than the first and last.
+            (MinimumOutputValue, MaximumOutputValue) = LutDataRange.Of(_LUTDataArray, 0, _nrOfEntries);
         }
 
         #endregion
