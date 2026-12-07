@@ -27,6 +27,10 @@ namespace FellowOakDicom.Imaging.LUT
 
         private bool _signed;
 
+        private int _minimumOutputValue;
+
+        private int _maximumOutputValue;
+
         #endregion
 
         #region Public Constructors
@@ -48,9 +52,9 @@ namespace FellowOakDicom.Imaging.LUT
 
         public bool IsValid => false; //always recalculate
 
-        public double MinimumOutputValue => _LUTDataArray[0];
+        public double MinimumOutputValue => _minimumOutputValue;
 
-        public double MaximumOutputValue => _LUTDataArray[_nrOfEntries - 1];
+        public double MaximumOutputValue => _maximumOutputValue;
 
         public double this[double value]
         {
@@ -99,6 +103,8 @@ namespace FellowOakDicom.Imaging.LUT
                     break;
                 }
             }
+
+            (_minimumOutputValue, _maximumOutputValue) = VOISequenceLUT.CalculateMinMax(_LUTDataArray, _nrOfEntries);
         }
 
         #endregion
