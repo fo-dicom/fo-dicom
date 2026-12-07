@@ -103,3 +103,4 @@
 * [Abraham Tehrani](https://github.com/atehrani-statrad)
 * [David Dashti](https://github.com/Dashtid)
 * [Alexey Marinyak](https://github.com/amarinyak)
+* [Zee Vasilyev](https://github.com/Zeejfps)
