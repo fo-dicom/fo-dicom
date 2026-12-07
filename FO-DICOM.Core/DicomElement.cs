@@ -1547,7 +1547,7 @@ namespace FellowOakDicom
             string Middle = null,
             string Prefix = null,
             string Suffix = null)
-            : base(tag, ConcatName(Last, First, Middle, Prefix, Suffix))
+            : base(tag, new PersonName(Last, First, Middle, Prefix, Suffix).StringValue)
         {
         }
 
@@ -1558,79 +1558,31 @@ namespace FellowOakDicom
 
         #endregion
 
+        #region Private Fields
+        private PersonName[] _values;
+        #endregion
+
         #region Public Properties
 
         public override DicomVR ValueRepresentation => DicomVR.PN;
 
-        /// <summary> Family name or empty string. </summary>
-        public string Last => GetComponent(0);
-
-        /// <summary> Given name or empty string. </summary>
-        public string First => GetComponent(1);
-
-        /// <summary> Middle name or empty string. </summary>
-        public string Middle => GetComponent(2);
-
-        /// <summary> Name prefix or empty string. </summary>
-        public string Prefix => GetComponent(3);
-
-        /// <summary> Name suffix or empty string. </summary>
-        public string Suffix => GetComponent(4);
+        public PersonName[] Values
+        {
+            get
+            {
+                EnsureParsed();
+                return _values;
+            }
+        }
 
         #endregion
 
         #region Private Functions
 
-        private string GetComponent(int index)
+        private void EnsureParsed()
         {
-            string[] s = Get<string>()?.Split('\\');
-            if (s == null || !s.Any())
-            {
-                return "";
-            }
+            _values ??= StringValues.Select(val => new PersonName(val)).ToArray()
 
-            s = s[0].Split('=');
-            if (!s.Any())
-            {
-                return "";
-            }
-
-            s = s[0].Split('^');
-            if (s.Count() < index + 1)
-            {
-                return "";
-            }
-
-            return s[index];
-        }
-
-        private static string ConcatName(
-            string Last,
-            string First,
-            string Middle = null,
-            string Prefix = null,
-            string Suffix = null)
-        {
-            if (!string.IsNullOrEmpty(Suffix)) return Last + "^" + First + "^" + Middle + "^" + Prefix + "^" + Suffix;
-            if (!string.IsNullOrEmpty(Prefix)) return Last + "^" + First + "^" + Middle + "^" + Prefix;
-            if (!string.IsNullOrEmpty(Middle)) return Last + "^" + First + "^" + Middle;
-            if (!string.IsNullOrEmpty(First)) return Last + "^" + First;
-            return Last;
-        }
-
-        #endregion
-
-        #region Public Functions
-
-        public static bool HaveSameContent(DicomPersonName nameA, DicomPersonName nameB)
-        {
-            if (nameA == null && nameB == null) { return true; } // both are null
-            if (nameA == null || nameB == null) { return false; } // one us null but the other is not
-            return string.Compare(nameA.Last.ToLowerInvariant(), nameB.Last.ToLowerInvariant(), StringComparison.CurrentCultureIgnoreCase) == 0
-                && string.Compare(nameA.First.ToLowerInvariant(), nameB.First.ToLowerInvariant(), StringComparison.CurrentCultureIgnoreCase) == 0
-                && string.Compare(nameA.Middle.ToLowerInvariant(), nameB.Middle.ToLowerInvariant(), StringComparison.CurrentCultureIgnoreCase) == 0
-                && string.Compare(nameA.Prefix.ToLowerInvariant(), nameB.Prefix.ToLowerInvariant(), StringComparison.CurrentCultureIgnoreCase) == 0
-                && string.Compare(nameA.Suffix.ToLowerInvariant(), nameB.Suffix.ToLowerInvariant(), StringComparison.CurrentCultureIgnoreCase) == 0;
         }
 
         #endregion
@@ -1707,7 +1659,7 @@ namespace FellowOakDicom
         public override DicomVR ValueRepresentation => DicomVR.SS;
 
         #endregion
-
+        
         #region Public Members
 
         public override T Get<T>(int item = -1)
@@ -1721,7 +1673,7 @@ namespace FellowOakDicom
     }
 
     /// <summary>Short Text (ST)</summary>
-    public class DicomShortText : DicomStringElement
+    public class DicomShortText : DicomMultiStringElement
     {
         #region Public Constructors
 
@@ -2042,7 +1994,7 @@ namespace FellowOakDicom
     }
 
     /// <summary>Universal Resource Identifier or Universal Resource Locator (UR)</summary>
-    public class DicomUniversalResource : DicomStringElement
+    public class DicomUniversalResource : DicomMultiStringElement
     {
         #region Public Constructors
 
