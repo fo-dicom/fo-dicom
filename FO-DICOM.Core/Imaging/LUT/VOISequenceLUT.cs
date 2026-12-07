@@ -20,6 +20,10 @@ namespace FellowOakDicom.Imaging.LUT
 
         private int[] _LUTDataArray;
 
+        private int _minimumOutputValue;
+
+        private int _maximumOutputValue;
+
         #region Public Constructors
 
         /// <summary>
@@ -39,9 +43,9 @@ namespace FellowOakDicom.Imaging.LUT
         public bool IsValid => false; //always recalculate
 
 
-        public double MinimumOutputValue => _LUTDataArray[0];
+        public double MinimumOutputValue => _minimumOutputValue;
 
-        public double MaximumOutputValue => _LUTDataArray[_nrOfEntries - 1];
+        public double MaximumOutputValue => _maximumOutputValue;
 
         public int NumberOfBitsPerEntry => _nrOfBitsPerEntry;
 
@@ -103,6 +107,33 @@ namespace FellowOakDicom.Imaging.LUT
             {
                 throw new DicomImagingException($"Number of entries in VOI LUT Sequence do not match");
             }
+
+            (_minimumOutputValue, _maximumOutputValue) = CalculateMinMax(_LUTDataArray, _nrOfEntries);
+        }
+
+        internal static (int Min, int Max) CalculateMinMax(int[] lutData, int entryCount)
+        {
+            int count = Math.Min(entryCount, lutData.Length);
+            if (count <= 0)
+            {
+                return (0, 0);
+            }
+
+            int min = lutData[0];
+            int max = lutData[0];
+            for (int i = 1; i < count; i++)
+            {
+                int val = lutData[i];
+                if (val < min)
+                {
+                    min = val;
+                }
+                if (val > max)
+                {
+                    max = val;
+                }
+            }
+            return (min, max);
         }
 
         #endregion
