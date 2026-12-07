@@ -21,6 +21,7 @@
 - Fix `ByteBufferByteSource.GetBytes` copying too many bytes and advancing `Position` too far when a read spans more than one buffer, and reject an output buffer too small for `count` bytes at `index` before reading (#2200)
 - Add `Span<byte>` overloads `Endian.SwapBytes(int, Span<byte>)`, `Endian.SwapBytes2`, `Endian.SwapBytes4` and new `Endian.SwapBytes8`, and vectorize byte swapping for 2, 4 and 8 byte units (#2199)
 - Fix DICOM JSON serialization of empty single-valued text elements (ST, LT, UT, UR) writing "Value":[null] instead of omitting the Value member (#2162)
+- Fix EndOfStreamException when reading a DICOM file from an unseekable stream whose length is an exact multiple of the 4096 bytes (#2214)
 
 ### 5.2.6 (2026-03-30)
 - Fix FrameGeometry initialization to handle empty position and orientation arrays (#2067)
