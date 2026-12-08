@@ -55,6 +55,80 @@ namespace FellowOakDicom.Tests.Network
         }
 
 
+        [Fact]
+        public async Task Failed_CStore_Should_Not_Abort_Association()
+        {
+            // (0012,0064) is SQ in the dictionary. Sent as LO in Implicit VR, the SCP cannot parse it (#2183).
+            var badDataset = CreateSecondaryCaptureDataset();
+            badDataset.Add(new DicomLongString(DicomTag.DeidentificationMethodCodeSequence, "Anonymizer"));
+
+            var datasets = new[] { badDataset, CreateSecondaryCaptureDataset(), CreateSecondaryCaptureDataset() };
+            var statuses = new DicomStatus[datasets.Length];
+
+            using var server = DicomServerFactory.Create<ImplicitVRCStoreScp>(0);
+
+            var client = DicomClientFactory.Create("127.0.0.1", server.Port, false, "SCU", "SCP");
+            for (var i = 0; i < datasets.Length; i++)
+            {
+                var index = i;
+                await client.AddRequestAsync(new DicomCStoreRequest(new DicomFile(datasets[i]))
+                {
+                    OnResponseReceived = (req, res) => statuses[index] = res.Status
+                });
+            }
+            await client.SendAsync();
+
+            Assert.Equal(DicomStatus.ProcessingFailure, statuses[0]);
+            Assert.Equal(DicomStatus.Success, statuses[1]);
+            Assert.Equal(DicomStatus.Success, statuses[2]);
+        }
+
+
+        private static DicomDataset CreateSecondaryCaptureDataset()
+            => new DicomDataset(DicomTransferSyntax.ImplicitVRLittleEndian)
+            {
+                { DicomTag.SOPClassUID, DicomUID.SecondaryCaptureImageStorage },
+                { DicomTag.SOPInstanceUID, DicomUIDGenerator.GenerateDerivedFromUUID() },
+                { DicomTag.PatientID, "TEST" }
+            };
+
+
+        private class ImplicitVRCStoreScp : DicomService, IDicomCStoreProvider, IDicomServiceProvider
+        {
+            public ImplicitVRCStoreScp(INetworkStream stream, Encoding fallbackEncoding, ILogger log, DicomServiceDependencies dependencies)
+                : base(stream, fallbackEncoding, log, dependencies)
+            {
+            }
+
+            public Task<DicomCStoreResponse> OnCStoreRequestAsync(DicomCStoreRequest request)
+                => Task.FromResult(new DicomCStoreResponse(request, DicomStatus.Success));
+
+            public Task OnCStoreRequestExceptionAsync(string tempFileName, Exception e)
+                => Task.CompletedTask;
+
+            public Task OnReceiveAssociationRequestAsync(DicomAssociation association)
+            {
+                foreach (var pc in association.PresentationContexts)
+                {
+                    pc.AcceptTransferSyntaxes(DicomTransferSyntax.ImplicitVRLittleEndian);
+                }
+
+                return SendAssociationAcceptAsync(association);
+            }
+
+            public Task OnReceiveAssociationReleaseRequestAsync()
+                => SendAssociationReleaseResponseAsync();
+
+            public void OnReceiveAbort(DicomAbortSource source, DicomAbortReason reason)
+            {
+            }
+
+            public void OnConnectionClosed(Exception exception)
+            {
+            }
+        }
+
+
         private class CStoreScp : DicomService, IDicomCStoreProvider, IDicomServiceProvider
         {
             public static DicomDataset LastReceivedSopInstance;

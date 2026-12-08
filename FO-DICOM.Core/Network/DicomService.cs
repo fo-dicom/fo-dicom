@@ -894,7 +894,14 @@ namespace FellowOakDicom.Network
                                     await SendResponseAsync(new DicomCStoreResponse(request, new DicomStatus(DicomStatus.ProcessingFailure, errorComment))).ConfigureAwait(false);
 
                                     Logger.ErrorParsingCStore(e);
-                                    await (this as IDicomCStoreProvider)?.OnCStoreRequestExceptionAsync(_dimseStreamFile?.Name, e);
+
+                                    // reset the receive state, so that the next message on this association can be received
+                                    var tempFileName = _dimseStreamFile?.Name;
+                                    _dimse = null;
+                                    _dimseStream = null;
+                                    _dimseStreamFile = null;
+
+                                    await (this as IDicomCStoreProvider)?.OnCStoreRequestExceptionAsync(tempFileName, e);
                                     return;
                                 }
                             }
