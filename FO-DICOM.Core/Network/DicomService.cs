@@ -901,10 +901,7 @@ namespace FellowOakDicom.Network
                                     _dimseStream = null;
                                     _dimseStreamFile = null;
 
-                                    if (this is IDicomCStoreProvider thisDicomCStoreProvider)
-                                    {
-                                        await thisDicomCStoreProvider.OnCStoreRequestExceptionAsync(tempFileName, e).ConfigureAwait(false);
-                                    }
+                                    await ((this as IDicomCStoreProvider)?.OnCStoreRequestExceptionAsync(tempFileName, e) ?? Task.CompletedTask).ConfigureAwait(false);
                                     return;
                                 }
                             }
