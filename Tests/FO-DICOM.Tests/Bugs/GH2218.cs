@@ -15,7 +15,7 @@ namespace FellowOakDicom.Tests.Bugs
     /// <summary>
     /// Regression tests for GitHub issue #2218: X-ray angiography DSA runs without Window Center/Width that only carry
     /// an inverted VOI LUT Sequence, VOI LUT Sequences with a signed input, and XA/XRF objects with a Modality LUT Sequence.
-    /// Every dataset is synthetic.
+    /// Every dataset is synthetic, including Test Data/GH2218.dcm.
     /// </summary>
     [Collection(TestCollections.Imaging)]
     public class GH2218
@@ -33,6 +33,23 @@ namespace FellowOakDicom.Tests.Bugs
             Assert.Equal(255, lut(1));
             Assert.InRange(lut(2048), 100, 160);
             Assert.InRange(lut(4095), 0, 5);
+        }
+
+        [Fact]
+        public void File_SyntheticDsaWithInvertedVoiLut_RendersVesselsDarkOnGrayBackground()
+        {
+            // Synthetic XA without Window Center/Width; VOI LUT Sequence: [0] = 0, then decreasing from 4095 to 16.
+            var dataset = DicomFile.Open(TestData.Resolve("GH2218.dcm")).Dataset;
+            var pixels = PixelDataFactory.Create(DicomPixelData.CreateFromDataset(dataset), 0);
+
+            var lut = Gray(new GenericGrayscalePipeline(GrayscaleRenderOptions.FromDataset(dataset, 0)));
+
+            var background = lut(pixels.GetPixel(10, 240));
+            var vessel = lut(pixels.GetPixel(127, 20));
+
+            Assert.InRange(background, 120, 220);
+            Assert.InRange(vessel, 0, 80);
+            Assert.True(background - vessel > 100);
         }
 
         [Fact]
