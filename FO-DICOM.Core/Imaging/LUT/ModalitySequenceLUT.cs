@@ -27,10 +27,6 @@ namespace FellowOakDicom.Imaging.LUT
 
         private bool _signed;
 
-        private int _minimumOutputValue;
-
-        private int _maximumOutputValue;
-
         #endregion
 
         #region Public Constructors
@@ -52,10 +48,9 @@ namespace FellowOakDicom.Imaging.LUT
 
         public bool IsValid => false; //always recalculate
 
-        // The LUT is not necessarily monotonic, so the range is taken over all entries, not the first/last one.
-        public double MinimumOutputValue => _minimumOutputValue;
+        public double MinimumOutputValue { get; private set; }
 
-        public double MaximumOutputValue => _maximumOutputValue;
+        public double MaximumOutputValue { get; private set; }
 
         public double this[double value]
         {
@@ -105,14 +100,23 @@ namespace FellowOakDicom.Imaging.LUT
                 }
             }
 
-            int count = Math.Min(_nrOfEntries, _LUTDataArray.Length);
-            _minimumOutputValue = int.MaxValue;
-            _maximumOutputValue = int.MinValue;
-            for (int i = 0; i < count; i++)
+            // LUT Data need not be monotonically increasing, so the output range spans all entries rather than the first and last.
+            if (_LUTDataArray is { Length: > 0 })
             {
-                _minimumOutputValue = Math.Min(_minimumOutputValue, _LUTDataArray[i]);
-                _maximumOutputValue = Math.Max(_maximumOutputValue, _LUTDataArray[i]);
+                (MinimumOutputValue, MaximumOutputValue) = LutDataRange.Of(_LUTDataArray, 0, _nrOfEntries);
             }
+        }
+
+        /// <summary>
+        /// Gets the smallest and largest output values for stored values between <paramref name="from"/> and
+        /// <paramref name="to"/>, inclusive, in either order.
+        /// </summary>
+        internal (double Minimum, double Maximum) GetOutputRange(double from, double to)
+        {
+            var last = Math.Min(_nrOfEntries, _LUTDataArray.Length) - 1;
+            var start = Math.Clamp((int)Math.Floor(Math.Min(from, to)) - _firstInputValue, 0, last);
+            var end = Math.Clamp((int)Math.Ceiling(Math.Max(from, to)) - _firstInputValue, 0, last);
+            return LutDataRange.Of(_LUTDataArray, start, end - start + 1);
         }
 
         #endregion

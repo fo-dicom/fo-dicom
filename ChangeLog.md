@@ -1,5 +1,7 @@
 ### 6.0.0-alpha1 (TBD)
-- Fix rendering of non-monotonic and inverted VOI/Modality LUTs (e.g. XA DSA rendered completely white), signed VOI LUT first mapped value, VOI LUT applied while UseVOILUT is disabled, and XA/XRF window derived from the Modality LUT (#2218)
+- Fix rendering of VOI LUT Sequences with a signed input whose first mapped value is encoded as US (e.g. 0xF800 = -2048), and derive the XA/XRF window without the Modality LUT, which is not applied for display (#2218)
+- Fix rendering of YBR_PARTIAL_422, signed 8-bit and narrow-allocated grayscale, High Bit, negative rescale slope, non-increasing Modality/VOI LUT sequences and `UseVOILUT` (#2172)
+- Fix SwapByteBuffer.GetByteRange swapping bytes beyond the requested count when the output array is larger than count (#2198)
 - Bound the inflated size of a deflated dataset in DicomReader to prevent memory exhaustion from a crafted Deflated Explicit VR Little Endian file; the limit is configurable through `DicomFile.MaxInflatedDatasetLength` and defaults to 512 MiB (#2166)
 - Update fo-dicom.Imaging.ImageSharp to ImageSharp 4.1.3 and add its assembly-scoped Six Labors Community build-time license.
 - breaking change: remove obsolete classes and methods (#2124)
@@ -21,6 +23,7 @@
 - Fix `ByteBufferByteSource.GetBytes` copying too many bytes and advancing `Position` too far when a read spans more than one buffer, and reject an output buffer too small for `count` bytes at `index` before reading (#2200)
 - Add `Span<byte>` overloads `Endian.SwapBytes(int, Span<byte>)`, `Endian.SwapBytes2`, `Endian.SwapBytes4` and new `Endian.SwapBytes8`, and vectorize byte swapping for 2, 4 and 8 byte units (#2199)
 - Fix DICOM JSON serialization of empty single-valued text elements (ST, LT, UT, UR) writing "Value":[null] instead of omitting the Value member (#2162)
+- Fix EndOfStreamException when reading a DICOM file from an unseekable stream whose length is an exact multiple of the 4096 bytes (#2214)
 
 ### 5.2.6 (2026-03-30)
 - Fix FrameGeometry initialization to handle empty position and orientation arrays (#2067)

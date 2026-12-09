@@ -49,7 +49,7 @@ namespace FellowOakDicom.Imaging.Render
 
             if (options.VOILUTSequence != null)
             {
-                bool signedInput = _modalityLut != null
+                var signedInput = _modalityLut != null
                     ? Math.Min(_modalityLut.MinimumOutputValue, _modalityLut.MaximumOutputValue) < 0
                     : _options.BitDepth.IsSigned;
                 _voiSequenceLut = new VOISequenceLUT(_options.VOILUTSequence.First(), signedInput);
@@ -140,13 +140,11 @@ namespace FellowOakDicom.Imaging.Render
                             composite.Add(_modalityLut);
                         }
 
-                        // Apply the VOI LUT only when UseVOILUT is set; otherwise the window applies to the modality output, not to the LUT output.
                         if (_options.UseVOILUT && _voiSequenceLut != null)
                         {
                             composite.Add(_voiSequenceLut);
-                            double min = _voiSequenceLut.MinimumOutputValue;
-                            double max = Math.Max(_voiSequenceLut.MaximumOutputValue, min + 1);
-                            var voiLut = new VOILinearLUT(GrayscaleRenderOptions.CreateLinearOption(_options.BitDepth, min, max));
+                            var voiLut = new VOILinearLUT(GrayscaleRenderOptions.CreateLinearOption(_options.BitDepth,
+                                _voiSequenceLut.MinimumOutputValue, _voiSequenceLut.MaximumOutputValue));
                             composite.Add(voiLut);
                         }
                         else

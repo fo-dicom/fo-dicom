@@ -20,11 +20,7 @@ namespace FellowOakDicom.Imaging.LUT
 
         private int[] _LUTDataArray;
 
-        private bool _signedInput;
-
-        private int _minimumOutputValue;
-
-        private int _maximumOutputValue;
+        private readonly bool _signedInput;
 
         #region Public Constructors
 
@@ -41,7 +37,7 @@ namespace FellowOakDicom.Imaging.LUT
         /// Initialize new instance of <see cref="VOISequenceLUT"/> using the specified VOI LUT Descriptor and Data
         /// </summary>
         /// <param name="voiLUTSequenceItem">VOI LUT Sequence item</param>
-        /// <param name="signedInput">True if the input of the VOI LUT (output of the modality transform) can be negative</param>
+        /// <param name="signedInput">True if the input of the VOI LUT (the output of the Modality LUT stage) can be negative</param>
         public VOISequenceLUT(DicomDataset voiLUTSequenceItem, bool signedInput)
         {
             _voiLUTItem = voiLUTSequenceItem;
@@ -55,11 +51,9 @@ namespace FellowOakDicom.Imaging.LUT
 
         public bool IsValid => false; //always recalculate
 
+        public double MinimumOutputValue { get; private set; }
 
-        // The LUT is not necessarily monotonic (e.g. inverted DSA LUTs), so the range is taken over all entries, not the first/last one.
-        public double MinimumOutputValue => _minimumOutputValue;
-
-        public double MaximumOutputValue => _maximumOutputValue;
+        public double MaximumOutputValue { get; private set; }
 
         public int NumberOfBitsPerEntry => _nrOfBitsPerEntry;
 
@@ -122,13 +116,8 @@ namespace FellowOakDicom.Imaging.LUT
                 throw new DicomImagingException($"Number of entries in VOI LUT Sequence do not match");
             }
 
-            _minimumOutputValue = int.MaxValue;
-            _maximumOutputValue = int.MinValue;
-            for (int i = 0; i < _nrOfEntries; i++)
-            {
-                _minimumOutputValue = Math.Min(_minimumOutputValue, _LUTDataArray[i]);
-                _maximumOutputValue = Math.Max(_maximumOutputValue, _LUTDataArray[i]);
-            }
+            // LUT Data need not be monotonically increasing, so the output range spans all entries rather than the first and last.
+            (MinimumOutputValue, MaximumOutputValue) = LutDataRange.Of(_LUTDataArray, 0, _nrOfEntries);
         }
 
         #endregion

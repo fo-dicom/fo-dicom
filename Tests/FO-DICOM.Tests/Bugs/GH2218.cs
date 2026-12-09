@@ -9,29 +9,30 @@ using FellowOakDicom.IO.Buffer;
 using System;
 using Xunit;
 
-namespace FellowOakDicom.Tests.Imaging.LUT
+namespace FellowOakDicom.Tests.Bugs
 {
 
-    [Collection(TestCollections.General)]
-    public class VOILUTRangeTest
+    /// <summary>
+    /// Regression tests for GitHub issue #2218: X-ray angiography DSA runs without Window Center/Width that only carry
+    /// an inverted VOI LUT Sequence, VOI LUT Sequences with a signed input, and XA/XRF objects with a Modality LUT Sequence.
+    /// Every dataset is synthetic.
+    /// </summary>
+    [Collection(TestCollections.Imaging)]
+    public class GH2218
     {
-        [Fact]
-        public void VOISequenceLUT_NonMonotonicLut_RangeCoversAllEntries()
-        {
-            // Inverted DSA LUT as sent by some X-ray angiography systems: [0] = 0, then 4095 down to 16
-            var lut = new VOISequenceLUT(LutItem(4096, 0, i => i == 0 ? 0 : Math.Max(16, 4095 - i)));
-
-            Assert.Equal(0, lut.MinimumOutputValue);
-            Assert.Equal(4094, lut.MaximumOutputValue);
-        }
 
         [Fact]
-        public void ModalitySequenceLUT_DecreasingLut_RangeCoversAllEntries()
+        public void Pipeline_InvertedNonMonotonicVoiLut_IsNotSaturated()
         {
-            var lut = new ModalitySequenceLUT(LutItem(4096, 0, i => 4095 - i), false);
+            // Shape of the LUT sent by Canon/Toshiba DSA runs: [0] = 0, then 4095 decreasing to 16.
+            var dataset = Ramp(DicomUID.XRayAngiographicImageStorage, signed: false);
+            dataset.Add(new DicomSequence(DicomTag.VOILUTSequence, LutItem(4096, 0, i => i == 0 ? 0 : Math.Max(16, 4095 - i))));
 
-            Assert.Equal(0, lut.MinimumOutputValue);
-            Assert.Equal(4095, lut.MaximumOutputValue);
+            var lut = Gray(new GenericGrayscalePipeline(GrayscaleRenderOptions.FromDataset(dataset, 0)));
+
+            Assert.Equal(255, lut(1));
+            Assert.InRange(lut(2048), 100, 160);
+            Assert.InRange(lut(4095), 0, 5);
         }
 
         [Fact]
@@ -45,16 +46,12 @@ namespace FellowOakDicom.Tests.Imaging.LUT
         }
 
         [Fact]
-        public void Pipeline_InvertedNonMonotonicVoiLut_IsNotSaturated()
+        public void VOISequenceLUT_UnsignedInput_FirstMappedValueIsUnchanged()
         {
-            var dataset = Ramp(DicomUID.XRayAngiographicImageStorage, signed: false);
-            dataset.Add(new DicomSequence(DicomTag.VOILUTSequence, LutItem(4096, 0, i => i == 0 ? 0 : Math.Max(16, 4095 - i))));
+            var lut = new VOISequenceLUT(LutItem(4096, 0xF800, i => i));
 
-            var lut = Gray(new GenericGrayscalePipeline(GrayscaleRenderOptions.FromDataset(dataset, 0)));
-
-            Assert.Equal(255, lut(1));
-            Assert.InRange(lut(2048), 100, 160);
-            Assert.InRange(lut(4095), 0, 5);
+            Assert.Equal(0, lut[0xF800]);
+            Assert.Equal(4095, lut[0xF800 + 4095]);
         }
 
         [Fact]
@@ -70,20 +67,6 @@ namespace FellowOakDicom.Tests.Imaging.LUT
         }
 
         [Fact]
-        public void Pipeline_UseVOILUTDisabled_WindowAppliesToModalityOutput()
-        {
-            var dataset = Ramp(DicomUID.SecondaryCaptureImageStorage, signed: false);
-            dataset.Add(new DicomSequence(DicomTag.VOILUTSequence, LutItem(4096, 0, _ => 4095)));
-            dataset.AddOrUpdate(DicomTag.WindowCenter, "2048");
-            dataset.AddOrUpdate(DicomTag.WindowWidth, "4096");
-
-            var lut = Gray(new GenericGrayscalePipeline(GrayscaleRenderOptions.FromDataset(dataset, 0)) { UseVOILUT = false });
-
-            Assert.InRange(lut(0), 0, 5);
-            Assert.InRange(lut(4095), 250, 255);
-        }
-
-        [Fact]
         public void FromDataset_XAWithModalityLut_WindowDerivedFromStoredValues()
         {
             var dataset = Ramp(DicomUID.XRayAngiographicImageStorage, signed: false);
@@ -94,6 +77,7 @@ namespace FellowOakDicom.Tests.Imaging.LUT
             Assert.Null(options.ModalityLUT);
             Assert.InRange(options.WindowWidth, 4000, 4096);
             Assert.InRange(options.WindowCenter, 2000, 2100);
+            Assert.True(dataset.Contains(DicomTag.ModalityLUTSequence));
         }
 
         // Output LUT yields ARGB grayscale values; the low byte is the gray level.
