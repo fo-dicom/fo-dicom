@@ -124,6 +124,25 @@ namespace FellowOakDicom.Imaging
         /// <returns>New grayscale render options instance</returns>
         public static GrayscaleRenderOptions FromDataset(DicomDataset dataset, int frame)
         {
+            /*
+                David Clunie in comp.protocols.dicom (2000-12-13)
+                https://groups.google.com/g/comp.protocols.dicom/c/UBxhOZ2anJ0/m/D0R_QP8V2wIJ
+                --------------------------------------------------
+                
+                Modality LUTs in XA and XRF objects are totally screwy and do not follow the normal rules. 
+                [...]
+                A Modality LUT may be included with the image to allow it to be scaled back to its proportional value to X-Ray beam intensity. 
+                In other words, for the objects that use this module (XA and XRF), the Modality LUT is used BACKWARDS. 
+                It is used to convert stored pixels to X-Ray beam intensity space, but it is NOT APPLIED to stored pixels for the purpose of display 
+                (or more specifically prior to application of the VOI LUT Module attributes to the stored pixel data).
+            */
+            // Hence the window is also derived from the stored values, without the Modality LUT.
+            if (IsXRayAngioOrRf(dataset) && dataset.Contains(DicomTag.ModalityLUTSequence))
+            {
+                dataset = dataset.Clone();
+                dataset.Remove(DicomTag.ModalityLUTSequence);
+            }
+
             GrayscaleRenderOptions grayscaleRenderOptions;
             if (dataset.TryGetValue(DicomTag.WindowWidth, 0, out double windowWidth) && windowWidth > 0
                 && dataset.TryGetValue(DicomTag.WindowCenter, 0, out double _))
@@ -152,29 +171,14 @@ namespace FellowOakDicom.Imaging
                 grayscaleRenderOptions = FromMinMax(dataset);
             }
 
-            /*
-                David Clunie in comp.protocols.dicom (2000-12-13)
-                https://groups.google.com/g/comp.protocols.dicom/c/UBxhOZ2anJ0/m/D0R_QP8V2wIJ
-                --------------------------------------------------
-                
-                Modality LUTs in XA and XRF objects are totally screwy and do not follow the normal rules. 
-                [...]
-                A Modality LUT may be included with the image to allow it to be scaled back to its proportional value to X-Ray beam intensity. 
-                In other words, for the objects that use this module (XA and XRF), the Modality LUT is used BACKWARDS. 
-                It is used to convert stored pixels to X-Ray beam intensity space, but it is NOT APPLIED to stored pixels for the purpose of display 
-                (or more specifically prior to application of the VOI LUT Module attributes to the stored pixel data).
-            */
-            if (grayscaleRenderOptions.ModalityLUT != null
-                && dataset.TryGetSingleValue(DicomTag.SOPClassUID, out DicomUID sopClassUID)
-                && (sopClassUID == DicomUID.XRayAngiographicImageStorage
-                || sopClassUID == DicomUID.XRayRadiofluoroscopicImageStorage
-                || sopClassUID == DicomUID.XRayAngiographicBiPlaneImageStorageRETIRED))
-            {
-                grayscaleRenderOptions.ModalityLUT = null;
-            }
-
             return grayscaleRenderOptions;
         }
+
+        private static bool IsXRayAngioOrRf(DicomDataset dataset)
+            => dataset.TryGetSingleValue(DicomTag.SOPClassUID, out DicomUID sopClassUID)
+               && (sopClassUID == DicomUID.XRayAngiographicImageStorage
+                   || sopClassUID == DicomUID.XRayRadiofluoroscopicImageStorage
+                   || sopClassUID == DicomUID.XRayAngiographicBiPlaneImageStorageRETIRED);
 
         /// <summary>
         /// Create grayscale render options based on window level data.

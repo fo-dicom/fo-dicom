@@ -20,6 +20,8 @@ namespace FellowOakDicom.Imaging.LUT
 
         private int[] _LUTDataArray;
 
+        private readonly bool _signedInput;
+
         #region Public Constructors
 
         /// <summary>
@@ -27,8 +29,19 @@ namespace FellowOakDicom.Imaging.LUT
         /// </summary>
         /// <param name="options">Render options</param>
         public VOISequenceLUT(DicomDataset voiLUTSequenceItem)
+            : this(voiLUTSequenceItem, false)
+        {
+        }
+
+        /// <summary>
+        /// Initialize new instance of <see cref="VOISequenceLUT"/> using the specified VOI LUT Descriptor and Data
+        /// </summary>
+        /// <param name="voiLUTSequenceItem">VOI LUT Sequence item</param>
+        /// <param name="signedInput">True if the input of the VOI LUT (the output of the Modality LUT stage) can be negative</param>
+        public VOISequenceLUT(DicomDataset voiLUTSequenceItem, bool signedInput)
         {
             _voiLUTItem = voiLUTSequenceItem;
+            _signedInput = signedInput;
             Recalculate();
         }
 
@@ -127,6 +140,11 @@ namespace FellowOakDicom.Imaging.LUT
                 _nrOfEntries = LUTDescriptor.Get<int>(0);
                 _firstInputValue = LUTDescriptor.Get<int>(1);
                 _nrOfBitsPerEntry = LUTDescriptor.Get<int>(2);
+                // PS3.3 C.11.2.1.1: if the LUT input is signed, the first mapped value is SS even when encoded as US (e.g. 0xF800 = -2048).
+                if (_signedInput && _firstInputValue > short.MaxValue)
+                {
+                    _firstInputValue -= 1 << 16;
+                }
             }
             // according to DICOM Standard Section C.11.2.1.1
             if (_nrOfEntries == 0)
