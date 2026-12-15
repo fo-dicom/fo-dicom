@@ -3,6 +3,7 @@
 #nullable disable
 
 using FellowOakDicom.Imaging.LUT;
+using System;
 using System.Linq;
 
 namespace FellowOakDicom.Imaging.Render
@@ -48,7 +49,10 @@ namespace FellowOakDicom.Imaging.Render
 
             if (options.VOILUTSequence != null)
             {
-                _voiSequenceLut = new VOISequenceLUT(_options.VOILUTSequence.First());
+                var signedInput = _modalityLut != null
+                    ? Math.Min(_modalityLut.MinimumOutputValue, _modalityLut.MaximumOutputValue) < 0
+                    : _options.BitDepth.IsSigned;
+                _voiSequenceLut = new VOISequenceLUT(_options.VOILUTSequence.First(), signedInput);
             }
         }
 
@@ -136,13 +140,9 @@ namespace FellowOakDicom.Imaging.Render
                             composite.Add(_modalityLut);
                         }
 
-                        if (_voiSequenceLut != null)
-                        {
-                            composite.Add(_voiSequenceLut);
-                        }
-
                         if (_options.UseVOILUT && _voiSequenceLut != null)
                         {
+                            composite.Add(_voiSequenceLut);
                             var voiLut = new VOILinearLUT(GrayscaleRenderOptions.CreateLinearOption(_options.BitDepth,
                                 _voiSequenceLut.MinimumOutputValue, _voiSequenceLut.MaximumOutputValue));
                             composite.Add(voiLut);
