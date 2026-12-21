@@ -105,3 +105,4 @@
 * [Alexey Marinyak](https://github.com/amarinyak)
 * [Zee Vasilyev](https://github.com/Zeejfps)
 * [Metehan Akdağ](https://github.com/mthnakdag)
+* [Marc Piechura](https://github.com/marcpiechura)

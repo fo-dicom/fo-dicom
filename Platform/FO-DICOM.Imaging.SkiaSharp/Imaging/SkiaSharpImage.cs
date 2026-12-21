@@ -6,7 +6,6 @@ using FellowOakDicom.Imaging.Render;
 using FellowOakDicom.IO;
 using SkiaSharp;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
 
 namespace FellowOakDicom.Imaging
 {
@@ -21,7 +20,11 @@ namespace FellowOakDicom.Imaging
         /// Convenience method to access SkiaSharpImage <see cref="IImage"/> instance as SkiaSharp <see cref="SKBitmap"/>.
         /// </summary>
         /// <param name="iimage"><see cref="IImage"/> object.</param>
-        /// <returns><see cref="Image"/> contents of <paramref name="image"/>.</returns>
+        /// <returns>The rendered <see cref="SKBitmap"/> of <paramref name="iimage"/>.</returns>
+        /// <remarks>
+        /// Disposing <paramref name="iimage"/> does not dispose the bitmap. The caller disposes it when it is no longer used,
+        /// see <see cref="SkiaSharpImage.RenderedImage"/>.
+        /// </remarks>
         public static SKBitmap AsSKBitmap(this IImage iimage)
         {
             return (iimage as SkiaSharpImage).RenderedImage;
@@ -63,6 +66,14 @@ namespace FellowOakDicom.Imaging
 
         #region Properties
 
+        /// <summary>
+        /// Gets the rendered bitmap.
+        /// </summary>
+        /// <remarks>
+        /// Disposing this image does not dispose the bitmap. The caller disposes it when it is no longer used.
+        /// The bitmap can be shared: clones of this image use the same bitmap, and with <see cref="CacheType.Display"/>
+        /// <see cref="DicomImage.RenderImage"/> returns the same image on every call for a frame.
+        /// </remarks>
         public SKBitmap RenderedImage => _image;
 
         #endregion
@@ -72,13 +83,12 @@ namespace FellowOakDicom.Imaging
         /// <inheritdoc />
         public override void Render(int components, bool flipX, bool flipY, int rotation)
         {
-            var data = new byte[_pixels.ByteSize];
-            Marshal.Copy(_pixels.Pointer, data, 0, _pixels.ByteSize);
-
-            _image = SKBitmap.FromImage(
-                SKImage.FromPixelCopy(
-                    new SKImageInfo(_width, _height, SKColorType.Bgra8888),
-                    _pixels.Pointer));
+            using (var pixelCopy = SKImage.FromPixelCopy(
+                new SKImageInfo(_width, _height, SKColorType.Bgra8888),
+                _pixels.Pointer))
+            {
+                _image = SKBitmap.FromImage(pixelCopy);
+            }
 
             var (flipMode, rotationMode) = GetFlipAndRotateMode(flipX, flipY, rotation);
 
