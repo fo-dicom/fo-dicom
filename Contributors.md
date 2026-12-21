@@ -106,3 +106,4 @@
 * [Alexey Marinyak](https://github.com/amarinyak)
 * [Zee Vasilyev](https://github.com/Zeejfps)
 * [SanzarRehman](https://github.com/SanzarRehman)
+* [Marc Piechura](https://github.com/marcpiechura)
