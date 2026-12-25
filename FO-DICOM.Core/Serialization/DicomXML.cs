@@ -141,6 +141,15 @@ namespace FellowOakDicom.Serialization
                     xmlOutput.AppendLine(@"</PersonName>");
                 }
             }
+            else if (vr == DicomVRCode.AT)
+            {
+                // PS3.19 A.1.5: each tag as GGGGEEEE, uppercase hex, no delimiter
+                for (int i = 0; i < item.Count; i++)
+                {
+                    var tagString = item.Get<DicomTag>(i).ToString("J", null);
+                    xmlOutput.AppendLine($@"<Value number=""{i + 1}"">{tagString}</Value>");
+                }
+            }
             else
             {
                 for (int i = 0; i < item.Count; i++)
