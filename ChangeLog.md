@@ -15,6 +15,7 @@
 - Observe per-connection RunningDicomService task exception in DicomServer to prevent UnobservedTaskException leaks on malformed PDUs (#2148)
 - Fix rendering of VOI LUT Sequences with a signed input whose first mapped value is encoded as US (e.g. 0xF800 = -2048), and derive the XA/XRF window without the Modality LUT, which is not applied for display (#2218)
 - Fix `DicomUniqueIdentifier.Get<T>()` throwing IndexOutOfRangeException when no item index is given, and throw ArgumentOutOfRangeException like the other elements when the first value of an empty UI, DA, DT or TM element is requested (#2231)
+- Fix DicomXML writing Attribute Tag (AT) values as "(gggg,eeee)" instead of the "GGGGEEEE" form PS3.19 requires
 
 ### 5.2.6 (2026-03-30)
 - Fix FrameGeometry initialization to handle empty position and orientation arrays (#2067)
