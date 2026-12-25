@@ -1,4 +1,5 @@
 ### 6.0.0-alpha1 (TBD)
+- Fix DicomXML writing Attribute Tag (AT) values as "(gggg,eeee)" instead of the "GGGGEEEE" form PS3.19 requires
 - Fix rendering of VOI LUT Sequences with a signed input whose first mapped value is encoded as US (e.g. 0xF800 = -2048), and derive the XA/XRF window without the Modality LUT, which is not applied for display (#2218)
 - Fix rendering of YBR_PARTIAL_422, signed 8-bit and narrow-allocated grayscale, High Bit, negative rescale slope, non-increasing Modality/VOI LUT sequences and `UseVOILUT` (#2172)
 - Fix SwapByteBuffer.GetByteRange swapping bytes beyond the requested count when the output array is larger than count (#2198)
