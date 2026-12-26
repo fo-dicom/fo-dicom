@@ -670,16 +670,16 @@ namespace FellowOakDicom.Media
         private DicomDirectoryRecord CreatePatientRecord(DicomDataset dataset)
         {
             var patientId = dataset.GetSingleValueOrDefault(DicomTag.PatientID, string.Empty);
-            var patientName = dataset.GetElem(DicomTag.PatientName);
+            var patientName = dataset.TryGetSingleValue(DicomTag.PatientName, out var dummy) ? dummy : PersonName.Empty;
 
             var currentPatient = RootDirectoryRecord;
 
             while (currentPatient != null)
             {
                 var currPatId = currentPatient.Key;
-                var currPatName = currentPatient.GetElem(DicomTag.PatientName);
+                var currPatName = currentPatient.TryGetSingleValue(DicomTag.PatientName, out var dummy1) ? dummy1 : PersonName.Empty;
 
-                if (currPatId == patientId && DicomPersonName.HaveSameContent(currPatName, patientName))
+                if (currPatId == patientId && PersonName.HaveSameContent(currPatName, patientName))
                 {
                     return currentPatient;
                 }

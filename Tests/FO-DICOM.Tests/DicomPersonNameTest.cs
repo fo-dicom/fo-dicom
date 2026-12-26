@@ -80,11 +80,9 @@ namespace FellowOakDicom.Tests
         [Fact]
         public void LastTest()
         {
-            var target = new DicomPersonName(DicomTag.PatientName, "Last", "First", "Middle", "Prefix", "Suffix");
+            var target = new DicomPersonName(DicomTag.PatientName, "Last", "First", "Middle", "Prefix", "Suffix").Values[0];
             Assert.Equal("Last", target.Last);
-            target = new DicomPersonName(DicomTag.PatientName, "");
-            Assert.Equal("", target.Last);
-            target = new DicomPersonName(DicomTag.PatientName, "=Doe^John");
+            target = new DicomPersonName(DicomTag.PatientName, "=Doe^John").Values[0];
             Assert.Equal("", target.Last);
         }
 
@@ -106,11 +104,11 @@ namespace FellowOakDicom.Tests
         [Fact]
         public void FirstTest()
         {
-            var target = new DicomPersonName(DicomTag.PatientName, "Last", "First", "Middle", "Prefix", "Suffix");
+            var target = new DicomPersonName(DicomTag.PatientName, "Last", "First", "Middle", "Prefix", "Suffix").Values[0];
             Assert.Equal("First", target.First);
-            target = new DicomPersonName(DicomTag.PatientName, "Last");
+            target = new DicomPersonName(DicomTag.PatientName, "Last").Values[0];
             Assert.Equal("", target.First);
-            target = new DicomPersonName(DicomTag.PatientName, "Last=Doe^John");
+            target = new DicomPersonName(DicomTag.PatientName, "Last=Doe^John").Values[0];
             Assert.Equal("", target.First);
         }
 
@@ -132,11 +130,11 @@ namespace FellowOakDicom.Tests
         [Fact]
         public void MiddleTest()
         {
-            var target = new DicomPersonName(DicomTag.PatientName, "Last", "First", "Middle", "Prefix", "Suffix");
+            var target = new DicomPersonName(DicomTag.PatientName, "Last", "First", "Middle", "Prefix", "Suffix").Values[0];
             Assert.Equal("Middle", target.Middle);
-            target = new DicomPersonName(DicomTag.PatientName, "Last^First");
+            target = new DicomPersonName(DicomTag.PatientName, "Last^First").Values[0];
             Assert.Equal("", target.Middle);
-            target = new DicomPersonName(DicomTag.PatientName, "Last^First=Doe^John^Peter");
+            target = new DicomPersonName(DicomTag.PatientName, "Last^First=Doe^John^Peter").Values[0];
             Assert.Equal("", target.Middle);
         }
 
@@ -158,11 +156,11 @@ namespace FellowOakDicom.Tests
         [Fact]
         public void PrefixTest()
         {
-            var target = new DicomPersonName(DicomTag.PatientName, "Last", "First", "Middle", "Prefix", "Suffix");
+            var target = new DicomPersonName(DicomTag.PatientName, "Last", "First", "Middle", "Prefix", "Suffix").Values[0];
             Assert.Equal("Prefix", target.Prefix);
-            target = new DicomPersonName(DicomTag.PatientName, "Last");
+            target = new DicomPersonName(DicomTag.PatientName, "Last").Values[0];
             Assert.Equal("", target.Prefix);
-            target = new DicomPersonName(DicomTag.PatientName, "Last^First^Middle=Doe^John^Peter^MD^xx");
+            target = new DicomPersonName(DicomTag.PatientName, "Last^First^Middle=Doe^John^Peter^MD^xx").Values[0];
             Assert.Equal("", target.Prefix);
         }
 
@@ -184,11 +182,11 @@ namespace FellowOakDicom.Tests
         [Fact]
         public void SuffixTest()
         {
-            var target = new DicomPersonName(DicomTag.PatientName, "Last", "First", "Middle", "Prefix", "Suffix");
+            var target = new DicomPersonName(DicomTag.PatientName, "Last", "First", "Middle", "Prefix", "Suffix").Values[0];
             Assert.Equal("Suffix", target.Suffix);
-            target = new DicomPersonName(DicomTag.PatientName, "Last");
+            target = new DicomPersonName(DicomTag.PatientName, "Last").Values[0];
             Assert.Equal("", target.Suffix);
-            target = new DicomPersonName(DicomTag.PatientName, "Last^First^Middle^Prefix=Doe^John^Peter^MD");
+            target = new DicomPersonName(DicomTag.PatientName, "Last^First^Middle^Prefix=Doe^John^Peter^MD").Values[0];
             Assert.Equal("", target.Suffix);
         }
 

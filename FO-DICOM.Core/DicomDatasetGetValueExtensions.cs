@@ -398,7 +398,7 @@ namespace FellowOakDicom
 
         public static bool TryGetSingleValue(this DicomDataset dataset, DicomTagPN tag, out PersonName value)
         {
-            if (dataset.TryGetElem(tag, out var elem))
+            if (dataset.TryGetElem(tag, out var elem) && elem.Values.Length > 0)
             {
                 value = elem.Values[0];
                 return true;
