@@ -107,6 +107,8 @@ namespace FellowOakDicom
             }
         }
 
+        public static PersonName Empty => new PersonName(string.Empty);
+
         public static bool HaveSameContent(PersonName nameA, PersonName nameB)
         {
             if (nameA == null && nameB == null) { return true; } // both are null

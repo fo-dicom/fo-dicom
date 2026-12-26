@@ -124,7 +124,7 @@ namespace FellowOakDicom.Serialization
                     xmlOutput.AppendLine($@"<PersonName number=""{i + 1}"">");
                     xmlOutput.AppendLine(@"<Alphabetic>");
 
-                    var person = new DicomPersonName(item.Tag, item.Get<string>(i));
+                    var person = new PersonName(item.Get<string>(i));
 
                     string lastName = person.Last;
                     if (!string.IsNullOrEmpty(lastName)) xmlOutput.AppendLine($@"<FamilyName>{EscapeXml(lastName)}</FamilyName>");

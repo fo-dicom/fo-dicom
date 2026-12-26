@@ -1581,8 +1581,7 @@ namespace FellowOakDicom
 
         private void EnsureParsed()
         {
-            _values ??= StringValues.Select(val => new PersonName(val)).ToArray()
-
+            _values ??= StringValues.Select(val => new PersonName(val)).ToArray();
         }
 
         #endregion
