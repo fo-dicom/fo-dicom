@@ -4,6 +4,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 
 namespace FellowOakDicom.IO
@@ -24,6 +25,12 @@ namespace FellowOakDicom.IO
         private readonly object _locker = new object();
 
         private readonly List<IFileReference> _files = new List<IFileReference>();
+
+        /// <summary>
+        /// The temporary files that were created by this process and that have not been garbage collected yet.
+        /// The table holds the files weakly, so it does not delay their finalization.
+        /// </summary>
+        private readonly ConditionalWeakTable<IFileReference, object> _trackedFiles = new ConditionalWeakTable<IFileReference, object>();
 
         private Task _running;
 
@@ -65,6 +72,34 @@ namespace FellowOakDicom.IO
         }
 
         /// <summary>
+        /// Delete all temporary files that were created by this process through <see cref="TemporaryFile.Create"/> and
+        /// that still exist, without waiting for the garbage collector to finalize the objects that use them.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Temporary files are normally deleted when the objects using them are finalized, which is not guaranteed to
+        /// happen before the process exits. Call this method right before the application exits to delete the files
+        /// that are left.
+        /// </para>
+        /// <para>
+        /// Files that are still in use are deleted as well. Do not access DICOM files, datasets or images that may be
+        /// backed by a temporary file after calling this method, and do not call it while DICOM files are being received.
+        /// Files that have been moved to a permanent location are not affected.
+        /// </para>
+        /// <para>
+        /// A file that cannot be deleted, for example because it is locked, does not cause an exception. Its removal is
+        /// attempted again in the background for as long as the process is running.
+        /// </para>
+        /// </remarks>
+        public static void DeleteAll() => _instance.DeleteAllPrivate();
+
+        /// <summary>
+        /// Keep track of the specified temporary file, so that it can be deleted by <see cref="DeleteAll"/>.
+        /// </summary>
+        /// <param name="file">Temporary file.</param>
+        internal static void Track(IFileReference file) => _instance._trackedFiles.AddOrUpdate(file, null);
+
+        /// <summary>
         /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
         /// </summary>
         public void Dispose()
@@ -88,6 +123,27 @@ namespace FellowOakDicom.IO
                 {
                     // Deletion failed, do nothing.
                 }
+            }
+        }
+
+        /// <summary>
+        /// Delete all tracked files that are still temporary. Files that were queued earlier because their removal failed
+        /// are attempted once more.
+        /// </summary>
+        private void DeleteAllPrivate()
+        {
+            foreach (var trackedFile in _trackedFiles)
+            {
+                // moving a file to its permanent location resets this flag
+                if (trackedFile.Key.IsTempFile)
+                {
+                    DeletePrivate(trackedFile.Key);
+                }
+            }
+
+            lock (_locker)
+            {
+                DeleteAllRemainingFiles();
             }
         }
 
