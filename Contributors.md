@@ -104,3 +104,5 @@
 * [David Dashti](https://github.com/Dashtid)
 * [Metehan Akdağ](https://github.com/mthnakdag)
 * [Alexey Marinyak](https://github.com/amarinyak)
+* [Zee Vasilyev](https://github.com/Zeejfps)
+* [SanzarRehman](https://github.com/SanzarRehman)

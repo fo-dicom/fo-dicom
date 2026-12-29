@@ -420,6 +420,57 @@ namespace FellowOakDicom.Tests
             Assert.IsType<DicomDataException>(exception);
         }
 
+        [Fact]
+        public void DicomUniqueIdentifier_GetWithoutItem_ReturnsFirstValue()
+        {
+            var ui = new DicomUniqueIdentifier(DicomTag.ReferencedTransferSyntaxUIDInFile,
+                DicomUID.ExplicitVRLittleEndian, DicomUID.ImplicitVRLittleEndian);
+
+            Assert.Equal(DicomUID.ExplicitVRLittleEndian, ui.Get<DicomUID>());
+            Assert.Equal(DicomUID.ExplicitVRLittleEndian, ui.Get<object>());
+            Assert.Equal(DicomTransferSyntax.ExplicitVRLittleEndian, ui.Get<DicomTransferSyntax>());
+        }
+
+        [Theory]
+        [InlineData(-2)]
+        [InlineData(1)]
+        public void DicomUniqueIdentifier_GetItemOutsideRange_Throws(int item)
+        {
+            var ui = new DicomUniqueIdentifier(DicomTag.ReferencedTransferSyntaxUIDInFile, DicomUID.ExplicitVRLittleEndian);
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => ui.Get<DicomUID>(item));
+            Assert.Throws<ArgumentOutOfRangeException>(() => ui.Get<object>(item));
+            Assert.Throws<ArgumentOutOfRangeException>(() => ui.Get<DicomTransferSyntax>(item));
+        }
+
+        [Fact]
+        public void DicomUniqueIdentifier_GetWithoutItemWhenEmpty_Throws()
+        {
+            var ui = new DicomUniqueIdentifier(DicomTag.ReferencedTransferSyntaxUIDInFile, string.Empty);
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => ui.Get<DicomUID>());
+            Assert.Throws<ArgumentOutOfRangeException>(() => ui.Get<object>());
+            Assert.Throws<ArgumentOutOfRangeException>(() => ui.Get<DicomTransferSyntax>());
+        }
+
+        [Fact]
+        public void DicomDateElement_GetWithoutItemWhenEmpty_Throws()
+        {
+            var elements = new DicomElement[]
+            {
+                new DicomDate(DicomTag.PatientBirthDate, string.Empty),
+                new DicomDateTime(DicomTag.AcquisitionDateTime, string.Empty),
+                new DicomTime(DicomTag.PatientBirthTime, string.Empty)
+            };
+
+            foreach (var element in elements)
+            {
+                Assert.Throws<ArgumentOutOfRangeException>(() => element.Get<DateTime>());
+                Assert.Throws<ArgumentOutOfRangeException>(() => element.Get<object>());
+                Assert.Empty(element.Get<DateTime[]>());
+            }
+        }
+
         [Theory]
         [MemberData(nameof(ValidDecimalToStringData))]
         public void DicomDecimalString_ToDecimalString_ReturnsExpectedValue(decimal value, string expectedString)
