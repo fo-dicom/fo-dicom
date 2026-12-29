@@ -19,7 +19,7 @@ namespace FellowOakDicom
 {
 
     [DebuggerDisplay("Tag: {FellowOakDicom.DicomDictionary.Default[Tag].Name} ({Tag.Group.ToString(\"X\")},{Tag.Element.ToString(\"X\")}), VR: {ValueRepresentation.Code}, VM: {Count}, Value: {Get<string>()}")]
-    public abstract class DicomElement : DicomItem, IDicomItems
+    public abstract class DicomElement : DicomItem, IDicomItems, IEquatable<DicomElement>
     {
         protected DicomElement(DicomTag tag, IByteBuffer data)
             : base(tag)

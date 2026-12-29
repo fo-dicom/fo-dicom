@@ -35,7 +35,7 @@ namespace FellowOakDicom
             _parts[0, 2] = middle;
             _parts[0, 3] = prefix;
             _parts[0, 4] = suffix;
-            StringValue = string.Join("^", [last, first, middle, prefix, suffix]).TrimEnd('^');
+            StringValue = $"{last}^{first}^{middle}^{prefix}^{suffix}".TrimEnd('^');
         }
 
         public string StringValue { get; }

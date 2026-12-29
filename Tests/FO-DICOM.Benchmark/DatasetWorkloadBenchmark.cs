@@ -4,6 +4,7 @@
 
 using BenchmarkDotNet.Attributes;
 using FellowOakDicom.IO.Buffer;
+using FellowOakDicom.TagsAccessors;
 
 namespace FellowOakDicom.Benchmark
 {
@@ -31,27 +32,29 @@ namespace FellowOakDicom.Benchmark
         [Benchmark]
         public DicomDataset BuildDataset_ValidationOn()
         {
-            var ds = new DicomDataset();
-            ds.Add(DicomTag.SOPClassUID, "1.2.840.10008.5.1.4.1.1.2");
-            ds.Add(DicomTag.SOPInstanceUID, "1.2.3.4.5.6.7.8.9.10");
-            ds.Add(DicomTag.StudyDate, "20260513");
-            ds.Add(DicomTag.StudyTime, "120000.000000");
-            ds.Add(DicomTag.AccessionNumber, "ACC123456");
-            ds.Add(DicomTag.Modality, "CT");
-            ds.Add(DicomTag.Manufacturer, "fo-dicom");
-            ds.Add(DicomTag.ReferringPhysicianName, "Smith^Jane^^Dr^");
-            ds.Add(DicomTag.StudyInstanceUID, "1.2.3.4.5.6.7.8.9.11");
-            ds.Add(DicomTag.SeriesInstanceUID, "1.2.3.4.5.6.7.8.9.12");
-            ds.Add(DicomTag.PatientName, "Doe^John^^Mr^Jr");
-            ds.Add(DicomTag.PatientID, "PID-001");
-            ds.Add(DicomTag.PatientBirthDate, "19800101");
-            ds.Add(DicomTag.PatientSex, "M");
-            ds.Add(DicomTag.PatientAge, "045Y");
-            ds.Add(DicomTag.StudyDescription, "Routine chest CT");
-            ds.Add(DicomTag.SeriesDescription, "Axial 1mm");
-            ds.Add(DicomTag.InstanceNumber, "1");
-            ds.Add(DicomTag.PixelSpacing, "0.78125", "0.78125");
-            ds.Add(DicomTag.SliceThickness, "1.0");
+            var ds = new DicomDataset
+            {
+                { DicomTag.SOPClassUID, "1.2.840.10008.5.1.4.1.1.2" },
+                { DicomTag.SOPInstanceUID, "1.2.3.4.5.6.7.8.9.10" },
+                { DicomTag.StudyDate, "20260513" },
+                { DicomTag.StudyTime, "120000.000000" },
+                { DicomTag.AccessionNumber, "ACC123456" },
+                { DicomTag.Modality, "CT" },
+                { DicomTag.Manufacturer, "fo-dicom" },
+                { DicomTag.ReferringPhysicianName, "Smith^Jane^^Dr^" },
+                { DicomTag.StudyInstanceUID, "1.2.3.4.5.6.7.8.9.11" },
+                { DicomTag.SeriesInstanceUID, "1.2.3.4.5.6.7.8.9.12" },
+                { DicomTag.PatientName, "Doe^John^^Mr^Jr" },
+                { DicomTag.PatientID, "PID-001" },
+                { DicomTag.PatientBirthDate, "19800101" },
+                { DicomTag.PatientSex, "M" },
+                { DicomTag.PatientAge, "045Y" },
+                { DicomTag.StudyDescription, "Routine chest CT" },
+                { DicomTag.SeriesDescription, "Axial 1mm" },
+                { DicomTag.InstanceNumber, "1" },
+                { DicomTag.PixelSpacing, "0.78125", "0.78125" },
+                { DicomTag.SliceThickness, "1.0" }
+            };
             return ds;
         }
 
@@ -103,8 +106,10 @@ namespace FellowOakDicom.Benchmark
         [Benchmark]
         public DicomUID GetValueLegacy()
         {
-            var ds = new DicomDataset();
-            ds.Add(new DicomUniqueIdentifier(DicomTag.SOPInstanceUID, new MemoryByteBuffer("1.2.34565.151321243214"u8.ToArray())));
+            var ds = new DicomDataset
+            {
+                new DicomUniqueIdentifier(DicomTag.SOPInstanceUID, new MemoryByteBuffer("1.2.34565.151321243214"u8.ToArray()))
+            };
 
             var uid = ds.GetSingleValue<DicomUID>(DicomTag.SOPInstanceUID);
             return uid;
@@ -112,35 +117,41 @@ namespace FellowOakDicom.Benchmark
 
 
         [Benchmark]
-        public DicomUID GetValueLegacyAccessTwoTimes()
+        public (DicomUID, DicomUID) GetValueLegacyAccessTwoTimes()
         {
-            var ds = new DicomDataset();
-            ds.Add(new DicomUniqueIdentifier(DicomTag.SOPInstanceUID, new MemoryByteBuffer("1.2.34565.151321243214"u8.ToArray())));
+            var ds = new DicomDataset
+            {
+                new DicomUniqueIdentifier(DicomTag.SOPInstanceUID, new MemoryByteBuffer("1.2.34565.151321243214"u8.ToArray()))
+            };
 
             var uid1 = ds.GetSingleValue<DicomUID>(DicomTag.SOPInstanceUID);
             var uid = ds.GetSingleValue<DicomUID>(DicomTag.SOPInstanceUID);
-            return uid;
+            return (uid, uid1);
         }
 
         [Benchmark]
         public DicomUID GetValueNew()
         {
-            var ds = new DicomDataset();
-            ds.Add(new DicomUniqueIdentifier(DicomTag.SOPInstanceUID, new MemoryByteBuffer("1.2.34565.151321243214"u8.ToArray())));
+            var ds = new DicomDataset
+            {
+                new DicomUniqueIdentifier(DicomTag.SOPInstanceUID, new MemoryByteBuffer("1.2.34565.151321243214"u8.ToArray()))
+            };
 
-            var uid = ds.GetSingleValue<DicomUID>(DicomTag.SOPInstanceUID);
+            var uid = ds.SOPInstanceUID.Value;
             return uid;
         }
 
         [Benchmark]
-        public DicomUID GetValueNewAccessTwoTimes()
+        public (DicomUID, DicomUID) GetValueNewAccessTwoTimes()
         {
-            var ds = new DicomDataset();
-            ds.Add(new DicomUniqueIdentifier(DicomTag.SOPInstanceUID, new MemoryByteBuffer("1.2.34565.151321243214"u8.ToArray())));
+            var ds = new DicomDataset
+            {
+                new DicomUniqueIdentifier(DicomTag.SOPInstanceUID, new MemoryByteBuffer("1.2.34565.151321243214"u8.ToArray()))
+            };
 
-            var uid1 = ds.GetSingleValue<DicomUID>(DicomTag.SOPInstanceUID);
-            var uid = ds.GetSingleValue<DicomUID>(DicomTag.SOPInstanceUID);
-            return uid;
+            var uid1 = ds.SOPInstanceUID.Value;
+            var uid = ds.SOPInstanceUID.Value;
+            return (uid, uid1);
         }
 
 

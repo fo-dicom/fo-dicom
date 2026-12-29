@@ -25,7 +25,8 @@ namespace FellowOakDicom.Benchmark
         public void Setup()
         {
             _dataset = DicomFile.Open(Path.Combine(_rootPath, "Data\\ct.dcm")).Dataset;
-            var studydesc = _dataset.GetSingleValue<string>(DicomTag.StudyDescription);
+            // access at least one item in order to trigger loading of the dictionaries
+            _dataset.GetSingleValue<string>(DicomTag.StudyDescription);
         }
 
         [Benchmark]

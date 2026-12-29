@@ -13,6 +13,7 @@ namespace FellowOakDicom
 {
     public partial class DicomDataset
     {
+        private const string ErrorMessageDoesntSupportValues = "DicomTag doesn't support values.";
 
         /// <summary>
         /// Gets the <see cref="DicomItem"/> of the specified <paramref name="tag"/>.
@@ -189,7 +190,7 @@ namespace FellowOakDicom
             else
             {
                 //Are there any other cases where this method can be called for non DicomElement types?
-                throw new DicomDataException("DicomTag doesn't support values.");
+                throw new DicomDataException(ErrorMessageDoesntSupportValues);
             }
         }
 
@@ -226,7 +227,7 @@ namespace FellowOakDicom
             }
             else
             {
-                throw new DicomDataException("DicomTag doesn't support values.");
+                throw new DicomDataException(ErrorMessageDoesntSupportValues);
             }
         }
 
@@ -314,7 +315,7 @@ namespace FellowOakDicom
             }
             else
             {
-                throw new DicomDataException("DicomTag doesn't support values.");
+                throw new DicomDataException(ErrorMessageDoesntSupportValues);
             }
         }
 
@@ -390,7 +391,7 @@ namespace FellowOakDicom
             }
             else
             {
-                throw new DicomDataException("DicomTag doesn't support values.");
+                throw new DicomDataException(ErrorMessageDoesntSupportValues);
             }
         }
 
@@ -470,7 +471,7 @@ namespace FellowOakDicom
             }
             else
             {
-                throw new DicomDataException("DicomTag doesn't support values.");
+                throw new DicomDataException(ErrorMessageDoesntSupportValues);
             }
         }
 
