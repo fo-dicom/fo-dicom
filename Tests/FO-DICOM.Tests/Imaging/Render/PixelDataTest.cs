@@ -5,6 +5,7 @@
 using FellowOakDicom.Imaging;
 using FellowOakDicom.Imaging.Render;
 using FellowOakDicom.IO.Buffer;
+using FellowOakDicom.TagsAccessors;
 using System;
 using System.Linq;
 using Xunit;
@@ -24,8 +25,8 @@ namespace FellowOakDicom.Tests.Imaging.Render
             var df = DicomFile.Open(TestData.Resolve("IM-0001-0001-0001.dcm"));
             var img = new DicomImage(df.Dataset);
             img.RenderImage(0);
-            Assert.Equal(df.Dataset.GetElem(DicomTag.WindowWidth).Values[0], img.WindowWidth);
-            Assert.Equal(df.Dataset.GetElem(DicomTag.WindowCenter).Values[0], img.WindowCenter);
+            Assert.Equal(df.Dataset.WindowWidth.Values[0], img.WindowWidth);
+            Assert.Equal(df.Dataset.WindowCenter.Values[0], img.WindowCenter);
 
             // an image, that contains one windowing-setting
             df = DicomFile.Open(TestData.Resolve("CR-MONO1-10-chest"));

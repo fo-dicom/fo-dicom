@@ -6,6 +6,8 @@ using FellowOakDicom.Imaging;
 using FellowOakDicom.Imaging.Mathematics;
 using FellowOakDicom.IO;
 using FellowOakDicom.IO.Buffer;
+using FellowOakDicom.TagsAccessors;
+using Microsoft.Extensions.Primitives;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -18,7 +20,7 @@ namespace FellowOakDicom
 {
 
     [DebuggerDisplay("Tag: {FellowOakDicom.DicomDictionary.Default[Tag].Name} ({Tag.Group.ToString(\"X\")},{Tag.Element.ToString(\"X\")}), VR: {ValueRepresentation.Code}, VM: {Count}, Value: {Get<string>()}")]
-    public abstract class DicomElement : DicomItem
+    public abstract class DicomElement : DicomItem, IDicomItems
     {
         protected DicomElement(DicomTag tag, IByteBuffer data)
             : base(tag)
@@ -65,6 +67,10 @@ namespace FellowOakDicom
         protected virtual void ValidateString() { }
 
         public abstract bool Equals(DicomElement other);
+
+        string IDicomItems.StringValue => GetString();
+
+        bool IDicomItems.HasValue => Count > 0;
     }
 
     /// <summary>
@@ -632,7 +638,7 @@ namespace FellowOakDicom
     }
 
     /// <summary>Application Entity (AE)</summary>
-    public class DicomApplicationEntity : DicomMultiStringElement
+    public class DicomApplicationEntity : DicomMultiStringElement, IDicomItemAE, IDicomItemAEs
     {
         #region Public Constructors
 
@@ -654,10 +660,16 @@ namespace FellowOakDicom
 
         #endregion
 
+        #region IDicomItems
+
+        string IDicomItemAE.Value => StringValue;
+        string[] IDicomItemAEs.Values => StringValues;
+
+        #endregion
     }
 
     /// <summary>Age String (AS)</summary>
-    public class DicomAgeString : DicomMultiStringElement
+    public class DicomAgeString : DicomMultiStringElement, IDicomItemAS, IDicomItemASs
     {
 
         #region Public Constructors
@@ -680,10 +692,16 @@ namespace FellowOakDicom
 
         #endregion
 
+        #region IDicomItems
+
+        string IDicomItemAS.Value => StringValue;
+        string[] IDicomItemASs.Values => StringValues;
+
+        #endregion
     }
 
     /// <summary>Attribute Tag (AT)</summary>
-    public class DicomAttributeTag : DicomElement
+    public class DicomAttributeTag : DicomElement, IDicomItemAT, IDicomItemATs
     {
         #region FIELDS
 
@@ -775,17 +793,25 @@ namespace FellowOakDicom
             if (other is DicomAttributeTag otherAttribute)
             {
                 return (this.Values == null && otherAttribute.Values == null)
-                    || (this.Values != null && otherAttribute.Values != null && 
+                    || (this.Values != null && otherAttribute.Values != null &&
                         this.Values.SequenceEqual(otherAttribute.Values));
             }
             return false;
         }
 
         #endregion
+
+        #region IDicomItems
+
+        DicomTag IDicomItemAT.Value => Values[0];
+        DicomTag[] IDicomItemATs.Values => Values;
+
+        #endregion
+
     }
 
     /// <summary>Code String (CS)</summary>
-    public class DicomCodeString : DicomMultiStringElement
+    public class DicomCodeString : DicomMultiStringElement, IDicomItemCS, IDicomItemCSs
     {
         #region Public Constructors
 
@@ -807,10 +833,17 @@ namespace FellowOakDicom
 
         #endregion
 
+        #region IDicomItems
+
+        string IDicomItemCS.Value => StringValue;
+        string[] IDicomItemCSs.Values => StringValues;
+
+        #endregion
+
     }
 
     /// <summary>Date (DA)</summary>
-    public class DicomDate : DicomDateElement
+    public class DicomDate : DicomDateElement, IDicomItemDA, IDicomItemDAs
     {
 
         #region FIELDS
@@ -866,10 +899,16 @@ namespace FellowOakDicom
 
         #endregion
 
+        #region IDicomItems
+
+        DateTime IDicomItemDA.Value => DateValues[0];
+        DateTime[] IDicomItemDAs.Values => DateValues;
+
+        #endregion
     }
 
     /// <summary>Decimal String (DS)</summary>
-    public class DicomDecimalString : DicomMultiStringElement
+    public class DicomDecimalString : DicomMultiStringElement, IDicomItemDS, IDicomItemDSs
     {
 
         #region FIELDS
@@ -987,10 +1026,16 @@ namespace FellowOakDicom
 
         #endregion
 
+        #region IDicomItems
+
+        decimal IDicomItemDS.Value => Values[0];
+        decimal[] IDicomItemDSs.Values => Values;
+
+        #endregion
     }
 
     /// <summary>Date Time (DT)</summary>
-    public class DicomDateTime : DicomDateElement
+    public class DicomDateTime : DicomDateElement, IDicomItemDT, IDicomItemDTs
     {
         #region Public Constructors
 
@@ -1076,10 +1121,17 @@ namespace FellowOakDicom
         }
 
         #endregion
+
+        #region IDicomItems
+
+        DateTime IDicomItemDT.Value => DateValues[0];
+        DateTime[] IDicomItemDTs.Values => DateValues;
+
+        #endregion
     }
 
     /// <summary>Floating Point Double (FD)</summary>
-    public class DicomFloatingPointDouble : DicomValueElement<double>
+    public class DicomFloatingPointDouble : DicomValueElement<double>, IDicomItemFD, IDicomItemFDs
     {
         #region Public Constructors
 
@@ -1100,10 +1152,17 @@ namespace FellowOakDicom
         public override DicomVR ValueRepresentation => DicomVR.FD;
 
         #endregion
+
+        #region IDicomItems
+
+        double IDicomItemFD.Value => Values[0];
+        double[] IDicomItemFDs.Values => Values;
+
+        #endregion
     }
 
     /// <summary>Floating Point Single (FL)</summary>
-    public class DicomFloatingPointSingle : DicomValueElement<float>
+    public class DicomFloatingPointSingle : DicomValueElement<float>, IDicomItemFL, IDicomItemFLs
     {
         #region Public Constructors
 
@@ -1124,10 +1183,17 @@ namespace FellowOakDicom
         public override DicomVR ValueRepresentation => DicomVR.FL;
 
         #endregion
+
+        #region IDicomItems
+
+        float IDicomItemFL.Value => Values[0];
+        float[] IDicomItemFLs.Values => Values;
+
+        #endregion
     }
 
     /// <summary>Integer String (IS)</summary>
-    public class DicomIntegerString : DicomMultiStringElement
+    public class DicomIntegerString : DicomMultiStringElement, IDicomItemIS, IDicomItemISs
     {
         #region Public Constructors
 
@@ -1249,10 +1315,17 @@ namespace FellowOakDicom
             }
         }
         #endregion
+
+        #region IDicomItems
+
+        int IDicomItemIS.Value => Values[0];
+        int[] IDicomItemISs.Values => Values;
+
+        #endregion
     }
 
     /// <summary>Long String (LO)</summary>
-    public class DicomLongString : DicomMultiStringElement
+    public class DicomLongString : DicomMultiStringElement, IDicomItemLO, IDicomItemLOs
     {
         #region Public Constructors
 
@@ -1273,10 +1346,17 @@ namespace FellowOakDicom
         public override DicomVR ValueRepresentation => DicomVR.LO;
 
         #endregion
+
+        #region IDicomItems
+
+        string IDicomItemLO.Value => StringValue;
+        string[] IDicomItemLOs.Values => StringValues;
+
+        #endregion
     }
 
     /// <summary>Long Text (LT)</summary>
-    public class DicomLongText : DicomStringElement
+    public class DicomLongText : DicomStringElement, IDicomItemLT
     {
         #region Public Constructors
 
@@ -1297,10 +1377,16 @@ namespace FellowOakDicom
         public override DicomVR ValueRepresentation => DicomVR.LT;
 
         #endregion
+
+        #region IDicomItems
+
+        string IDicomItemLT.Value => StringValue;
+
+        #endregion
     }
 
     /// <summary>Other Byte (OB)</summary>
-    public class DicomOtherByte : DicomValueElement<byte>
+    public class DicomOtherByte : DicomValueElement<byte>, IDicomItemOB, IDicomItemOBOW
     {
         #region Public Constructors
 
@@ -1372,10 +1458,20 @@ namespace FellowOakDicom
             // do not check length of items
         }
 
+        #region IDicomItems
+
+        byte[] IDicomItemOB.Values => Values;
+        bool IDicomItemOBOW.HasOtherByteData => true;
+        bool IDicomItemOBOW.HasOtherWordData => false;
+        byte[] IDicomItemOBOW.OtherByteValues => Values;
+        ushort[] IDicomItemOBOW.OtherWordValues => null;
+
+
+        #endregion
     }
 
     /// <summary>Other Word (OW)</summary>
-    public class DicomOtherWord : DicomValueElement<ushort>
+    public class DicomOtherWord : DicomValueElement<ushort>, IDicomItemOW, IDicomItemOBOW, IDicomItemUSOWs, IDicomItemUSSSOWs
     {
         #region Public Constructors
 
@@ -1411,10 +1507,28 @@ namespace FellowOakDicom
             // do not check length of items
         }
 
+        #region IDicomItems
+
+        ushort[] IDicomItemOW.Values => Values;
+        bool IDicomItemOBOW.HasOtherByteData => false;
+        bool IDicomItemOBOW.HasOtherWordData => true;
+        byte[] IDicomItemOBOW.OtherByteValues => null;
+        ushort[] IDicomItemOBOW.OtherWordValues => Values;
+        bool IDicomItemUSOWs.HasUsignedShort => false;
+        bool IDicomItemUSOWs.HasOtherWord => true;
+        ushort[] IDicomItemUSOWs.Values => Values;
+        bool IDicomItemUSSSOWs.HasUnsignedShort => false;
+        bool IDicomItemUSSSOWs.HasSignedShort => false;
+        bool IDicomItemUSSSOWs.HasOtherWord => true;
+        ushort[] IDicomItemUSSSOWs.UnsignedShortValues => default;
+        ushort[] IDicomItemUSSSOWs.OtherWordValues => Values;
+        short[] IDicomItemUSSSOWs.SignedShortValues => default;
+
+        #endregion
     }
 
     /// <summary>Other Long (OL)</summary>
-    public class DicomOtherLong : DicomValueElement<uint>
+    public class DicomOtherLong : DicomValueElement<uint>, IDicomItemOL
     {
         #region Public Constructors
 
@@ -1440,10 +1554,16 @@ namespace FellowOakDicom
         {
             // do not check length of items
         }
+
+        #region IDicomItems
+
+        uint[] IDicomItemOL.Values => Values;
+
+        #endregion
     }
 
     /// <summary>Other Double (OD)</summary>
-    public class DicomOtherDouble : DicomValueElement<double>
+    public class DicomOtherDouble : DicomValueElement<double>, IDicomItemOD
     {
         #region Public Constructors
 
@@ -1470,10 +1590,15 @@ namespace FellowOakDicom
             // do not check length of items
         }
 
+        #region IDicomItems
+
+        double[] IDicomItemOD.Values => Values;
+
+        #endregion
     }
 
     /// <summary>Other Float (OF)</summary>
-    public class DicomOtherFloat : DicomValueElement<float>
+    public class DicomOtherFloat : DicomValueElement<float>, IDicomItemOF
     {
         #region Public Constructors
 
@@ -1499,10 +1624,16 @@ namespace FellowOakDicom
         {
             // do not check length of items
         }
+
+        #region IDicomItems
+
+        float[] IDicomItemOF.Values => Values;
+
+        #endregion    
     }
 
     /// <summary>Other Very Long (OV)</summary>
-    public class DicomOtherVeryLong : DicomValueElement<ulong>
+    public class DicomOtherVeryLong : DicomValueElement<ulong>, IDicomItemOV
     {
         #region Public Constructors
 
@@ -1528,10 +1659,16 @@ namespace FellowOakDicom
         {
             // do not check length of items
         }
+
+        #region IDicomItems
+
+        ulong[] IDicomItemOV.Values => Values;
+
+        #endregion
     }
 
     /// <summary>Person Name (PN)</summary>
-    public sealed class DicomPersonName : DicomMultiStringElement
+    public sealed class DicomPersonName : DicomMultiStringElement, IDicomItemPN, IDicomItemPNs
     {
         #region Public Constructors
 
@@ -1586,10 +1723,16 @@ namespace FellowOakDicom
 
         #endregion
 
+        #region IDicomItems
+
+        PersonName IDicomItemPN.Value => Values[0];
+        PersonName[] IDicomItemPNs.Values => Values;
+
+        #endregion
     }
 
     /// <summary>Short String (SH)</summary>
-    public class DicomShortString : DicomMultiStringElement
+    public class DicomShortString : DicomMultiStringElement, IDicomItemSH, IDicomItemSHs
     {
         #region Public Constructors
 
@@ -1610,10 +1753,17 @@ namespace FellowOakDicom
         public override DicomVR ValueRepresentation => DicomVR.SH;
 
         #endregion
+
+        #region IDicomItems
+
+        string IDicomItemSH.Value => StringValue;
+        string[] IDicomItemSHs.Values => StringValues;
+
+        #endregion
     }
 
     /// <summary>Signed Long (SL)</summary>
-    public class DicomSignedLong : DicomValueElement<int>
+    public class DicomSignedLong : DicomValueElement<int>, IDicomItemSL, IDicomItemSLs
     {
         #region Public Constructors
 
@@ -1634,10 +1784,17 @@ namespace FellowOakDicom
         public override DicomVR ValueRepresentation => DicomVR.SL;
 
         #endregion
+
+        #region IDicomItems
+
+        int IDicomItemSL.Value => Values[0];
+        int[] IDicomItemSLs.Values => Values;
+
+        #endregion
     }
 
     /// <summary>Signed Short (SS)</summary>
-    public class DicomSignedShort : DicomValueElement<short>
+    public class DicomSignedShort : DicomValueElement<short>, IDicomItemSS, IDicomItemSSs, IDicomItemUSSS, IDicomItemUSSSs, IDicomItemUSSSOWs
     {
         #region Public Constructors
 
@@ -1658,7 +1815,7 @@ namespace FellowOakDicom
         public override DicomVR ValueRepresentation => DicomVR.SS;
 
         #endregion
-        
+
         #region Public Members
 
         public override T Get<T>(int item = -1)
@@ -1669,10 +1826,31 @@ namespace FellowOakDicom
         }
 
         #endregion
+
+        #region IDicomItems
+
+        short IDicomItemSS.Value => Values[0];
+        short[] IDicomItemSSs.Values => Values;
+        bool IDicomItemUSSS.HasUnsignedShort => false;
+        bool IDicomItemUSSS.HasSignedShort => true;
+        ushort IDicomItemUSSS.UnsignedShortValue => default;
+        short IDicomItemUSSS.SignedShortValue => Values[0];
+        bool IDicomItemUSSSs.HasUnsignedShort => false;
+        bool IDicomItemUSSSs.HasSignedShort => true;
+        ushort[] IDicomItemUSSSs.UnsignedShortValues => default;
+        short[] IDicomItemUSSSs.SignedShortValues => Values;
+        bool IDicomItemUSSSOWs.HasUnsignedShort => false;
+        bool IDicomItemUSSSOWs.HasSignedShort => true;
+        bool IDicomItemUSSSOWs.HasOtherWord => false;
+        ushort[] IDicomItemUSSSOWs.UnsignedShortValues => default;
+        ushort[] IDicomItemUSSSOWs.OtherWordValues => default;
+        short[] IDicomItemUSSSOWs.SignedShortValues => Values;
+
+        #endregion
     }
 
     /// <summary>Short Text (ST)</summary>
-    public class DicomShortText : DicomMultiStringElement
+    public class DicomShortText : DicomMultiStringElement, IDicomItemST, IDicomItemSTs
     {
         #region Public Constructors
 
@@ -1693,10 +1871,17 @@ namespace FellowOakDicom
         public override DicomVR ValueRepresentation => DicomVR.ST;
 
         #endregion
+
+        #region IDicomItems
+
+        string IDicomItemST.Value => StringValue;
+        string[] IDicomItemSTs.Values => StringValues;
+
+        #endregion
     }
 
     /// <summary>Signed Very Long (SV)</summary>
-    public class DicomSignedVeryLong : DicomValueElement<long>
+    public class DicomSignedVeryLong : DicomValueElement<long>, IDicomItemSV, IDicomItemSVs
     {
         #region Public Constructors
 
@@ -1717,10 +1902,17 @@ namespace FellowOakDicom
         public override DicomVR ValueRepresentation => DicomVR.SV;
 
         #endregion
+
+        #region IDicomItems
+
+        long IDicomItemSV.Value => Values[0];
+        long[] IDicomItemSVs.Values => Values;
+
+        #endregion
     }
 
     /// <summary>Time (TM)</summary>
-    public class DicomTime : DicomDateElement
+    public class DicomTime : DicomDateElement, IDicomItemTM, IDicomItemTMs
     {
         #region Public Constructors
 
@@ -1817,10 +2009,17 @@ namespace FellowOakDicom
         }
 
         #endregion
+
+        #region IDicomItems
+
+        DateTime IDicomItemTM.Value => DateValues[0];
+        DateTime[] IDicomItemTMs.Values => DateValues;
+
+        #endregion
     }
 
     /// <summary>Unlimited Characters (UC)</summary>
-    public class DicomUnlimitedCharacters : DicomMultiStringElement
+    public class DicomUnlimitedCharacters : DicomMultiStringElement, IDicomItemUC, IDicomItemUCs
     {
         #region Public Constructors
 
@@ -1847,10 +2046,16 @@ namespace FellowOakDicom
             // do not validate the number of items
         }
 
+        #region IDicomItems
+
+        string IDicomItemUC.Value => StringValue;
+        string[] IDicomItemUCs.Values => StringValues;
+
+        #endregion
     }
 
     /// <summary>Unique Identifier (UI)</summary>
-    public class DicomUniqueIdentifier : DicomMultiStringElement
+    public class DicomUniqueIdentifier : DicomMultiStringElement, IDicomItemUI, IDicomItemUIs
     {
 
         #region FIELDS
@@ -1933,13 +2138,20 @@ namespace FellowOakDicom
         {
             if (_values == null)
             {
-                _values = base.Get<string[]>().Select(s => DicomUID.Parse(s)).ToArray();
+                _values = StringValues.Select(s => DicomUID.Parse(s)).ToArray();
             }
         }
+
+        #region IDicomItems
+
+        DicomUID IDicomItemUI.Value => Values[0];
+        DicomUID[] IDicomItemUIs.Values => Values;
+
+        #endregion
     }
 
     /// <summary>Unsigned Long (UL)</summary>
-    public class DicomUnsignedLong : DicomValueElement<uint>
+    public class DicomUnsignedLong : DicomValueElement<uint>, IDicomItemUL, IDicomItemULs
     {
         #region Public Constructors
 
@@ -1960,10 +2172,17 @@ namespace FellowOakDicom
         public override DicomVR ValueRepresentation => DicomVR.UL;
 
         #endregion
+
+        #region IDicomItems
+
+        uint IDicomItemUL.Value => Values[0];
+        uint[] IDicomItemULs.Values => Values;
+
+        #endregion
     }
 
     /// <summary>Unknown (UN)</summary>
-    public class DicomUnknown : DicomOtherByte
+    public class DicomUnknown : DicomOtherByte, IDicomItemUN
     {
         #region Public Constructors
 
@@ -1990,10 +2209,13 @@ namespace FellowOakDicom
             // do not validate number of items
         }
 
+        #region IDicomItems
+
+        #endregion
     }
 
     /// <summary>Universal Resource Identifier or Universal Resource Locator (UR)</summary>
-    public class DicomUniversalResource : DicomMultiStringElement
+    public class DicomUniversalResource : DicomMultiStringElement, IDicomItemUR, IDicomItemURs
     {
         #region Public Constructors
 
@@ -2014,10 +2236,17 @@ namespace FellowOakDicom
         public override DicomVR ValueRepresentation => DicomVR.UR;
 
         #endregion
+
+        #region IDicomItems
+
+        string IDicomItemUR.Value => StringValue;
+        string[] IDicomItemURs.Values => StringValues;
+
+        #endregion
     }
 
     /// <summary>Unsigned Short (US)</summary>
-    public class DicomUnsignedShort : DicomValueElement<ushort>
+    public class DicomUnsignedShort : DicomValueElement<ushort>, IDicomItemUS, IDicomItemUSs, IDicomItemUSSS, IDicomItemUSSSs, IDicomItemUSOWs, IDicomItemUSSSOWs
     {
         #region Public Constructors
 
@@ -2049,10 +2278,34 @@ namespace FellowOakDicom
         }
 
         #endregion
+
+        #region IDicomItems
+
+        ushort IDicomItemUS.Value => Values[0];
+        ushort[] IDicomItemUSs.Values => Values;
+        bool IDicomItemUSSS.HasUnsignedShort => true;
+        bool IDicomItemUSSS.HasSignedShort => false;
+        ushort IDicomItemUSSS.UnsignedShortValue => Values[0];
+        short IDicomItemUSSS.SignedShortValue => default;
+        bool IDicomItemUSSSs.HasUnsignedShort => true;
+        bool IDicomItemUSSSs.HasSignedShort => false;
+        ushort[] IDicomItemUSSSs.UnsignedShortValues => Values;
+        short[] IDicomItemUSSSs.SignedShortValues => default;
+        bool IDicomItemUSOWs.HasUsignedShort => true;
+        bool IDicomItemUSOWs.HasOtherWord => false;
+        ushort[] IDicomItemUSOWs.Values => Values;
+        bool IDicomItemUSSSOWs.HasUnsignedShort => true;
+        bool IDicomItemUSSSOWs.HasSignedShort => false;
+        bool IDicomItemUSSSOWs.HasOtherWord => false;
+        ushort[] IDicomItemUSSSOWs.UnsignedShortValues => Values;
+        ushort[] IDicomItemUSSSOWs.OtherWordValues => default;
+        short[] IDicomItemUSSSOWs.SignedShortValues => default;
+
+        #endregion
     }
 
     /// <summary>Unlimited Text (UT)</summary>
-    public class DicomUnlimitedText : DicomStringElement
+    public class DicomUnlimitedText : DicomStringElement, IDicomItemUT
     {
         #region Public Constructors
 
@@ -2073,10 +2326,16 @@ namespace FellowOakDicom
         public override DicomVR ValueRepresentation => DicomVR.UT;
 
         #endregion
+
+        #region IDicomItems
+
+        string IDicomItemUT.Value => StringValue;
+
+        #endregion
     }
 
     /// <summary>Unsigned Very Long (UV)</summary>
-    public class DicomUnsignedVeryLong : DicomValueElement<ulong>
+    public class DicomUnsignedVeryLong : DicomValueElement<ulong>, IDicomItemUV, IDicomItemUVs
     {
         #region Public Constructors
 
@@ -2095,6 +2354,13 @@ namespace FellowOakDicom
         #region Public Properties
 
         public override DicomVR ValueRepresentation => DicomVR.UV;
+
+        #endregion
+
+        #region IDicomItems
+
+        ulong IDicomItemUV.Value => Values[0];
+        ulong[] IDicomItemUVs.Values => Values;
 
         #endregion
     }

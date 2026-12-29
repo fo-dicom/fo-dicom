@@ -2,6 +2,7 @@
 // Licensed under the Microsoft Public License (MS-PL).
 #nullable disable
 
+using FellowOakDicom.TagsAccessors;
 using System.Text;
 
 namespace FellowOakDicom.Network
@@ -97,7 +98,7 @@ namespace FellowOakDicom.Network
 
                 if (Command.Contains(DicomTag.OffendingElement))
                 {
-                    var tags = Command.GetElem(DicomTag.OffendingElement).Values;
+                    var tags = Command.OffendingElement.Values;
                     if (tags.Length > 0)
                     {
                         sb.Append("\n\t\tTags:\t\t");

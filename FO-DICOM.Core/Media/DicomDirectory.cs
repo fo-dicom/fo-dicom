@@ -5,6 +5,7 @@
 using FellowOakDicom.IO;
 using FellowOakDicom.IO.Reader;
 using FellowOakDicom.IO.Writer;
+using FellowOakDicom.TagsAccessors;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.IO;
@@ -670,14 +671,14 @@ namespace FellowOakDicom.Media
         private DicomDirectoryRecord CreatePatientRecord(DicomDataset dataset)
         {
             var patientId = dataset.GetSingleValueOrDefault(DicomTag.PatientID, string.Empty);
-            var patientName = dataset.TryGetSingleValue(DicomTag.PatientName, out var dummy) ? dummy : PersonName.Empty;
+            var patientName = dataset.PatientName.TryGetValue(out var dummy) ? dummy : PersonName.Empty;
 
             var currentPatient = RootDirectoryRecord;
 
             while (currentPatient != null)
             {
                 var currPatId = currentPatient.Key;
-                var currPatName = currentPatient.TryGetSingleValue(DicomTag.PatientName, out var dummy1) ? dummy1 : PersonName.Empty;
+                var currPatName = currentPatient.PatientName.TryGetValue(out var dummy1) ? dummy1 : PersonName.Empty;
 
                 if (currPatId == patientId && PersonName.HaveSameContent(currPatName, patientName))
                 {

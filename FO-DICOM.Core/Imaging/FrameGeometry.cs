@@ -3,9 +3,9 @@
 #nullable disable
 
 using FellowOakDicom.Imaging.Mathematics;
+using FellowOakDicom.TagsAccessors;
 using System;
 using System.Collections.Generic;
-using System.Net;
 
 namespace FellowOakDicom.Imaging
 {
@@ -378,15 +378,15 @@ namespace FellowOakDicom.Imaging
                         out decimal row_spacing, out decimal col_spacing,
                         out decimal row_length, out decimal col_length)
         {
-            var imageorientation = dicomDataset.GetElem(DicomTag.ImageOrientationPatient).Values;
+            var imageorientation = dicomDataset.ImageOrientationPatient.Values;
             rowDir = new Vector3<decimal>(imageorientation, 0);
             colDir = new Vector3<decimal>(imageorientation, 3);
             // compute nrm to row and col (i.e. cross product of row and col unit vectors)
             normalDir = rowDir.CrossProduct(colDir);
 
-            pos = new Point3<decimal>(dicomDataset.GetElem(DicomTag.ImagePositionPatient).Values);
+            pos = new Point3<decimal>(dicomDataset.ImagePositionPatient.Values);
 
-            var spacings = dicomDataset.GetElem(DicomTag.PixelSpacing).Values;
+            var spacings = dicomDataset.PixelSpacing.Values;
             row_spacing = spacings[0];
             col_spacing = spacings[1];
 

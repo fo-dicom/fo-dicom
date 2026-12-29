@@ -4,6 +4,7 @@
 
 using System;
 using Xunit;
+using FellowOakDicom.TagsAccessors;
 
 namespace FellowOakDicom.Tests
 {
@@ -15,40 +16,40 @@ namespace FellowOakDicom.Tests
         [Fact]
         public void Get_ValueCount_Succeeds()
         {
-            Assert.Equal(_stringTestData.Values.Length, _stringTestData.Dataset.GetElem(_stringTestData.Tag).Count);
+            Assert.Equal(_stringTestData.Values.Length, _stringTestData.Dataset.SOPClassesSupported.Values.Length);
         }
 
         [Fact]
         public void GetElem_TagMissing_ShouldThrow()
         {
-            var tag = DicomTag.SOPClassesSupported;
             var dataset = new DicomDataset();
 
-            var e = Record.Exception(() => dataset.GetElem(tag));
-            Assert.IsType<DicomDataException>(e);
+            var e = Record.Exception(() => dataset.SOPClassesSupported.Values);
+            Assert.IsType<NullReferenceException>(e);
         }
 
 
         [Fact]
         public void Get_Value_Succeeds()
         {
-            Assert.Equal(_uLTestData.Values[1], _uLTestData.Dataset.GetElem(_uLTestData.Tag).Values[1]);
+            Assert.Equal(_uLTestData.Values[1], _uLTestData.Dataset.SimpleFrameList.Values[1]);
         }
 
         [Fact]
         public void Get_Value_TagMissing_ShouldThrow()
         {
-            var tag = DicomTag.SimpleFrameList;
             var dataset = new DicomDataset();
 
-            var e = Record.Exception(() => dataset.GetElem(tag).Values[0]);
-            Assert.IsType<DicomDataException>(e);
+            var e = Record.Exception(() => dataset.SimpleFrameList.Values[0]);
+            Assert.IsType<NullReferenceException>(e);
+            var ex = Record.Exception(() => dataset.SimpleFrameList.GetValues());
+            Assert.IsType<NullReferenceException>(e);
         }
 
         [Fact]
         public void Get_Value_OutOfRange_ShouldThrow()
         {
-            var e = Record.Exception(() => _uLTestData.Dataset.GetElem(_uLTestData.Tag).Values[_uLTestData.Values.Length]);
+            var e = Record.Exception(() => _uLTestData.Dataset.SimpleFrameList.Values[_uLTestData.Values.Length]);
 
             Assert.IsType<IndexOutOfRangeException>(e);
         }
@@ -56,7 +57,7 @@ namespace FellowOakDicom.Tests
         [Fact]
         public void Get_Value_NegativeIndex_OutOfRange_ShouldThrow()
         {
-            var e = Record.Exception(() => _uLTestData.Dataset.GetElem(_uLTestData.Tag).Values[-1]);
+            var e = Record.Exception(() => _uLTestData.Dataset.SimpleFrameList.Values[-1]);
 
             Assert.IsType<IndexOutOfRangeException>(e);
         }
@@ -64,17 +65,16 @@ namespace FellowOakDicom.Tests
         [Fact]
         public void TryGet_Value_Success()
         {
-            bool success = _uLTestData.Dataset.TryGetElem(_uLTestData.Tag, out var elem);
+            bool success = _uLTestData.Dataset.SimpleFrameList.TryGetValues(out var values);
 
             Assert.True(success);
-            Assert.Equal(_uLTestData.Values[0], elem.Values[0]);
+            Assert.Equal(_uLTestData.Values[0], values[0]);
         }
 
         [Fact]
         public void Get_Values_Succeeds()
         {
-            Assert.Equal(_uLTestData.Values,
-                           _uLTestData.Dataset.GetElem(_uLTestData.Tag).Values);
+            Assert.Equal(_uLTestData.Values, _uLTestData.Dataset.SimpleFrameList.Values);
         }
 
         [Fact]
@@ -82,22 +82,22 @@ namespace FellowOakDicom.Tests
         {
             var ds = new DicomDataset();
 
-            var e = Record.Exception(() => ds.GetElem(_uLTestData.Tag).Values);
+            var e = Record.Exception(() => ds.SimpleFrameList.Values);
 
-            Assert.IsType<DicomDataException>(e);
+            Assert.IsType<NullReferenceException>(e);
         }
 
         [Fact]
         public void Get_Values_EmptyArray_Success()
         {
-            Assert.Equal(_emptyStringTestData.Dataset.GetElem(_emptyStringTestData.Tag).StringValues, Array.Empty<string>());
+            Assert.Equal(_emptyStringTestData.Dataset.SOPClassesSupported.Values, Array.Empty<DicomUID>());
         }
 
         [Fact]
         public void Try_Get_Values_TagMissing_Fails()
         {
             var dataset = new DicomDataset();
-            bool success = dataset.TryGetElem(DicomTag.SOPClassesSupported, out var _);
+            bool success = dataset.SOPClassesSupported.TryGetValues(out var _);
 
             Assert.False(success);
         }
@@ -105,32 +105,35 @@ namespace FellowOakDicom.Tests
         [Fact]
         public void Try_Get_Values_TagEmpty_Success()
         {
-            bool success = _emptyStringTestData.Dataset.TryGetElem(_emptyStringTestData.Tag, out var testElem);
+            bool success = _emptyStringTestData.Dataset.SOPClassesSupported.TryGetValues(out var _);
+            bool exists = _emptyStringTestData.Dataset.SOPClassesSupported.Exists;
+            var values = _emptyStringTestData.Dataset.SOPClassesSupported.Values;
 
-            Assert.True(success);
-            Assert.Equal(Array.Empty<string>(), testElem.StringValues);
+            Assert.True(exists);
+            Assert.False(success);
+            Assert.Equal(Array.Empty<DicomUID>(), values);
         }
 
         [Fact]
         public void Get_SingleValue_Success()
         {
-            Assert.Equal(_singleValueTestData.Values[0], _singleValueTestData.Dataset.GetElem(_singleValueTestData.Tag).StringValue);
+            Assert.Equal(_singleValueTestData.Values[0], _singleValueTestData.Dataset.Modality.StringValue);
         }
 
         [Fact]
         public void TryGet_SingleValue_Success()
         {
-            bool success = _singleValueTestData.Dataset.TryGetElem(_singleValueTestData.Tag, out var testElem);
+            bool success = _singleValueTestData.Dataset.Modality.TryGetValue(out var value);
 
             Assert.True(success);
-            Assert.Equal(_singleValueTestData.Values[0], testElem.StringValue);
+            Assert.Equal(_singleValueTestData.Values[0], value);
         }
 
         [Fact]
         public void TryGet_SingleValue_Fail()
         {
             var ds = new DicomDataset();
-            bool success = ds.TryGetElem(DicomTag.Modality, out var _);
+            bool success = ds.Modality.TryGetValue(out var _);
 
             Assert.False(success);
         }
@@ -206,14 +209,14 @@ namespace FellowOakDicom.Tests
         #endregion
 
         #region Support data
-        private readonly DatasetTestData<DicomTagULs, uint> _uLTestData = new(DicomTag.SimpleFrameList, [1, 2, 3]);
-        private readonly DatasetTestData<DicomTagUIs, string> _stringTestData = new(DicomTag.SOPClassesSupported, ["1.2.3", "4.5.6", "7.8.8.9"]);
-        private readonly DatasetTestData<DicomTagUIs, string> _emptyStringTestData = new(DicomTag.SOPClassesSupported, []);
-        private readonly DatasetTestData<DicomTagCS, string> _singleValueTestData = new(DicomTag.Modality, ["CT"]);
+        private readonly DatasetTestData<uint> _uLTestData = new(DicomTag.SimpleFrameList, [1, 2, 3]);
+        private readonly DatasetTestData<string> _stringTestData = new(DicomTag.SOPClassesSupported, ["1.2.3", "4.5.6", "7.8.8.9"]);
+        private readonly DatasetTestData<string> _emptyStringTestData = new(DicomTag.SOPClassesSupported, []);
+        private readonly DatasetTestData<string> _singleValueTestData = new(DicomTag.Modality, ["CT"]);
 
-        private class DatasetTestData<U, T> where U : DicomTag
+        private class DatasetTestData<T>
         {
-            public DatasetTestData(U tag, T[] values)
+            public DatasetTestData(DicomTag tag, T[] values)
             {
                 Dataset = [];
                 Tag = tag;
@@ -222,7 +225,7 @@ namespace FellowOakDicom.Tests
                 Dataset.Add(tag, values);
             }
 
-            public U Tag { get; private set; }
+            public DicomTag Tag { get; private set; }
             public DicomDataset Dataset { get; private set; }
             public T[] Values { get; private set; }
         }

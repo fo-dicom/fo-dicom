@@ -4,6 +4,7 @@
 
 using FellowOakDicom.IO.Buffer;
 using FellowOakDicom.Serialization;
+using FellowOakDicom.TagsAccessors;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
@@ -477,7 +478,7 @@ namespace FellowOakDicom.Tests.Serialization
 }
 ";
             var reconstituated = JsonConvert.DeserializeObject<DicomDataset>(json, new JsonDicomConverter());
-            var buffer = reconstituated.GetElem(DicomTag.SelectorSLValue).Buffer as IBulkDataUriByteBuffer;
+            var buffer = reconstituated.GetDicomItem<DicomElement>(DicomTag.SelectorSLValue).Buffer as IBulkDataUriByteBuffer;
             Assert.NotNull(buffer);
             Assert.Equal("http://www.example.com/testdicom.dcm", buffer.BulkDataUri);
         }
@@ -1089,7 +1090,7 @@ namespace FellowOakDicom.Tests.Serialization
             var json = JsonConvert.SerializeObject(dicomDataset, new JsonDicomConverter());
             JObject.Parse(json);
             DicomDataset deserializedDataset = JsonConvert.DeserializeObject<DicomDataset>(json, new JsonDicomConverter());
-            var recoveredString = deserializedDataset.GetElem(DicomTag.Acceleration).StringValue;
+            var recoveredString = deserializedDataset.Acceleration.StringValue;
             Assert.Equal("0", recoveredString);
         }
 
@@ -1106,7 +1107,7 @@ namespace FellowOakDicom.Tests.Serialization
             var json = JsonConvert.SerializeObject(dicomDataset, new JsonDicomConverter());
             JObject.Parse(json);
             DicomDataset deserializedDataset = JsonConvert.DeserializeObject<DicomDataset>(json, new JsonDicomConverter());
-            var recoveredString = deserializedDataset.GetElem(DicomTag.Acceleration).StringValue;
+            var recoveredString = deserializedDataset.Acceleration.StringValue;
             Assert.Equal(validAccelarationValue, recoveredString);
         }
 

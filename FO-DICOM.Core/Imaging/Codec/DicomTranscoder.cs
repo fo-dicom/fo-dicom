@@ -5,6 +5,7 @@
 using FellowOakDicom.Imaging.Render;
 using FellowOakDicom.IO.Buffer;
 using FellowOakDicom.IO.Writer;
+using FellowOakDicom.TagsAccessors;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -288,22 +289,22 @@ namespace FellowOakDicom.Imaging.Codec
                 var methods = new List<string>();
                 if (newDataset.Contains(DicomTag.LossyImageCompressionMethod))
                 {
-                    methods.AddRange(newDataset.GetElem(DicomTag.LossyImageCompressionMethod).StringValues);
+                    methods.AddRange(newDataset.LossyImageCompressionMethod.Values);
                 }
 
                 methods.Add(outSyntax.LossyCompressionMethod);
                 newDataset.AddOrUpdate(new DicomCodeString(DicomTag.LossyImageCompressionMethod, methods.ToArray()));
 
-                double oldSize = oldPixelData.GetFrame(0).Size;
-                double newSize = newPixelData.GetFrame(0).Size;
+                decimal oldSize = oldPixelData.GetFrame(0).Size;
+                decimal newSize = newPixelData.GetFrame(0).Size;
 
-                List<string> ratios = new List<string>();
+                List<decimal> ratios = new List<decimal>();
                 if (newDataset.Contains(DicomTag.LossyImageCompressionRatio))
                 {
-                    ratios.AddRange(newDataset.GetElem(DicomTag.LossyImageCompressionRatio).StringValues);
+                    ratios.AddRange(newDataset.LossyImageCompressionRatio.Values);
                 }
 
-                ratios.Add(string.Format(CultureInfo.InvariantCulture, "{0:0.000}", oldSize / newSize));
+                ratios.Add(oldSize / newSize);
                 newDataset.AddOrUpdate(new DicomDecimalString(DicomTag.LossyImageCompressionRatio, ratios.ToArray()));
             }
 
