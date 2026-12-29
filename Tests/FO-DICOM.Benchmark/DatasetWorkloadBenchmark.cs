@@ -128,7 +128,7 @@ namespace FellowOakDicom.Benchmark
             var ds = new DicomDataset();
             ds.Add(new DicomUniqueIdentifier(DicomTag.SOPInstanceUID, new MemoryByteBuffer("1.2.34565.151321243214"u8.ToArray())));
 
-            var uid = ds.GetSingleValue(DicomTag.SOPInstanceUID);
+            var uid = ds.GetSingleValue<DicomUID>(DicomTag.SOPInstanceUID);
             return uid;
         }
 
@@ -138,8 +138,8 @@ namespace FellowOakDicom.Benchmark
             var ds = new DicomDataset();
             ds.Add(new DicomUniqueIdentifier(DicomTag.SOPInstanceUID, new MemoryByteBuffer("1.2.34565.151321243214"u8.ToArray())));
 
-            var uid1 = ds.GetSingleValue(DicomTag.SOPInstanceUID);
-            var uid = ds.GetSingleValue(DicomTag.SOPInstanceUID);
+            var uid1 = ds.GetSingleValue<DicomUID>(DicomTag.SOPInstanceUID);
+            var uid = ds.GetSingleValue<DicomUID>(DicomTag.SOPInstanceUID);
             return uid;
         }
 

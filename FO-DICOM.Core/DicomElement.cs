@@ -1677,6 +1677,10 @@ namespace FellowOakDicom
         {
         }
 
+        public DicomPersonName(DicomTag tag, params PersonName[] values)
+            : base(tag, values.Select(p => p.StringValue).ToArray())
+        { }
+
         public DicomPersonName(
             DicomTag tag,
             string Last,
@@ -1854,8 +1858,8 @@ namespace FellowOakDicom
     {
         #region Public Constructors
 
-        public DicomShortText(DicomTag tag, string value)
-            : base(tag, value)
+        public DicomShortText(DicomTag tag, params string[] values)
+            : base(tag, values)
         {
         }
 
@@ -2219,8 +2223,8 @@ namespace FellowOakDicom
     {
         #region Public Constructors
 
-        public DicomUniversalResource(DicomTag tag, string value)
-            : base(tag, value)
+        public DicomUniversalResource(DicomTag tag, params string[] values)
+            : base(tag, values)
         {
         }
 
