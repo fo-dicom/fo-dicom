@@ -5,7 +5,9 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
+using System.Text;
 using Xunit;
 using Xunit.Abstractions;
 
@@ -114,6 +116,55 @@ namespace FellowOakDicom.Tests
         public void VerifyDicomStandardTags()
         {
             Assert.Equal("Current Frame Functional Groups Sequence", new DicomTag(0x0006, 0x0001).DictionaryEntry.Name);
+        }
+
+        [Theory]
+        [InlineData("<tag group=\"0010\" element=\"0010\" vr=\"PN\">PatientName</tag>", "vm")]
+        [InlineData("<tag element=\"0010\" keyword=\"PatientName\" vr=\"PN\" vm=\"1\">Patient's Name</tag>", "group")]
+        [InlineData("<tag group=\"0010\" keyword=\"PatientName\" vr=\"PN\" vm=\"1\">Patient's Name</tag>", "element")]
+        public void Process_TagMissingRequiredAttribute_ThrowsDicomDataException(string tagXml, string missingAttribute)
+        {
+            var xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><dictionary>" + tagXml + "</dictionary>";
+            using var stream = new MemoryStream(Encoding.UTF8.GetBytes(xml));
+            var reader = new DicomDictionaryReader(new DicomDictionary(), DicomDictionaryFormat.XML, stream);
+
+            var exception = Assert.Throws<DicomDataException>(() => reader.Process());
+
+            Assert.Contains(missingAttribute, exception.Message);
+        }
+
+        [Fact]
+        public void PrivateDictionary_GetPrivateCreator_ReturnsCreator()
+        {
+            var dict = new DicomDictionary();
+            var privateDict = dict[new DicomPrivateCreator("CREATOR")];
+
+            var creator = privateDict.GetPrivateCreator("NESTED");
+
+            Assert.Equal("NESTED", creator.Creator);
+        }
+
+        [Fact]
+        public void PrivateDictionary_NestedPrivateCreatorIndexer_ReturnsSubDictionary()
+        {
+            var dict = new DicomDictionary();
+            var privateDict = dict[new DicomPrivateCreator("CREATOR")];
+
+            var nested = privateDict[new DicomPrivateCreator("NESTED")];
+
+            Assert.NotNull(nested);
+            Assert.Equal("NESTED", nested.PrivateCreator.Creator);
+        }
+
+        [Fact]
+        public void PrivateDictionary_KeywordIndexer_DoesNotThrow()
+        {
+            var dict = new DicomDictionary();
+            var privateDict = dict[new DicomPrivateCreator("CREATOR")];
+
+            var tag = privateDict["missing-keyword"];
+
+            Assert.Null(tag);
         }
 
         #endregion
