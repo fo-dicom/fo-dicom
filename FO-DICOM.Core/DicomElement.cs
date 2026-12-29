@@ -7,7 +7,6 @@ using FellowOakDicom.Imaging.Mathematics;
 using FellowOakDicom.IO;
 using FellowOakDicom.IO.Buffer;
 using FellowOakDicom.TagsAccessors;
-using Microsoft.Extensions.Primitives;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -1859,7 +1858,7 @@ namespace FellowOakDicom
         #region Public Constructors
 
         public DicomShortText(DicomTag tag, params string[] values)
-            : base(tag, values)
+            : base(tag, values ?? [null])
         {
         }
 
@@ -2224,7 +2223,7 @@ namespace FellowOakDicom
         #region Public Constructors
 
         public DicomUniversalResource(DicomTag tag, params string[] values)
-            : base(tag, values)
+            : base(tag, values ?? [null])
         {
         }
 

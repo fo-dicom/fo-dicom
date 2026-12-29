@@ -51,7 +51,7 @@ namespace FellowOakDicom.Imaging.LUT
 
         public bool IsValid => false; //always recalculate
 
-        public double MinimumOutputValue { get; private set; }
+        public decimal MinimumOutputValue { get; private set; }
 
         public decimal MaximumOutputValue { get; private set; }
 
@@ -157,15 +157,8 @@ namespace FellowOakDicom.Imaging.LUT
         //Since .NET Core doesn't know Array.ConvertAll
         private TOutput[] ConvertAll<TInput, TOutput>(TInput[] array, Func<TInput, TOutput> converter)
         {
-            if (array == null)
-            {
-                throw new ArgumentNullException(nameof(array));
-            }
-
-            if (converter == null)
-            {
-                throw new ArgumentNullException(nameof(converter));
-            }
+            ArgumentNullException.ThrowIfNull(array);
+            ArgumentNullException.ThrowIfNull(converter);
 
             var outputArray = new TOutput[array.Length];
             for (int index = 0; index < array.Length; ++index)

@@ -1002,7 +1002,7 @@ namespace FellowOakDicom.Tests.Serialization
                            new DicomOtherFloat(new DicomTag(3, 0x1010, privateCreator), Array.Empty<float>()),
                            new DicomOtherLong(new DicomTag(3, 0x1014, privateCreator), Array.Empty<uint>()),
                            new DicomOtherWord(new DicomTag(3, 0x1011, privateCreator), Array.Empty<ushort>()),
-                           new DicomPersonName(new DicomTag(3, 0x1012, privateCreator)),
+                           new DicomPersonName(new DicomTag(3, 0x1012, privateCreator), Array.Empty<string>()),
                            new DicomShortString(new DicomTag(3, 0x1013, privateCreator)),
                            new DicomSignedLong(new DicomTag(3, 0x1001, privateCreator)),
                            new DicomSequence(new DicomTag(3, 0x1015, privateCreator)),

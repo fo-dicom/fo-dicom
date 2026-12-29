@@ -59,11 +59,17 @@ namespace FellowOakDicom.Imaging.LUT
                 unchecked
                 {
                     if (value < _firstInputValue)
+                    {
                         return _LUTDataArray[0];
+                    }
                     else if (value > (_firstInputValue + _nrOfEntries - 1))
+                    {
                         return _LUTDataArray[_nrOfEntries - 1];
+                    }
                     else
+                    {
                         return _LUTDataArray[unchecked((int)(value - _firstInputValue))];
+                    }
                 }
             }
 
@@ -111,7 +117,7 @@ namespace FellowOakDicom.Imaging.LUT
         /// Gets the smallest and largest output values for stored values between <paramref name="from"/> and
         /// <paramref name="to"/>, inclusive, in either order.
         /// </summary>
-        internal (double Minimum, double Maximum) GetOutputRange(double from, double to)
+        internal (decimal Minimum, decimal Maximum) GetOutputRange(decimal from, decimal to)
         {
             var last = Math.Min(_nrOfEntries, _LUTDataArray.Length) - 1;
             var start = Math.Clamp((int)Math.Floor(Math.Min(from, to)) - _firstInputValue, 0, last);

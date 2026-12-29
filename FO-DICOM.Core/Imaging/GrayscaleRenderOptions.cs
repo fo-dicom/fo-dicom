@@ -375,8 +375,8 @@ namespace FellowOakDicom.Imaging
             var bits = BitDepth.FromDataset(dataset);
             var options = new GrayscaleRenderOptions(bits);
 
-            double min;
-            double max;
+            decimal min;
+            decimal max;
             options.ReadModalityLut(dataset);
             if (options.ModalityLUT != null)
             {
@@ -429,7 +429,7 @@ namespace FellowOakDicom.Imaging
             var (min, max) = options.GetModalityOutputRange(histogram.WindowStart, histogram.WindowEnd);
 
             options.WindowWidth = Math.Abs(max - min);
-            options.WindowCenter = (max + min) / 2.0;
+            options.WindowCenter = (max + min) / 2;
 
             options.VOILUTFunction = dataset.GetSingleValueOrDefault(DicomTag.VOILUTFunction, "LINEAR");
             options.ColorMap = GetColorMap(dataset);
@@ -448,25 +448,25 @@ namespace FellowOakDicom.Imaging
             if (dataset.TryGetNonEmptySequence(DicomTag.ModalityLUTSequence, out DicomSequence modalityLutSequence))
             {
                 ModalityLUT = new ModalitySequenceLUT(modalityLutSequence.Items[0], BitDepth.IsSigned);
-                RescaleSlope = 1.0;
-                RescaleIntercept = 0.0;
+                RescaleSlope = 1;
+                RescaleIntercept = 0;
                 return;
             }
 
-            RescaleSlope = dataset.TryGetSingleValue(DicomTag.RescaleSlope, out double slope)
+            RescaleSlope = dataset.TryGetSingleValue(DicomTag.RescaleSlope, out decimal slope)
                            || (functional?.TryGetSingleValue(DicomTag.RescaleSlope, out slope) ?? false)
                 ? slope
-                : 1.0;
-            RescaleIntercept = dataset.TryGetSingleValue(DicomTag.RescaleIntercept, out double intercept)
+                : 1;
+            RescaleIntercept = dataset.TryGetSingleValue(DicomTag.RescaleIntercept, out decimal intercept)
                                || (functional?.TryGetSingleValue(DicomTag.RescaleIntercept, out intercept) ?? false)
                 ? intercept
-                : 0.0;
+                : 0;
         }
 
         /// <summary>
         /// Maps a stored pixel value to modality output space.
         /// </summary>
-        private double ApplyModalityLut(double storedValue)
+        private decimal ApplyModalityLut(decimal storedValue)
             => ModalityLUT != null ? ModalityLUT[storedValue] : storedValue * RescaleSlope + RescaleIntercept;
 
         /// <summary>
@@ -476,7 +476,7 @@ namespace FellowOakDicom.Imaging
         /// A Modality LUT Sequence need not be monotonically increasing, so every entry in the stored range is considered,
         /// not just the entries for its endpoints.
         /// </remarks>
-        private (double Minimum, double Maximum) GetModalityOutputRange(double from, double to)
+        private (decimal Minimum, decimal Maximum) GetModalityOutputRange(decimal from, decimal to)
         {
             if (ModalityLUT is ModalitySequenceLUT sequenceLut)
             {
