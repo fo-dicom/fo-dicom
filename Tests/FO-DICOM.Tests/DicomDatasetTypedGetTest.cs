@@ -205,6 +205,108 @@ namespace FellowOakDicom.Tests
             }
         }
 
+        [Fact]
+        public void TagAccessor_Getter_MissingAndPresentValues()
+        {
+            var dataset = new DicomDataset();
+
+            Assert.False(dataset.StudyDescription.Exists);
+            Assert.False(dataset.StudyDescription.ExistsWithValue);
+            Assert.False(dataset.StudyDescription.TryGetValue(out _));
+
+            dataset.Add(DicomTag.StudyDescription, "A study");
+
+            Assert.True(dataset.StudyDescription.Exists);
+            Assert.True(dataset.StudyDescription.ExistsWithValue);
+            Assert.True(dataset.StudyDescription.TryGetValue(out var value));
+            Assert.Equal("A study", value);
+        }
+
+        [Fact]
+        public void TagAccessor_SetSingleStringValue_CreatesAndUpdatesItem()
+        {
+            var dataset = new DicomDataset();
+
+            dataset.SetStudyDescription("First description");
+            dataset.SetStudyDescription("Updated description");
+
+            var item = dataset.GetDicomItem<DicomLongString>(DicomTag.StudyDescription);
+            Assert.NotNull(item);
+            Assert.Equal(DicomVR.LO, item.ValueRepresentation);
+            Assert.Equal("Updated description", item.GetString());
+            Assert.Equal("Updated description", dataset.StudyDescription.GetValue());
+        }
+
+        [Fact]
+        public void TagAccessor_SetMultipleStringValues_CreatesMultiValueItem()
+        {
+            var dataset = new DicomDataset();
+            string[] expected = ["ORIGINAL", "PRIMARY"];
+
+            dataset.SetImageType(expected);
+
+            var item = dataset.GetDicomItem<DicomCodeString>(DicomTag.ImageType);
+            Assert.NotNull(item);
+            Assert.Equal(DicomVR.CS, item.ValueRepresentation);
+            Assert.Equal(string.Join("\\", expected), item.GetString());
+            Assert.Equal(expected, dataset.ImageType.GetValues());
+        }
+
+        [Fact]
+        public void TagAccessor_SetOverloadedValues_UsesExpectedRepresentation()
+        {
+            var dataset = new DicomDataset();
+            var studyDate = new DateTime(2026, 12, 29);
+
+            dataset.SetStudyDate(studyDate);
+            Assert.Equal("20261229", dataset.GetString(DicomTag.StudyDate));
+            Assert.Equal(DicomVR.DA, dataset.GetDicomItem<DicomDate>(DicomTag.StudyDate).ValueRepresentation);
+
+            dataset.SetStudyDate("20261230");
+            Assert.Equal("20261230", dataset.GetString(DicomTag.StudyDate));
+
+            dataset.SetSOPClassUID(DicomUID.CTImageStorage);
+            Assert.Equal(DicomUID.CTImageStorage.UID, dataset.GetString(DicomTag.SOPClassUID));
+            Assert.Equal(DicomVR.UI, dataset.GetDicomItem<DicomUniqueIdentifier>(DicomTag.SOPClassUID).ValueRepresentation);
+
+            dataset.SetSOPClassUID(DicomUID.CTImageStorage.UID);
+            Assert.Equal(DicomUID.CTImageStorage.UID, dataset.GetString(DicomTag.SOPClassUID));
+        }
+
+        [Fact]
+        public void TagAccessor_SetSequenceValue_CreatesSequenceWithItems()
+        {
+            var dataset = new DicomDataset();
+            var sequenceItem = new DicomDataset
+            {
+                { DicomTag.PatientID, "12345" }
+            };
+
+            dataset.SetDirectoryRecordSequence(sequenceItem);
+
+            var sequence = dataset.GetDicomItem<DicomSequence>(DicomTag.DirectoryRecordSequence);
+            Assert.NotNull(sequence);
+            Assert.Single(sequence.Items);
+            Assert.Equal("12345", sequence.Items[0].GetString(DicomTag.PatientID));
+            Assert.True(dataset.DirectoryRecordSequence.ExistsWithValue);
+        }
+
+        [Fact]
+        public void TagAccessor_SetPixelDataOverloads_CreatesExpectedElementTypes()
+        {
+            var dataset = new DicomDataset();
+
+            dataset.SetPixelData((byte)1, (byte)2);
+            var bytePixelData = dataset.GetDicomItem<DicomOtherByte>(DicomTag.PixelData);
+            Assert.NotNull(bytePixelData);
+            Assert.Equal(new byte[] { 1, 2 }, bytePixelData.Buffer.Data);
+
+            dataset.SetPixelData((ushort)3, (ushort)4);
+            var wordPixelData = dataset.GetDicomItem<DicomOtherWord>(DicomTag.PixelData);
+            Assert.NotNull(wordPixelData);
+            Assert.Equal((ushort)3, wordPixelData.Get<ushort>(0));
+            Assert.Equal((ushort)4, wordPixelData.Get<ushort>(1));
+        }
 
         #endregion
 
