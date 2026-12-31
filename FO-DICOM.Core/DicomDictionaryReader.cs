@@ -93,7 +93,12 @@ namespace FellowOakDicom
                         vrs.Add(DicomVR.NONE);
                     }
 
-                    var vm = DicomVM.Parse(xentry.Attribute("vm").Value);
+                    XAttribute xvm = xentry.Attribute("vm");
+                    if (xvm == null)
+                    {
+                        throw new DicomDataException("DICOM dictionary tag is missing required 'vm' attribute.");
+                    }
+                    var vm = DicomVM.Parse(xvm.Value);
 
                     bool retired = false;
                     XAttribute xretired = xentry.Attribute("retired");
@@ -102,8 +107,19 @@ namespace FellowOakDicom
                         retired = true;
                     }
 
-                    string group = xentry.Attribute("group").Value;
-                    string element = xentry.Attribute("element").Value;
+                    XAttribute xgroup = xentry.Attribute("group");
+                    if (xgroup == null)
+                    {
+                        throw new DicomDataException("DICOM dictionary tag is missing required 'group' attribute.");
+                    }
+                    string group = xgroup.Value;
+
+                    XAttribute xelement = xentry.Attribute("element");
+                    if (xelement == null)
+                    {
+                        throw new DicomDataException("DICOM dictionary tag is missing required 'element' attribute.");
+                    }
+                    string element = xelement.Value;
                     if (group.ToLower().Contains("x") || element.ToLower().Contains("x"))
                     {
                         var tag = DicomMaskedTag.Parse(group, element);
