@@ -4,6 +4,7 @@
 
 using FellowOakDicom.IO.Buffer;
 using FellowOakDicom.Serialization;
+using FellowOakDicom.TagsAccessors;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using System;
@@ -973,12 +974,12 @@ namespace FellowOakDicom.Tests.Serialization
                            new DicomOtherFloat(new DicomTag(3, 0x1010, privateCreator), Array.Empty<float>()),
                            new DicomOtherLong(new DicomTag(3, 0x1014, privateCreator), Array.Empty<uint>()),
                            new DicomOtherWord(new DicomTag(3, 0x1011, privateCreator), Array.Empty<ushort>()),
-                           new DicomPersonName(new DicomTag(3, 0x1012, privateCreator)),
+                           new DicomPersonName(new DicomTag(3, 0x1012, privateCreator), Array.Empty<string>()),
                            new DicomShortString(new DicomTag(3, 0x1013, privateCreator)),
                            new DicomSignedLong(new DicomTag(3, 0x1001, privateCreator)),
                            new DicomSequence(new DicomTag(3, 0x1015, privateCreator)),
                            new DicomSignedShort(new DicomTag(3, 0x1017, privateCreator)),
-                           new DicomShortText(new DicomTag(3, 0x1018, privateCreator), null),
+                           new DicomShortText(new DicomTag(3, 0x1018, privateCreator)),
                            new DicomTime(new DicomTag(3, 0x1019, privateCreator), Array.Empty<string>()),
                            new DicomUnlimitedCharacters(new DicomTag(3, 0x101a, privateCreator), (string)null),
                            new DicomUniqueIdentifier(new DicomTag(3, 0x101b, privateCreator), Array.Empty<string>()),
@@ -1089,7 +1090,7 @@ namespace FellowOakDicom.Tests.Serialization
             var json = JsonConvert.SerializeObject(dicomDataset, new JsonDicomConverter());
             JObject.Parse(json);
             DicomDataset deserializedDataset = JsonConvert.DeserializeObject<DicomDataset>(json, new JsonDicomConverter());
-            var recoveredString = deserializedDataset.GetValue<string>(DicomTag.Acceleration, 0);
+            var recoveredString = deserializedDataset.Acceleration.StringValue;
             Assert.Equal("0", recoveredString);
         }
 
@@ -1106,7 +1107,7 @@ namespace FellowOakDicom.Tests.Serialization
             var json = JsonConvert.SerializeObject(dicomDataset, new JsonDicomConverter());
             JObject.Parse(json);
             DicomDataset deserializedDataset = JsonConvert.DeserializeObject<DicomDataset>(json, new JsonDicomConverter());
-            var recoveredString = deserializedDataset.GetValue<string>(DicomTag.Acceleration, 0);
+            var recoveredString = deserializedDataset.Acceleration.StringValue;
             Assert.Equal(validAccelarationValue, recoveredString);
         }
 

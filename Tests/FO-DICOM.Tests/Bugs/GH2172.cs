@@ -258,10 +258,10 @@ namespace FellowOakDicom.Tests.Bugs
         {
             var planar = CreateColorDataset(
                 PhotometricInterpretation.Rgb, 2, 1,
-                new byte[] { 10, 20, 30, 40, 50, 60 }, PlanarConfiguration.Planar);
+                [10, 20, 30, 40, 50, 60], PlanarConfiguration.Planar);
             var interleaved = CreateColorDataset(
                 PhotometricInterpretation.Rgb, 2, 1,
-                new byte[] { 10, 30, 50, 20, 40, 60 });
+                [10, 30, 50, 20, 40, 60]);
 
             Assert.Equal(
                 new DicomImage(interleaved).RenderImage().AsBytes(),
@@ -277,8 +277,7 @@ namespace FellowOakDicom.Tests.Bugs
         [Fact]
         public void BitDepth_FromDataset_PreservesHighBitFromDataset()
         {
-            var dataset = CreateGrayscaleDataset(
-                2, 1, 16, 12, 11, PixelRepresentation.Unsigned, new byte[4]);
+            var dataset = CreateGrayscaleDataset(2, 1, 16, 12, 11, PixelRepresentation.Unsigned, new byte[4]);
 
             var bitDepth = BitDepth.FromDataset(dataset);
 
@@ -291,8 +290,7 @@ namespace FellowOakDicom.Tests.Bugs
         [Fact]
         public void BitDepth_FromDataset_WithoutHighBit_DefaultsToBitsStoredMinusOne()
         {
-            var dataset = CreateGrayscaleDataset(
-                2, 1, 16, 12, 11, PixelRepresentation.Unsigned, new byte[4]);
+            var dataset = CreateGrayscaleDataset(2, 1, 16, 12, 11, PixelRepresentation.Unsigned, new byte[4]);
             dataset.Remove(DicomTag.HighBit);
 
             var bitDepth = BitDepth.FromDataset(dataset);
@@ -307,8 +305,7 @@ namespace FellowOakDicom.Tests.Bugs
         [Fact]
         public void DicomPixelData_BitDepth_MatchesBitDepthFromDataset()
         {
-            var dataset = CreateGrayscaleDataset(
-                2, 1, 16, 12, 15, PixelRepresentation.Signed, new byte[4]);
+            var dataset = CreateGrayscaleDataset(2, 1, 16, 12, 15, PixelRepresentation.Signed, new byte[4]);
 
             var fromPixelData = DicomPixelData.CreateFromDataset(dataset).BitDepth;
             var fromDataset = BitDepth.FromDataset(dataset);
@@ -334,15 +331,14 @@ namespace FellowOakDicom.Tests.Bugs
         {
             // Stored values: -128, -1, 0, 127.
             var frame = new byte[] { 0x80, 0xFF, 0x00, 0x7F };
-            var dataset = CreateGrayscaleDataset(
-                4, 1, 8, 8, 7, PixelRepresentation.Signed, frame);
+            var dataset = CreateGrayscaleDataset(4, 1, 8, 8, 7, PixelRepresentation.Signed, frame);
 
             var pixels = PixelDataFactory.Create(DicomPixelData.CreateFromDataset(dataset), 0);
 
-            Assert.Equal(-128d, pixels.GetPixel(0, 0));
-            Assert.Equal(-1d, pixels.GetPixel(1, 0));
-            Assert.Equal(0d, pixels.GetPixel(2, 0));
-            Assert.Equal(127d, pixels.GetPixel(3, 0));
+            Assert.Equal(-128, pixels.GetPixel(0, 0));
+            Assert.Equal(-1, pixels.GetPixel(1, 0));
+            Assert.Equal(0, pixels.GetPixel(2, 0));
+            Assert.Equal(127, pixels.GetPixel(3, 0));
         }
 
         /// <summary>
@@ -354,8 +350,7 @@ namespace FellowOakDicom.Tests.Bugs
         public void DicomImage_Signed8BitGrayscale_RendersNegativeValuesDark()
         {
             var frame = new byte[] { 0x80, 0xFF, 0x00, 0x7F };
-            var dataset = CreateGrayscaleDataset(
-                4, 1, 8, 8, 7, PixelRepresentation.Signed, frame);
+            var dataset = CreateGrayscaleDataset(4, 1, 8, 8, 7, PixelRepresentation.Signed, frame);
             dataset.AddOrUpdate(DicomTag.WindowCenter, "0");
             dataset.AddOrUpdate(DicomTag.WindowWidth, "256");
 
@@ -376,13 +371,12 @@ namespace FellowOakDicom.Tests.Bugs
         {
             // Stored values (little endian): -2048, 2047.
             var frame = new byte[] { 0x00, 0xF8, 0xFF, 0x07 };
-            var dataset = CreateGrayscaleDataset(
-                2, 1, 16, 12, 11, PixelRepresentation.Signed, frame);
+            var dataset = CreateGrayscaleDataset(2, 1, 16, 12, 11, PixelRepresentation.Signed, frame);
 
             var pixels = PixelDataFactory.Create(DicomPixelData.CreateFromDataset(dataset), 0);
 
-            Assert.Equal(-2048d, pixels.GetPixel(0, 0));
-            Assert.Equal(2047d, pixels.GetPixel(1, 0));
+            Assert.Equal(-2048m, pixels.GetPixel(0, 0));
+            Assert.Equal(2047m, pixels.GetPixel(1, 0));
         }
 
         /// <summary>
@@ -393,28 +387,28 @@ namespace FellowOakDicom.Tests.Bugs
         /// </summary>
         [Theory]
         // 16-bit container, sample fills container
-        [InlineData(16, 16, 15, false, 0xFFFFu, 65535d)]
-        [InlineData(16, 16, 15, true, 0xFFFFu, -1d)]
+        [InlineData(16, 16, 15, false, 0xFFFFu, 65535)]
+        [InlineData(16, 16, 15, true, 0xFFFFu, -1)]
         // 16-bit container, unused high bits
-        [InlineData(16, 12, 11, false, 0xF800u, 2048d)]
-        [InlineData(16, 12, 11, true, 0x0800u, -2048d)]
+        [InlineData(16, 12, 11, false, 0xF800u, 2048)]
+        [InlineData(16, 12, 11, true, 0x0800u, -2048)]
         // 16-bit container, High Bit above Bits Stored - 1
-        [InlineData(16, 12, 15, false, 0xFFF0u, 4095d)]
-        [InlineData(16, 12, 15, true, 0x8000u, -2048d)]
+        [InlineData(16, 12, 15, false, 0xFFF0u, 4095)]
+        [InlineData(16, 12, 15, true, 0x8000u, -2048)]
         // 8-bit samples unpacked into a 16-bit container
-        [InlineData(8, 8, 7, true, 0x80u, -128d)]
-        [InlineData(8, 7, 6, false, 0xFFu, 127d)]
+        [InlineData(8, 8, 7, true, 0x80u, -128)]
+        [InlineData(8, 7, 6, false, 0xFFu, 127)]
         // 32-bit container, sample fills container
-        [InlineData(32, 32, 31, false, 0xFFFFFFFFu, 4294967295d)]
-        [InlineData(32, 32, 31, true, 0xFFFFFFFFu, -1d)]
+        [InlineData(32, 32, 31, false, 0xFFFFFFFFu, 4294967295)]
+        [InlineData(32, 32, 31, true, 0xFFFFFFFFu, -1)]
         // 32-bit container, unused high bits
-        [InlineData(32, 24, 23, false, 0xFF000001u, 1d)]
-        [InlineData(32, 24, 23, true, 0x00800000u, -8388608d)]
+        [InlineData(32, 24, 23, false, 0xFF000001u, 1)]
+        [InlineData(32, 24, 23, true, 0x00800000u, -8388608)]
         // 24-bit samples unpacked into a 32-bit container
-        [InlineData(24, 24, 23, true, 0x800000u, -8388608d)]
-        [InlineData(24, 24, 23, false, 0x800000u, 8388608d)]
+        [InlineData(24, 24, 23, true, 0x800000u, -8388608)]
+        [InlineData(24, 24, 23, false, 0x800000u, 8388608)]
         public void PixelDataFactory_Grayscale_ExtractsStoredBits(
-            int bitsAllocated, int bitsStored, int highBit, bool signed, uint storedSample, double expected)
+            int bitsAllocated, int bitsStored, int highBit, bool signed, uint storedSample, decimal expected)
         {
             var bytesPerSample = bitsAllocated / 8;
             var frame = new byte[2 * bytesPerSample];
@@ -435,7 +429,7 @@ namespace FellowOakDicom.Tests.Bugs
             var pixels = PixelDataFactory.Create(DicomPixelData.CreateFromDataset(dataset), 0);
 
             Assert.Equal(expected, pixels.GetPixel(0, 0));
-            Assert.Equal(0d, pixels.GetPixel(1, 0));
+            Assert.Equal(0m, pixels.GetPixel(1, 0));
         }
 
         /// <summary>
@@ -444,15 +438,14 @@ namespace FellowOakDicom.Tests.Bugs
         [Fact]
         public void PixelDataFactory_8BitGrayscaleWithoutPixelRepresentation_IsUnsigned()
         {
-            var dataset = CreateGrayscaleDataset(
-                2, 1, 8, 8, 7, PixelRepresentation.Unsigned, new byte[] { 0x80, 0xFF });
+            var dataset = CreateGrayscaleDataset(2, 1, 8, 8, 7, PixelRepresentation.Unsigned, [0x80, 0xFF]);
             dataset.Remove(DicomTag.PixelRepresentation);
 
             var pixels = PixelDataFactory.Create(DicomPixelData.CreateFromDataset(dataset), 0);
 
             Assert.IsType<GrayscalePixelDataU8>(pixels);
-            Assert.Equal(128d, pixels.GetPixel(0, 0));
-            Assert.Equal(255d, pixels.GetPixel(1, 0));
+            Assert.Equal(128m, pixels.GetPixel(0, 0));
+            Assert.Equal(255m, pixels.GetPixel(1, 0));
         }
 
         /// <summary>
@@ -475,7 +468,7 @@ namespace FellowOakDicom.Tests.Bugs
             var pixels = PixelDataFactory.Create(DicomPixelData.CreateFromDataset(dataset), 0);
 
             Assert.IsType(expectedType, pixels);
-            Assert.Equal(127d, pixels.GetPixel(0, 0));
+            Assert.Equal(127m, pixels.GetPixel(0, 0));
         }
 
         /// <summary>
@@ -488,13 +481,12 @@ namespace FellowOakDicom.Tests.Bugs
         {
             // Bit 7 is not part of the stored value and must be ignored.
             var frame = new byte[] { 0xFF, 0x80 };
-            var dataset = CreateGrayscaleDataset(
-                2, 1, 8, 7, 6, PixelRepresentation.Unsigned, frame);
+            var dataset = CreateGrayscaleDataset(2, 1, 8, 7, 6, PixelRepresentation.Unsigned, frame);
 
             var pixels = PixelDataFactory.Create(DicomPixelData.CreateFromDataset(dataset), 0);
 
-            Assert.Equal(127d, pixels.GetPixel(0, 0));
-            Assert.Equal(0d, pixels.GetPixel(1, 0));
+            Assert.Equal(127m, pixels.GetPixel(0, 0));
+            Assert.Equal(0m, pixels.GetPixel(1, 0));
         }
 
         /// <summary>
@@ -505,13 +497,12 @@ namespace FellowOakDicom.Tests.Bugs
         {
             // 0x40 has bit 6 (the sign bit) set: -64. Bit 7 of 0xBF is unused: 0x3F = 63.
             var frame = new byte[] { 0x40, 0xBF };
-            var dataset = CreateGrayscaleDataset(
-                2, 1, 8, 7, 6, PixelRepresentation.Signed, frame);
+            var dataset = CreateGrayscaleDataset(2, 1, 8, 7, 6, PixelRepresentation.Signed, frame);
 
             var pixels = PixelDataFactory.Create(DicomPixelData.CreateFromDataset(dataset), 0);
 
-            Assert.Equal(-64d, pixels.GetPixel(0, 0));
-            Assert.Equal(63d, pixels.GetPixel(1, 0));
+            Assert.Equal(-64m, pixels.GetPixel(0, 0));
+            Assert.Equal(63m, pixels.GetPixel(1, 0));
         }
 
         #endregion
@@ -527,8 +518,7 @@ namespace FellowOakDicom.Tests.Bugs
         public void DicomImage_RescaleIntercept_IsAppliedBeforeWindowing()
         {
             var frame = new byte[] { 0x00, 0x04 }; // stored value 1024
-            var dataset = CreateGrayscaleDataset(
-                1, 1, 16, 12, 11, PixelRepresentation.Unsigned, frame);
+            var dataset = CreateGrayscaleDataset(1, 1, 16, 12, 11, PixelRepresentation.Unsigned, frame);
             dataset.AddOrUpdate(DicomTag.RescaleSlope, "1");
             dataset.AddOrUpdate(DicomTag.RescaleIntercept, "-1024");
             dataset.AddOrUpdate(DicomTag.WindowCenter, "0");
@@ -548,8 +538,7 @@ namespace FellowOakDicom.Tests.Bugs
         [Fact]
         public void ModalityRescaleLUT_NegativeSlope_ReportsOrderedOutputRange()
         {
-            var dataset = CreateGrayscaleDataset(
-                1, 1, 16, 12, 11, PixelRepresentation.Unsigned, new byte[2]);
+            var dataset = CreateGrayscaleDataset(1, 1, 16, 12, 11, PixelRepresentation.Unsigned, new byte[2]);
             dataset.AddOrUpdate(DicomTag.RescaleSlope, "-1");
             dataset.AddOrUpdate(DicomTag.RescaleIntercept, "0");
             dataset.AddOrUpdate(DicomTag.WindowCenter, "0");
@@ -558,8 +547,8 @@ namespace FellowOakDicom.Tests.Bugs
             var options = GrayscaleRenderOptions.FromDataset(dataset, 0);
             var lut = new FellowOakDicom.Imaging.LUT.ModalityRescaleLUT(options);
 
-            Assert.Equal(-4095d, lut.MinimumOutputValue);
-            Assert.Equal(0d, lut.MaximumOutputValue);
+            Assert.Equal(-4095m, lut.MinimumOutputValue);
+            Assert.Equal(0m, lut.MaximumOutputValue);
         }
 
         /// <summary>
@@ -576,8 +565,7 @@ namespace FellowOakDicom.Tests.Bugs
         [InlineData("FromHistogram")]
         public void GrayscaleRenderOptions_AllFactories_EnableVOILUTSequence(string factory)
         {
-            var dataset = CreateGrayscaleDataset(
-                2, 1, 16, 12, 11, PixelRepresentation.Unsigned, new byte[] { 0x00, 0x00, 0x03, 0x00 });
+            var dataset = CreateGrayscaleDataset(2, 1, 16, 12, 11, PixelRepresentation.Unsigned, [0x00, 0x00, 0x03, 0x00]);
             dataset.AddOrUpdate(DicomTag.WindowCenter, "2");
             dataset.AddOrUpdate(DicomTag.WindowWidth, "4");
             dataset.AddOrUpdate(DicomTag.SmallestImagePixelValue, (ushort)0);
@@ -614,8 +602,7 @@ namespace FellowOakDicom.Tests.Bugs
         public void DicomImage_UseVOILUTFalse_IgnoresVOILUTSequence()
         {
             var frame = new byte[] { 0x02, 0x00 }; // stored value 2
-            var withSequence = CreateGrayscaleDataset(
-                1, 1, 16, 12, 11, PixelRepresentation.Unsigned, frame);
+            var withSequence = CreateGrayscaleDataset(1, 1, 16, 12, 11, PixelRepresentation.Unsigned, frame);
             withSequence.AddOrUpdate(DicomTag.WindowCenter, "2");
             withSequence.AddOrUpdate(DicomTag.WindowWidth, "4");
             withSequence.Add(new DicomSequence(
@@ -645,8 +632,7 @@ namespace FellowOakDicom.Tests.Bugs
         /// </summary>
         private static DicomDataset CreateDatasetWithVOILUTSequence()
         {
-            var dataset = CreateGrayscaleDataset(
-                1, 1, 16, 12, 11, PixelRepresentation.Unsigned, new byte[] { 0x02, 0x00 });
+            var dataset = CreateGrayscaleDataset(1, 1, 16, 12, 11, PixelRepresentation.Unsigned, [0x02, 0x00]);
             dataset.AddOrUpdate(DicomTag.WindowCenter, "2");
             dataset.AddOrUpdate(DicomTag.WindowWidth, "4");
             dataset.Add(new DicomSequence(
@@ -701,8 +687,7 @@ namespace FellowOakDicom.Tests.Bugs
         [Fact]
         public void DicomImage_DecreasingVOILUTSequence_RendersInverted()
         {
-            var dataset = CreateGrayscaleDataset(
-                1, 1, 16, 12, 11, PixelRepresentation.Unsigned, new byte[] { 0x02, 0x00 });
+            var dataset = CreateGrayscaleDataset(1, 1, 16, 12, 11, PixelRepresentation.Unsigned, [0x02, 0x00]);
             dataset.AddOrUpdate(DicomTag.WindowCenter, "2");
             dataset.AddOrUpdate(DicomTag.WindowWidth, "4");
             dataset.Add(new DicomSequence(
@@ -723,10 +708,10 @@ namespace FellowOakDicom.Tests.Bugs
         /// which are reversed for a decreasing LUT and miss the extremes of a non-monotonic one.
         /// </summary>
         [Theory]
-        [InlineData(new ushort[] { 300, 200, 100, 0 }, 0d, 300d)]
-        [InlineData(new ushort[] { 100, 400, 50, 200 }, 50d, 400d)]
-        [InlineData(new ushort[] { 0, 100, 200, 300 }, 0d, 300d)]
-        public void SequenceLUTs_OutputRange_SpansAllEntries(ushort[] lutData, double expectedMin, double expectedMax)
+        [InlineData(new ushort[] { 300, 200, 100, 0 }, 0d, 300)]
+        [InlineData(new ushort[] { 100, 400, 50, 200 }, 50d, 400)]
+        [InlineData(new ushort[] { 0, 100, 200, 300 }, 0d, 300)]
+        public void SequenceLUTs_OutputRange_SpansAllEntries(ushort[] lutData, decimal expectedMin, decimal expectedMax)
         {
             var item = new DicomDataset
             {
@@ -755,8 +740,7 @@ namespace FellowOakDicom.Tests.Bugs
                 frame[2 * i + 1] = (byte)(storedValues[i] >> 8);
             }
 
-            var dataset = CreateGrayscaleDataset(
-                storedValues.Length, 1, 16, 12, 11, PixelRepresentation.Unsigned, frame);
+            var dataset = CreateGrayscaleDataset(storedValues.Length, 1, 16, 12, 11, PixelRepresentation.Unsigned, frame);
             dataset.Add(new DicomSequence(
                 DicomTag.ModalityLUTSequence,
                 new DicomDataset
@@ -775,13 +759,12 @@ namespace FellowOakDicom.Tests.Bugs
         [Fact]
         public void GrayscaleRenderOptions_FromMinMax_NonMonotonicModalityLut_CoversAllOutputs()
         {
-            var dataset = CreateDatasetWithModalityLUTSequence(
-                new ushort[] { 0, 1, 2, 3 }, new ushort[] { 100, 400, 50, 200 });
+            var dataset = CreateDatasetWithModalityLUTSequence([0, 1, 2, 3], [100, 400, 50, 200]);
 
             var options = GrayscaleRenderOptions.FromMinMax(dataset);
 
-            Assert.Equal(350d, options.WindowWidth);
-            Assert.Equal(225d, options.WindowCenter);
+            Assert.Equal(350m, options.WindowWidth);
+            Assert.Equal(225m, options.WindowCenter);
         }
 
         /// <summary>
@@ -791,13 +774,12 @@ namespace FellowOakDicom.Tests.Bugs
         [Fact]
         public void GrayscaleRenderOptions_FromMinMax_PartialModalityLutRange_UsesImageRangeOnly()
         {
-            var dataset = CreateDatasetWithModalityLUTSequence(
-                new ushort[] { 1, 2, 1, 2 }, new ushort[] { 0, 100, 300, 1000 });
+            var dataset = CreateDatasetWithModalityLUTSequence([1, 2, 1, 2], [0, 100, 300, 1000]);
 
             var options = GrayscaleRenderOptions.FromMinMax(dataset);
 
-            Assert.Equal(200d, options.WindowWidth);
-            Assert.Equal(200d, options.WindowCenter);
+            Assert.Equal(200m, options.WindowWidth);
+            Assert.Equal(200m, options.WindowCenter);
         }
 
         /// <summary>
@@ -806,13 +788,12 @@ namespace FellowOakDicom.Tests.Bugs
         [Fact]
         public void GrayscaleRenderOptions_FromHistogram_NonMonotonicModalityLut_CoversAllOutputs()
         {
-            var dataset = CreateDatasetWithModalityLUTSequence(
-                new ushort[] { 0, 1, 2, 3 }, new ushort[] { 100, 400, 50, 200 });
+            var dataset = CreateDatasetWithModalityLUTSequence([0, 1, 2, 3], [100, 400, 50, 200]);
 
             var options = GrayscaleRenderOptions.FromHistogram(dataset, 100);
 
-            Assert.Equal(350d, options.WindowWidth);
-            Assert.Equal(225d, options.WindowCenter);
+            Assert.Equal(350m, options.WindowWidth);
+            Assert.Equal(225m, options.WindowCenter);
         }
 
         #endregion

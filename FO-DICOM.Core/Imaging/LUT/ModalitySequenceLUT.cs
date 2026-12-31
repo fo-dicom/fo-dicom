@@ -48,22 +48,28 @@ namespace FellowOakDicom.Imaging.LUT
 
         public bool IsValid => false; //always recalculate
 
-        public double MinimumOutputValue { get; private set; }
+        public decimal MinimumOutputValue { get; private set; }
 
-        public double MaximumOutputValue { get; private set; }
+        public decimal MaximumOutputValue { get; private set; }
 
-        public double this[double value]
+        public decimal this[decimal value]
         {
             get
             {
                 unchecked
                 {
                     if (value < _firstInputValue)
+                    {
                         return _LUTDataArray[0];
+                    }
                     else if (value > (_firstInputValue + _nrOfEntries - 1))
+                    {
                         return _LUTDataArray[_nrOfEntries - 1];
+                    }
                     else
+                    {
                         return _LUTDataArray[unchecked((int)(value - _firstInputValue))];
+                    }
                 }
             }
 
@@ -81,23 +87,23 @@ namespace FellowOakDicom.Imaging.LUT
             switch (LUTDataElement.ValueRepresentation.Code)
             {
                 case "OW":
-                {
-                    var LUTData = LUTDataElement as DicomOtherWord;
-                    _LUTDataArray = ConvertAll(ByteConverter.ToArray<ushort>(LUTData.Buffer), x => (int)x);
-                    break;
-                }
+                    {
+                        var LUTData = LUTDataElement as DicomOtherWord;
+                        _LUTDataArray = ConvertAll(ByteConverter.ToArray<ushort>(LUTData.Buffer), x => (int)x);
+                        break;
+                    }
                 case "US":
-                {
-                    var LUTData = LUTDataElement as DicomUnsignedShort;
-                    _LUTDataArray = ConvertAll(ByteConverter.ToArray<ushort>(LUTData.Buffer), x => (int)x);
-                    break;
-                }
+                    {
+                        var LUTData = LUTDataElement as DicomUnsignedShort;
+                        _LUTDataArray = ConvertAll(ByteConverter.ToArray<ushort>(LUTData.Buffer), x => (int)x);
+                        break;
+                    }
                 case "SS":
-                {
-                    var LUTData = LUTDataElement as DicomSignedShort;
-                    _LUTDataArray = ConvertAll(ByteConverter.ToArray<short>(LUTData.Buffer), x => (int)x);
-                    break;
-                }
+                    {
+                        var LUTData = LUTDataElement as DicomSignedShort;
+                        _LUTDataArray = ConvertAll(ByteConverter.ToArray<short>(LUTData.Buffer), x => (int)x);
+                        break;
+                    }
             }
 
             // LUT Data need not be monotonically increasing, so the output range spans all entries rather than the first and last.
@@ -111,7 +117,7 @@ namespace FellowOakDicom.Imaging.LUT
         /// Gets the smallest and largest output values for stored values between <paramref name="from"/> and
         /// <paramref name="to"/>, inclusive, in either order.
         /// </summary>
-        internal (double Minimum, double Maximum) GetOutputRange(double from, double to)
+        internal (decimal Minimum, decimal Maximum) GetOutputRange(decimal from, decimal to)
         {
             var last = Math.Min(_nrOfEntries, _LUTDataArray.Length) - 1;
             var start = Math.Clamp((int)Math.Floor(Math.Min(from, to)) - _firstInputValue, 0, last);
@@ -146,8 +152,8 @@ namespace FellowOakDicom.Imaging.LUT
         //Since .NET Core doesn't know Array.ConvertAll
         private TOutput[] ConvertAll<TInput, TOutput>(TInput[] array, Func<TInput, TOutput> converter)
         {
-            array = array ?? throw new ArgumentNullException(nameof (array));
-            converter = converter ?? throw new ArgumentNullException(nameof (converter));
+            array = array ?? throw new ArgumentNullException(nameof(array));
+            converter = converter ?? throw new ArgumentNullException(nameof(converter));
 
             var outputArray = new TOutput[array.Length];
             for (int index = 0; index < array.Length; ++index)

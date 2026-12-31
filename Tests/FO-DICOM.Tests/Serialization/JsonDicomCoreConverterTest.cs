@@ -4,6 +4,7 @@
 
 using FellowOakDicom.IO.Buffer;
 using FellowOakDicom.Serialization;
+using FellowOakDicom.TagsAccessors;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -1001,7 +1002,7 @@ namespace FellowOakDicom.Tests.Serialization
                            new DicomOtherFloat(new DicomTag(3, 0x1010, privateCreator), Array.Empty<float>()),
                            new DicomOtherLong(new DicomTag(3, 0x1014, privateCreator), Array.Empty<uint>()),
                            new DicomOtherWord(new DicomTag(3, 0x1011, privateCreator), Array.Empty<ushort>()),
-                           new DicomPersonName(new DicomTag(3, 0x1012, privateCreator)),
+                           new DicomPersonName(new DicomTag(3, 0x1012, privateCreator), Array.Empty<string>()),
                            new DicomShortString(new DicomTag(3, 0x1013, privateCreator)),
                            new DicomSignedLong(new DicomTag(3, 0x1001, privateCreator)),
                            new DicomSequence(new DicomTag(3, 0x1015, privateCreator)),
@@ -1155,7 +1156,7 @@ namespace FellowOakDicom.Tests.Serialization
             var json = DicomJson.ConvertDicomToJson(dicomDataset);
 
             DicomDataset deserializedDataset = DicomJson.ConvertJsonToDicom(json);
-            var recoveredString = deserializedDataset.GetValue<string>(DicomTag.Acceleration, 0);
+            var recoveredString = deserializedDataset.Acceleration.StringValue;
             Assert.Equal("0", recoveredString);
         }
 
@@ -1172,7 +1173,7 @@ namespace FellowOakDicom.Tests.Serialization
             var json = DicomJson.ConvertDicomToJson(dicomDataset);
 
             DicomDataset deserializedDataset = DicomJson.ConvertJsonToDicom(json);
-            var recoveredString = deserializedDataset.GetValue<string>(DicomTag.Acceleration, 0);
+            var recoveredString = deserializedDataset.Acceleration.StringValue;
             Assert.Equal(validAccelarationValue, recoveredString);
         }
 
@@ -1194,14 +1195,16 @@ namespace FellowOakDicom.Tests.Serialization
 
             var converter = new DicomJsonConverter(autoValidate: false, numberSerializationMode: NumberSerializationMode.PreferablyAsNumber);
 
-            var serializerOptions = new JsonSerializerOptions();
-            serializerOptions.TypeInfoResolver = FellowOakDicom.Serialization.SourceGenerationContext.Default;
+            var serializerOptions = new JsonSerializerOptions
+            {
+                TypeInfoResolver = SourceGenerationContext.Default
+            };
             serializerOptions.Converters.Add(converter);
 
             var json = JsonSerializer.Serialize(dicomDataset, serializerOptions);
             JsonDocument.Parse(json);
             DicomDataset deserializedDataset = JsonSerializer.Deserialize<DicomDataset>(json, serializerOptions);
-            var recoveredValue = deserializedDataset.GetValue<double>(DicomTag.PatientSupportAdjustedAngle, 0);
+            var recoveredValue = deserializedDataset.PatientSupportAdjustedAngle.Value;
             Assert.Equal(overflowNumber, recoveredValue);
         }
 
@@ -1216,14 +1219,16 @@ namespace FellowOakDicom.Tests.Serialization
 
             var converter = new DicomJsonConverter(autoValidate: false, numberSerializationMode: NumberSerializationMode.PreferablyAsNumber);
 
-            var serializerOptions = new JsonSerializerOptions();
-            serializerOptions.TypeInfoResolver = FellowOakDicom.Serialization.SourceGenerationContext.Default;
+            var serializerOptions = new JsonSerializerOptions
+            {
+                TypeInfoResolver = SourceGenerationContext.Default
+            };
             serializerOptions.Converters.Add(converter);
 
             var json = JsonSerializer.Serialize(dicomDataset, serializerOptions);
             JsonDocument.Parse(json);
             DicomDataset deserializedDataset = JsonSerializer.Deserialize<DicomDataset>(json, serializerOptions);
-            var recoveredValue = deserializedDataset.GetValue<float>(DicomTag.PhysicalDetectorSize, 0);
+            var recoveredValue = deserializedDataset.PhysicalDetectorSize.Values[0];
             Assert.Equal(overflowNumber, recoveredValue);
         }
 

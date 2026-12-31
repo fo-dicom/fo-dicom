@@ -110,6 +110,10 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>DICOM Dictionary.tt</DependentUpon>
     </None>
+    <None Update="TagsAccessors\TagsExtensionGenerated.tt">
+      <LastGenOutput>TagsExtensionGenerated.cs</LastGenOutput>
+      <Generator>TextTemplatingFileGenerator</Generator>
+    </None>
   </ItemGroup>
 
   <ItemGroup>
@@ -131,6 +135,11 @@
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>DicomUIDGenerated.tt</DependentUpon>
+    </Compile>
+    <Compile Update="TagsAccessors\TagsExtensionGenerated.cs">
+      <DependentUpon>TagsExtensionGenerated.tt</DependentUpon>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
     </Compile>
   </ItemGroup>
 

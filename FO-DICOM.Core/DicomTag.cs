@@ -120,16 +120,16 @@ namespace FellowOakDicom
         public int CompareTo(object obj)
         {
             if (obj == null) throw new ArgumentNullException(nameof(obj));
-            if (!(obj is DicomTag)) throw new ArgumentException("Passed non-DicomTag to comparer", nameof(obj));
+            if (obj is not DicomTag) throw new ArgumentException("Passed non-DicomTag to comparer", nameof(obj));
             return CompareTo(obj as DicomTag);
         }
 
         public override bool Equals(object obj)
         {
-            if (ReferenceEquals(obj, null)) return false;
+            if (obj is null) return false;
             if (ReferenceEquals(this, obj)) return true;
-            if (GetType() != obj.GetType()) return false;
-            return Equals(obj as DicomTag);
+            if (obj is not DicomTag otherTag) return false;
+            return Equals(otherTag);
         }
 
         public bool Equals(DicomTag other)

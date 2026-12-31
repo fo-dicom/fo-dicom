@@ -1160,7 +1160,7 @@ namespace FellowOakDicom
         ///<summary>(0010,0046) VR=SQ VM=1 Sex Parameters for Clinical Use Category Code Sequence</summary>
         public readonly static DicomTag SexParametersForClinicalUseCategoryCodeSequence = new DicomTag(0x0010, 0x0046);
 
-        ///<summary>(0010,0047) VR=UR VM=1-n Sex Parameters for Clinical Use Category Reference</summary>
+        ///<summary>(0010,0047) VR=UR VM=1 Sex Parameters for Clinical Use Category Reference</summary>
         public readonly static DicomTag SexParametersForClinicalUseCategoryReference = new DicomTag(0x0010, 0x0047);
 
         ///<summary>(0010,0050) VR=SQ VM=1 Patient's Insurance Plan Code Sequence</summary>
@@ -1970,7 +1970,7 @@ namespace FellowOakDicom
         ///<summary>(0014,4105) VR=CS VM=1 Wave Dimension Value Type</summary>
         public readonly static DicomTag WaveDimensionValueType = new DicomTag(0x0014, 0x4105);
 
-        ///<summary>(0014,4106) VR=SQ VM=1-n Wave Dimension Values Sequence</summary>
+        ///<summary>(0014,4106) VR=SQ VM=1 Wave Dimension Values Sequence</summary>
         public readonly static DicomTag WaveDimensionValuesSequence = new DicomTag(0x0014, 0x4106);
 
         ///<summary>(0014,4107) VR=US VM=1 Referenced Wave Dimension</summary>
@@ -2201,7 +2201,7 @@ namespace FellowOakDicom
         ///<summary>(0014,6024) VR=DS VM=1 Horizontal Pixel Size</summary>
         public readonly static DicomTag HorizontalPixelSize = new DicomTag(0x0014, 0x6024);
 
-        ///<summary>(0014,6025) VR=ST VM=1-n Data Streaming Protocol</summary>
+        ///<summary>(0014,6025) VR=ST VM=1 Data Streaming Protocol</summary>
         public readonly static DicomTag DataStreamingProtocol = new DicomTag(0x0014, 0x6025);
 
         ///<summary>(0014,6026) VR=SQ VM=1 Lens Sequence</summary>
@@ -5633,6 +5633,9 @@ namespace FellowOakDicom
         ///<summary>(0020,9167) VR=AT VM=1 Functional Group Pointer</summary>
         public readonly static DicomTag FunctionalGroupPointer = new DicomTag(0x0020, 0x9167);
 
+        ///<summary>(0020,9168) VR=UL VM=1 Total Number of Frames in Concatenation</summary>
+        public readonly static DicomTag TotalNumberOfFramesInConcatenation = new DicomTag(0x0020, 0x9168);
+
         ///<summary>(0020,9170) VR=SQ VM=1 Unassigned Shared Converted Attributes Sequence</summary>
         public readonly static DicomTag UnassignedSharedConvertedAttributesSequence = new DicomTag(0x0020, 0x9170);
 
@@ -8777,6 +8780,9 @@ namespace FellowOakDicom
         ///<summary>(0040,E011) VR=UI VM=1 Retrieve Location UID</summary>
         public readonly static DicomTag RetrieveLocationUID = new DicomTag(0x0040, 0xE011);
 
+        ///<summary>(0040,E012) VR=UR VM=1 Display URI</summary>
+        public readonly static DicomTag DisplayURI = new DicomTag(0x0040, 0xE012);
+
         ///<summary>(0040,E020) VR=CS VM=1 Type of Instances</summary>
         public readonly static DicomTag TypeOfInstances = new DicomTag(0x0040, 0xE020);
 
@@ -11733,7 +11739,7 @@ namespace FellowOakDicom
         public readonly static DicomTag AttributeModificationDateTime = new DicomTag(0x0400, 0x0562);
 
         ///<summary>(0400,0563) VR=LO VM=1 Modifying System</summary>
-        public readonly static DicomTag ModifyingSystem = new DicomTag(0x0400, 0x0563);
+        public readonly static DicomTag ModifyingSystem = new(0x0400, 0x0563);
 
         ///<summary>(0400,0564) VR=LO VM=1 Source of Previous Values</summary>
         public readonly static DicomTag SourceOfPreviousValues = new DicomTag(0x0400, 0x0564);
@@ -12445,6 +12451,9 @@ namespace FellowOakDicom
 
         ///<summary>(3004,0074) VR=DS VM=1 DVH Mean Dose</summary>
         public readonly static DicomTag DVHMeanDose = new DicomTag(0x3004, 0x0074);
+
+        ///<summary>(3004,007F) VR=LO VM=1 Dose Calculation Model Name</summary>
+        public readonly static DicomTag DoseCalculationModelName = new DicomTag(0x3004, 0x007F);
 
         ///<summary>(3004,0080) VR=SQ VM=1 Dose Calculation Model Sequence</summary>
         public readonly static DicomTag DoseCalculationModelSequence = new DicomTag(0x3004, 0x0080);

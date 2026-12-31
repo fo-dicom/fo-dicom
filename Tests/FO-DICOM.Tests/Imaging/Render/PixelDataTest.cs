@@ -5,6 +5,7 @@
 using FellowOakDicom.Imaging;
 using FellowOakDicom.Imaging.Render;
 using FellowOakDicom.IO.Buffer;
+using FellowOakDicom.TagsAccessors;
 using System;
 using System.Linq;
 using Xunit;
@@ -24,22 +25,22 @@ namespace FellowOakDicom.Tests.Imaging.Render
             var df = DicomFile.Open(TestData.Resolve("IM-0001-0001-0001.dcm"));
             var img = new DicomImage(df.Dataset);
             img.RenderImage(0);
-            Assert.Equal(df.Dataset.GetValue<double>(DicomTag.WindowWidth, 0), img.WindowWidth);
-            Assert.Equal(df.Dataset.GetValue<double>(DicomTag.WindowCenter, 0), img.WindowCenter);
+            Assert.Equal(df.Dataset.WindowWidth.Values[0], img.WindowWidth);
+            Assert.Equal(df.Dataset.WindowCenter.Values[0], img.WindowCenter);
 
             // an image, that contains one windowing-setting
             df = DicomFile.Open(TestData.Resolve("CR-MONO1-10-chest"));
             img = new DicomImage(df.Dataset);
             img.RenderImage(0);
-            Assert.Equal(df.Dataset.GetSingleValue<double>(DicomTag.WindowWidth), img.WindowWidth);
-            Assert.Equal(df.Dataset.GetSingleValue<double>(DicomTag.WindowCenter), img.WindowCenter);
+            Assert.Equal(df.Dataset.GetSingleValue<decimal>(DicomTag.WindowWidth), img.WindowWidth);
+            Assert.Equal(df.Dataset.GetSingleValue<decimal>(DicomTag.WindowCenter), img.WindowCenter);
 
             // an image with no windowing-setting
             df = DicomFile.Open(TestData.Resolve("GH227.dcm"));
             img = new DicomImage(df.Dataset);
             img.RenderImage(0);
             Assert.Equal(255, img.WindowWidth);
-            Assert.Equal(127.5, img.WindowCenter);
+            Assert.Equal(127.5m, img.WindowCenter);
         }
 
 

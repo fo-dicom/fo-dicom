@@ -15,7 +15,7 @@ namespace FellowOakDicom.Imaging.LUT
         /// <summary>
         /// Gets the smallest and largest of <paramref name="count"/> entries of <paramref name="data"/>, starting at <paramref name="start"/>.
         /// </summary>
-        internal static (double Minimum, double Maximum) Of(int[] data, int start, int count)
+        internal static (decimal Minimum, decimal Maximum) Of(int[] data, int start, int count)
         {
             var end = Math.Min(start + count, data.Length);
             var minimum = data[start];

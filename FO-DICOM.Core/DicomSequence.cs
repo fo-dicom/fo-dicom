@@ -2,6 +2,8 @@
 // Licensed under the Microsoft Public License (MS-PL).
 #nullable disable
 
+using FellowOakDicom.TagsAccessors;
+using Microsoft.Extensions.Primitives;
 using System.Collections.Generic;
 
 namespace FellowOakDicom
@@ -10,7 +12,7 @@ namespace FellowOakDicom
     /// <summary>
     /// Representation of a DICOM sequence of items.
     /// </summary>
-    public class DicomSequence : DicomItem, IEnumerable<DicomDataset>
+    public class DicomSequence : DicomItem, IEnumerable<DicomDataset>, IDicomItemSQ
     {
 
         /// <summary>
@@ -49,5 +51,14 @@ namespace FellowOakDicom
             Items?.Each(ds => ds?.Validate());
         }
 
+        #region IDicomItems
+
+        DicomSequence IDicomItemSQ.Value => this;
+
+        string IDicomItems.StringValue => throw new DicomDataException("DicomTag doesn't support values.");
+
+        bool IDicomItems.HasValue => this.Items.Count > 0;
+
+        #endregion
     }
 }

@@ -3,6 +3,7 @@
 #nullable disable
 
 using FellowOakDicom.Network;
+using FellowOakDicom.TagsAccessors;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace FellowOakDicom
@@ -34,9 +35,9 @@ namespace FellowOakDicom
         public DicomFileMetaInformation(DicomDataset dataset)
         {
             ValidateItems = dataset.ValidateItems;
-            Version = new byte[] { 0x00, 0x01 };
+            Version = [0x00, 0x01];
 
-            MediaStorageSOPClassUID = dataset.GetSingleValue<DicomUID>(DicomTag.SOPClassUID);
+            MediaStorageSOPClassUID = dataset.SOPClassUID.Value;
             MediaStorageSOPInstanceUID = dataset.GetSingleValue<DicomUID>(DicomTag.SOPInstanceUID);
             TransferSyntax = dataset.InternalTransferSyntax;
 
@@ -49,19 +50,19 @@ namespace FellowOakDicom
                 SourceApplicationEntityTitle = aet;
             }
 
-            if (dataset.TryGetSingleValue(DicomTag.SendingApplicationEntityTitle, out string sendingAETVal))
+            if (dataset.SendingApplicationEntityTitle.TryGetValue(out string sendingAETVal))
             {
                 SendingApplicationEntityTitle = sendingAETVal;
             }
-            if (dataset.TryGetSingleValue(DicomTag.ReceivingApplicationEntityTitle, out string receivingAETVal))
+            if (dataset.ReceivingApplicationEntityTitle.TryGetValue(out string receivingAETVal))
             {
                 ReceivingApplicationEntityTitle = receivingAETVal;
             }
-            if (dataset.TryGetSingleValue(DicomTag.PrivateInformationCreatorUID, out DicomUID privInfoCreator))
+            if (dataset.PrivateInformationCreatorUID.TryGetValue(out DicomUID privInfoCreator))
             {
                 PrivateInformationCreatorUID = privInfoCreator;
             }
-            if (dataset.TryGetValues(DicomTag.PrivateInformation, out byte[] privInfo))
+            if (dataset.PrivateInformation.TryGetValues(out byte[] privInfo))
             {
                 PrivateInformation = privInfo;
             }

@@ -2,6 +2,7 @@
 // Licensed under the Microsoft Public License (MS-PL).
 #nullable disable
 
+using FellowOakDicom.TagsAccessors;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -97,20 +98,18 @@ namespace FellowOakDicom
                 return DateTimeOffset.MinValue;
             }
 
-            var timezone = (topLevelDataset ?? dataset).GetDicomItem<DicomShortString>(DicomTag.TimezoneOffsetFromUTC);
-            if (timezone != null && timezone.Count > 0)
+            if ((topLevelDataset ?? dataset).TimezoneOffsetFromUTC.TryGetValue(out var timezone))
             {
                 // Explicit timezone information present in dataset. The format is &XXYY, where & is either '+' or '-' and XX or YY are the hours or minutes
-                string s = timezone.Get<string>();
-                DicomValidation.ValidateTimezoneOffset(s);
-                int sign = s[0] switch
+                DicomValidation.ValidateTimezoneOffset(timezone);
+                int sign = timezone[0] switch
                 {
                     '+' => +1,
                     '-' => -1,
-                    _ => throw new DicomValidationException(s, DicomVR.SH, "Invalid format for TimezoneOffsetFromUTC")
+                    _ => throw new DicomValidationException(timezone, DicomVR.SH, "Invalid format for TimezoneOffsetFromUTC")
                 };
-                int hh = int.Parse(s.Substring(1, 2));
-                int mm = int.Parse(s.Substring(3, 2));
+                int hh = int.Parse(timezone.AsSpan(1, 2));
+                int mm = int.Parse(timezone.AsSpan(3, 2));
 
                 var offset = new TimeSpan(sign * hh, sign * mm, 00);
                 return new DateTimeOffset(datetime, offset);
@@ -149,23 +148,21 @@ namespace FellowOakDicom
                     return false;
                 }
 
-                var timezone = (topLevelDataset ?? dataset).GetDicomItem<DicomShortString>(DicomTag.TimezoneOffsetFromUTC);
-                if (timezone != null && timezone.Count > 0)
+                if ((topLevelDataset ?? dataset).TimezoneOffsetFromUTC.TryGetValue(out var timezone))
                 {
                     // Explicit timezone information present in dataset. The format is &XXYY, where & is either '+' or '-' and XX or YY are the hours or minutes
-                    string s = timezone.Get<string>();
-                    if (!DicomValidation.IsValidTimezoneOffset(s))
+                    if (!DicomValidation.IsValidTimezoneOffset(timezone))
                     {
                         datetimeoffset = default;
                         return false;
                     }
-                    int sign = s[0] switch
+                    int sign = timezone[0] switch
                     {
                         '+' => +1,
                         '-' => -1,
-                        _ => throw new DicomValidationException(s, DicomVR.SH, "Invalid format for TimezoneOffsetFromUTC")
+                        _ => throw new DicomValidationException(timezone, DicomVR.SH, "Invalid format for TimezoneOffsetFromUTC")
                     };
-                    if (!int.TryParse(s.Substring(1, 2), out var hh) || !int.TryParse(s.Substring(3, 2), out var mm))
+                    if (!int.TryParse(timezone.AsSpan(1, 2), out var hh) || !int.TryParse(timezone.AsSpan(3, 2), out var mm))
                     {
                         datetimeoffset = default;
                         return false;

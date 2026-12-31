@@ -51,15 +51,15 @@ namespace FellowOakDicom.Imaging.LUT
 
         public bool IsValid => false; //always recalculate
 
-        public double MinimumOutputValue { get; private set; }
+        public decimal MinimumOutputValue { get; private set; }
 
-        public double MaximumOutputValue { get; private set; }
+        public decimal MaximumOutputValue { get; private set; }
 
         public int NumberOfBitsPerEntry => _nrOfBitsPerEntry;
 
         public int NumberOfEntries => _nrOfEntries;
 
-        public double this[double value]
+        public decimal this[decimal value]
         {
             get
             {
@@ -93,23 +93,23 @@ namespace FellowOakDicom.Imaging.LUT
             switch (lutDataElement.ValueRepresentation.Code)
             {
                 case "OW":
-                {
-                    var LUTData = lutDataElement as DicomOtherWord;
-                    _LUTDataArray = ConvertAll(ByteConverter.ToArray<ushort>(LUTData.Buffer), x => (int)x);
-                    break;
-                }
+                    {
+                        var LUTData = lutDataElement as DicomOtherWord;
+                        _LUTDataArray = ConvertAll(ByteConverter.ToArray<ushort>(LUTData.Buffer), x => (int)x);
+                        break;
+                    }
                 case "US":
-                {
-                    var LUTData = lutDataElement as DicomUnsignedShort;
-                    _LUTDataArray = ConvertAll(ByteConverter.ToArray<ushort>(LUTData.Buffer), x => (int)x);
-                    break;
-                }
+                    {
+                        var LUTData = lutDataElement as DicomUnsignedShort;
+                        _LUTDataArray = ConvertAll(ByteConverter.ToArray<ushort>(LUTData.Buffer), x => (int)x);
+                        break;
+                    }
                 case "SS":
-                {
-                    var LUTData = lutDataElement as DicomSignedShort;
-                    _LUTDataArray = ConvertAll(ByteConverter.ToArray<short>(LUTData.Buffer), x => (int)x);
-                    break;
-                }
+                    {
+                        var LUTData = lutDataElement as DicomSignedShort;
+                        _LUTDataArray = ConvertAll(ByteConverter.ToArray<short>(LUTData.Buffer), x => (int)x);
+                        break;
+                    }
             }
             if (_LUTDataArray.Length < _nrOfEntries)
             {
@@ -157,15 +157,8 @@ namespace FellowOakDicom.Imaging.LUT
         //Since .NET Core doesn't know Array.ConvertAll
         private TOutput[] ConvertAll<TInput, TOutput>(TInput[] array, Func<TInput, TOutput> converter)
         {
-            if (array == null)
-            {
-                throw new ArgumentNullException(nameof (array));
-            }
-
-            if (converter == null)
-            {
-                throw new ArgumentNullException(nameof (converter));
-            }
+            ArgumentNullException.ThrowIfNull(array);
+            ArgumentNullException.ThrowIfNull(converter);
 
             var outputArray = new TOutput[array.Length];
             for (int index = 0; index < array.Length; ++index)

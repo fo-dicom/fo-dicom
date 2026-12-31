@@ -1,0 +1,123 @@
+﻿<#@ include file="../T4/dictionarymethods.t4" #>
+<#@ output extension=".cs" #>
+// Copyright (c) 2012-2026 fo-dicom contributors.
+// Licensed under the Microsoft Public License (MS-PL).
+
+using System;
+using FellowOakDicom;
+
+namespace FellowOakDicom.TagsAccessors
+{
+
+    public static class DicomDatasetTagsExtensions
+    {
+
+        extension(DicomDataset dataset)
+        {
+
+<#
+    var tags = GetTags();
+
+    var vms = tags.Select(t => t.Value.Item6).Distinct().OrderBy(v => v).ToArray();
+    foreach (var kv in tags.Where(kv => kv.Value.Item5 != "NONE"))
+    {
+        var tag = kv.Value;
+        var description = ToXmlValidDescription(tag.Item4);
+        var tagKeyword = ToTagKeyword(tag.Item3, tag.Item7);
+        var propertyType = "IDicomItem" + tag.Item5.Replace("/", "");
+        if (tag.Item6 != "1") {
+           propertyType = propertyType + "s";
+        }
+#>
+            ///<summary>(<#= tag.Item1 #>,<#= tag.Item2 #>) VR=<#= tag.Item5 #> VM=<#= tag.Item6 #> <#= description #><#= tag.Item7 ? " (RETIRED)" : "" #></summary>
+            public <#= propertyType #> <#= tagKeyword #> 
+                => dataset.GetDefinedDicomItem<<#= propertyType #>>(DicomTag.<#= tagKeyword #>);
+
+<#
+        var types = GetTypesFromPropertyType(propertyType);
+
+        foreach (var type in types)
+        {
+#>
+            public void Set<#= tagKeyword #>(<#= type.Item1 #> value)
+                => dataset.AddOrUpdate(new <#= type.Item2 #>(DicomTag.<#= tagKeyword #>, value));
+
+<#
+        }
+
+    }
+
+        (string, string)[] GetTypesFromPropertyType(string propertyType)
+        {
+            return propertyType switch
+            {
+                "IDicomItemAE" => [("string", "DicomApplicationEntity")],
+                "IDicomItemAEs" => [("params string[]", "DicomApplicationEntity")],
+                "IDicomItemAS" => [("string", "DicomAgeString")],
+                "IDicomItemASs" => [("params string[]", "DicomAgeString")],
+                "IDicomItemAT" => [("DicomTag", "DicomAttributeTag")],
+                "IDicomItemATs" => [("params DicomTag[]", "DicomAttributeTag")],
+                "IDicomItemCS" => [("string", "DicomCodeString")],
+                "IDicomItemCSs" => [("params string[]", "DicomCodeString")],
+                "IDicomItemDA" => [("DateTime", "DicomDate"), ("DicomDateRange", "DicomDate"), ("string", "DicomDate")],
+                "IDicomItemDAs" => [("params DateTime[]", "DicomDate"), ("params string[]", "DicomDate")],
+                "IDicomItemDS" => [("decimal", "DicomDecimalString"), ("string", "DicomDecimalString")],
+                "IDicomItemDSs" => [("params decimal[]", "DicomDecimalString"), ("params string[]", "DicomDecimalString")],
+                "IDicomItemDT" => [("DateTime", "DicomDateTime"), ("DicomDateRange", "DicomDateTime"), ("string", "DicomDateTime")],
+                "IDicomItemDTs" => [("params DateTime[]", "DicomDateTime"), ("params string[]", "DicomDateTime")],
+                "IDicomItemFD" => [("double", "DicomFloatingPointDouble")],
+                "IDicomItemFDs" => [("params double[]", "DicomFloatingPointDouble")],
+                "IDicomItemFL" => [("float", "DicomFloatingPointSingle")],
+                "IDicomItemFLs" => [("params float[]", "DicomFloatingPointSingle")],
+                "IDicomItemIS" => [("int", "DicomIntegerString")],
+                "IDicomItemISs" => [("params int[]", "DicomIntegerString")],
+                "IDicomItemLO" => [("string", "DicomLongString")],
+                "IDicomItemLOs" => [("params string[]", "DicomLongString")],
+                "IDicomItemLT" => [("string", "DicomLongText")],
+                "IDicomItemOB" => [("params byte[]", "DicomOtherByte")],
+                "IDicomItemOD" => [("params double[]", "DicomOtherDouble")],
+                "IDicomItemOF" => [("params float[]", "DicomOtherFloat")],
+                "IDicomItemOL" => [("params uint[]", "DicomOtherLong")],
+                "IDicomItemOV" => [("params ulong[]", "DicomOtherVeryLong")],
+                "IDicomItemOW" => [("params ushort[]", "DicomOtherWord")],
+                "IDicomItemOBOW" => [("params byte[]", "DicomOtherByte"), ("params ushort[]", "DicomOtherWord")],
+                "IDicomItemPN" => [("string", "DicomPersonName"), ("PersonName", "DicomPersonName")],
+                "IDicomItemPNs" => [("params string[]", "DicomPersonName"), ("params PersonName[]", "DicomPersonName")],
+                "IDicomItemSH" => [("string", "DicomShortString")],
+                "IDicomItemSHs" => [("params string[]", "DicomShortString")],
+                "IDicomItemSL" => [("int", "DicomSignedLong")],
+                "IDicomItemSLs" => [("params int[]", "DicomSignedLong")],
+                "IDicomItemSQ" => [("params DicomDataset[]", "DicomSequence")],
+                "IDicomItemSS" => [("short", "DicomSignedShort")],
+                "IDicomItemSSs" => [("params short[]", "DicomSignedShort")],
+                "IDicomItemST" => [("string", "DicomShortText")],
+                "IDicomItemSTs" => [("params string[]", "DicomShortText")],
+                "IDicomItemSV" => [("long", "DicomSignedVeryLong")],
+                "IDicomItemSVs" => [("params long[]", "DicomSignedVeryLong")],
+                "IDicomItemTM" => [("string", "DicomTime"), ("DicomDateRange", "DicomTime"), ("DateTime", "DicomTime")],
+                "IDicomItemTMs" => [("params string[]", "DicomTime"), ("params DateTime[]", "DicomTime")],
+                "IDicomItemUC" => [("string", "DicomUnlimitedCharacters")],
+                "IDicomItemUCs" => [("params string[]", "DicomUnlimitedCharacters")],
+                "IDicomItemUI" => [("string", "DicomUniqueIdentifier"), ("DicomUID", "DicomUniqueIdentifier")],
+                "IDicomItemUIs" => [("params string[]", "DicomUniqueIdentifier"), ("params DicomUID[]", "DicomUniqueIdentifier")],
+                "IDicomItemUL" => [("uint", "DicomUnsignedLong")],
+                "IDicomItemULs" => [("params uint[]", "DicomUnsignedLong")],
+                "IDicomItemUN" => [("params byte[]", "DicomUnknown")],
+                "IDicomItemUR" => [("string", "DicomUniversalResource")],
+                "IDicomItemURs" => [("params string[]", "DicomUniversalResource")],
+                "IDicomItemUS" => [("ushort", "DicomUnsignedShort")],
+                "IDicomItemUSSS" => [("short", "DicomSignedShort"), ("ushort", "DicomUnsignedShort")],
+                "IDicomItemUSOWs" => [("params ushort[]", "DicomUnsignedShort")],
+                "IDicomItemUSs" => [("params ushort[]", "DicomUnsignedShort")],
+                "IDicomItemUSSSs" => [("params short[]", "DicomSignedShort"), ("params ushort[]", "DicomUnsignedShort")],
+                "IDicomItemUSSSOWs" => [("params short[]", "DicomSignedShort"), ("params ushort[]", "DicomUnsignedShort")],
+                "IDicomItemUT" => [("string", "DicomUnlimitedText")],
+                "IDicomItemUV" => [("ulong", "DicomUnsignedVeryLong")],
+                "IDicomItemUVs" => [("params ulong[]", "DicomUnsignedVeryLong")]
+            };
+        }
+
+#>
+        }
+    }
+}

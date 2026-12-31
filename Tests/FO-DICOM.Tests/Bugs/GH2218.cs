@@ -98,7 +98,7 @@ namespace FellowOakDicom.Tests.Bugs
         }
 
         // Output LUT yields ARGB grayscale values; the low byte is the gray level.
-        private static Func<double, int> Gray(GenericGrayscalePipeline pipeline)
+        private static Func<decimal, int> Gray(GenericGrayscalePipeline pipeline)
         {
             var lut = pipeline.LUT;
             lut.Recalculate();
