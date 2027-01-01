@@ -68,6 +68,7 @@ namespace FellowOakDicom.IO
                 file.Create().Dispose();
             }
             file.IsTempFile = true;
+            TemporaryFileRemover.Track(file);
 
             return file;
         }
