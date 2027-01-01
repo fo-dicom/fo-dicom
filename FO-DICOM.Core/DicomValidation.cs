@@ -3,6 +3,7 @@
 #nullable disable
 
 using System;
+using System.Globalization;
 using System.Text.RegularExpressions;
 
 namespace FellowOakDicom
@@ -139,18 +140,10 @@ namespace FellowOakDicom
                     throw new DicomValidationException(content, DicomVR.DA, "one of the date values does not match the pattern YYYYMMDD");
                 }
 
-                // The date is in the numeric format, validate the month and day components
-                var monthSpan = trimmedComponent.AsSpan(4, 2);
-                var daySpan = trimmedComponent.AsSpan(6, 2);
-
-                if (int.Parse(monthSpan) > 12)
+                // Validate that the date is a valid Gregorian calendar date
+                if (!DateTime.TryParseExact(trimmedComponent, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _))
                 {
-                    throw new DicomValidationException(content, DicomVR.DA, "month component exceeds the value 12");
-                }
-
-                if (int.Parse(daySpan) > 31)
-                {
-                    throw new DicomValidationException(content, DicomVR.DA, "day component exceeds the value 31");
+                    throw new DicomValidationException(content, DicomVR.DA, "one of the date values is not a valid Gregorian calendar date");
                 }
             }
         }
