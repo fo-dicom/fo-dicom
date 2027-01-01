@@ -112,7 +112,7 @@ namespace FellowOakDicom.Serialization
             var vr = item.ValueRepresentation.Code;
 
             if (vr == DicomVRCode.OB || vr == DicomVRCode.OD || vr == DicomVRCode.OF || vr == DicomVRCode.OW ||
-                vr == DicomVRCode.OL || vr == DicomVRCode.UN)
+                vr == DicomVRCode.OL || vr == DicomVRCode.OV || vr == DicomVRCode.UN)
             {
                 var binaryString = GetBinaryBase64(item.Buffer);
                 xmlOutput.AppendLine($@"<InlineBinary>{binaryString}</InlineBinary>");
