@@ -15,8 +15,14 @@ namespace FellowOakDicom.Tests.IO
     {
         private const int _bufferSize = 4096;
 
-        private class UnseekableStream(byte[] buffer) : MemoryStream(buffer)
+        private class UnseekableStream : MemoryStream
         {
+
+            public UnseekableStream(byte[] buffer)
+                : base(buffer)
+            {
+            }
+
             public override bool CanSeek => false;
 
             public override long Length => throw new NotSupportedException();

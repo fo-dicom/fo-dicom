@@ -206,43 +206,6 @@ namespace FellowOakDicom.Imaging.Render
     }
 
     /// <summary>
-    /// Extracts the stored bits of grayscale pixel samples that have been unpacked into an integer container.
-    /// </summary>
-    internal static class StoredBits
-    {
-        /// <summary>
-        /// Discards the bits outside Bits Stored / High Bit in place, sign-extending from High Bit when
-        /// <typeparamref name="T"/> is a signed type.
-        /// </summary>
-        /// <remarks>
-        /// Shifts are relative to the width of <typeparamref name="T"/>, not Bits Allocated, because
-        /// <see cref="ByteConverter.ToArray{T}(IByteBuffer, int)"/> places samples narrower than
-        /// <typeparamref name="T"/> in its low-order bits.
-        /// </remarks>
-        internal static void Extract<T>(T[] data, int width, int height, BitDepth bitDepth)
-            where T : IBinaryInteger<T>
-        {
-            var containerBits = Unsafe.SizeOf<T>() * 8;
-            var shiftLeft = containerBits - bitDepth.HighBit - 1;
-            var shiftRight = containerBits - bitDepth.BitsStored;
-            // Samples already filling the container (e.g. 16/16/15 in a 16-bit type) need no masking.
-            if (shiftLeft == 0 && shiftRight == 0)
-            {
-                return;
-            }
-
-            Parallel.For(0, height, y =>
-            {
-                for (int i = width * y, e = i + width; i < e; i++)
-                {
-                    // Right shift is arithmetic for signed T and logical for unsigned T.
-                    data[i] = (data[i] << shiftLeft) >> shiftRight;
-                }
-            });
-        }
-    }
-
-    /// <summary>
     /// Grayscale unsigned 8 bits <see cref="IPixelData"/> implementation
     /// </summary>
     public class GrayscalePixelDataU8 : IPixelData
@@ -485,7 +448,21 @@ namespace FellowOakDicom.Imaging.Render
             Height = height;
 
             var shortData = ByteConverter.ToArray<short>(data, bitDepth.BitsAllocated);
-            StoredBits.Extract(shortData, Width, Height, bitDepth);
+            var containerBits = Unsafe.SizeOf<short>() * 8;
+            var shiftLeft = containerBits - bitDepth.HighBit - 1;
+            var shiftRight = containerBits - bitDepth.BitsStored;
+            // Samples already filling the container (e.g. 16/16/15 in a 16-bit type) need no masking.
+            if (shiftLeft != 0 || shiftRight != 0)
+            {
+                Parallel.For(0, height, y =>
+                {
+                    for (int i = width * y, e = i + width; i < e; i++)
+                    {
+                        // Right shift is arithmetic for signed T and logical for unsigned T.
+                        shortData[i] = (short)((short)(shortData[i] << shiftLeft) >> shiftRight);
+                    }
+                });
+            }
             Data = shortData;
         }
 
@@ -640,7 +617,21 @@ namespace FellowOakDicom.Imaging.Render
             Height = height;
 
             var ushortData = ByteConverter.ToArray<ushort>(data, bitDepth.BitsAllocated);
-            StoredBits.Extract(ushortData, Width, Height, bitDepth);
+            var containerBits = Unsafe.SizeOf<ushort>() * 8;
+            var shiftLeft = containerBits - bitDepth.HighBit - 1;
+            var shiftRight = containerBits - bitDepth.BitsStored;
+            // Samples already filling the container (e.g. 16/16/15 in a 16-bit type) need no masking.
+            if (shiftLeft != 0 || shiftRight != 0)
+            {
+                Parallel.For(0, height, y =>
+                {
+                    for (int i = width * y, e = i + width; i < e; i++)
+                    {
+                        // Right shift is arithmetic for signed T and logical for unsigned T.
+                        ushortData[i] = (ushort)((ushort)(ushortData[i] << shiftLeft) >> shiftRight);
+                    }
+                });
+            }
             Data = ushortData;
         }
 
@@ -791,7 +782,21 @@ namespace FellowOakDicom.Imaging.Render
             Height = height;
 
             var intData = ByteConverter.ToArray<int>(data, bitDepth.BitsAllocated);
-            StoredBits.Extract(intData, Width, Height, bitDepth);
+            var containerBits = Unsafe.SizeOf<int>() * 8;
+            var shiftLeft = containerBits - bitDepth.HighBit - 1;
+            var shiftRight = containerBits - bitDepth.BitsStored;
+            // Samples already filling the container (e.g. 16/16/15 in a 16-bit type) need no masking.
+            if (shiftLeft != 0 || shiftRight != 0)
+            {
+                Parallel.For(0, height, y =>
+                {
+                    for (int i = width * y, e = i + width; i < e; i++)
+                    {
+                        // Right shift is arithmetic for signed T and logical for unsigned T.
+                        intData[i] = (intData[i] << shiftLeft) >> shiftRight;
+                    }
+                });
+            }
             Data = intData;
         }
 
@@ -935,7 +940,21 @@ namespace FellowOakDicom.Imaging.Render
             Height = height;
 
             var uintData = ByteConverter.ToArray<uint>(data, bitDepth.BitsAllocated);
-            StoredBits.Extract(uintData, Width, Height, bitDepth);
+            var containerBits = Unsafe.SizeOf<uint>() * 8;
+            var shiftLeft = containerBits - bitDepth.HighBit - 1;
+            var shiftRight = containerBits - bitDepth.BitsStored;
+            // Samples already filling the container (e.g. 16/16/15 in a 16-bit type) need no masking.
+            if (shiftLeft != 0 || shiftRight != 0)
+            {
+                Parallel.For(0, height, y =>
+                {
+                    for (int i = width * y, e = i + width; i < e; i++)
+                    {
+                        // Right shift is arithmetic for signed T and logical for unsigned T.
+                        uintData[i] = (uintData[i] << shiftLeft) >> shiftRight;
+                    }
+                });
+            }
             Data = uintData;
         }
 

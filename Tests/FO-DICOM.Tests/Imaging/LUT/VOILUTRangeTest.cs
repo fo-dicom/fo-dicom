@@ -51,41 +51,6 @@ namespace FellowOakDicom.Tests.Imaging.LUT
             Assert.True(background - vessel > 100);
         }
 
-
-        [Fact]
-        public void File_SyntheticDsaWithInvertedVoiLut_RendersVesselsDarkOnGrayBackground()
-        {
-            // Synthetic XA without Window Center/Width; VOI LUT Sequence: [0] = 0, then decreasing from 4095 to 16.
-            var dataset = DicomFile.Open(TestData.Resolve("GH2218.dcm")).Dataset;
-            var pixels = PixelDataFactory.Create(DicomPixelData.CreateFromDataset(dataset), 0);
-
-            var lut = Gray(new GenericGrayscalePipeline(GrayscaleRenderOptions.FromDataset(dataset, 0)));
-
-            var background = lut(pixels.GetPixel(10, 240));
-            var vessel = lut(pixels.GetPixel(127, 20));
-
-            Assert.InRange(background, 120, 220);
-            Assert.InRange(vessel, 0, 80);
-            Assert.True(background - vessel > 100);
-        }
-
-        [Fact]
-        public void File_SyntheticDsaWithInvertedVoiLut_RendersVesselsDarkOnGrayBackground()
-        {
-            // Synthetic XA without Window Center/Width; VOI LUT Sequence: [0] = 0, then decreasing from 4095 to 16.
-            var dataset = DicomFile.Open(TestData.Resolve("GH2218.dcm")).Dataset;
-            var pixels = PixelDataFactory.Create(DicomPixelData.CreateFromDataset(dataset), 0);
-
-            var lut = Gray(new GenericGrayscalePipeline(GrayscaleRenderOptions.FromDataset(dataset, 0)));
-
-            var background = lut(pixels.GetPixel(10, 240));
-            var vessel = lut(pixels.GetPixel(127, 20));
-
-            Assert.InRange(background, 120, 220);
-            Assert.InRange(vessel, 0, 80);
-            Assert.True(background - vessel > 100);
-        }
-
         [Fact]
         public void VOISequenceLUT_SignedInput_FirstMappedValueEncodedAsUS_IsNegative()
         {

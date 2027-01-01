@@ -8,13 +8,13 @@
 - new encapsulated pixeldata is now always stored correctly as OB (#2117)
 - breaking change: DicomPixelData.Create(dataset, bool) is split up to DicomPixelData.CreateNew(dataset) and DicomPixelData.CreateFromDataset(dataset)
 - Release resource and semaphore if creating a SCP failes (#2116)
-- more performant logging via generated logger methods (#2130)
 - DicomCodeValue now also handles LongCodeValue and UrnCodeValue correctly (#2125)
-- Remove weak TLS version from default implementation (#2127)
 - Fix `ByteBufferByteSource.GetBytes` copying too many bytes and advancing `Position` too far when a read spans more than one buffer, and reject an output buffer too small for `count` bytes at `index` before reading (#2200)
 - Fix DICOM JSON serialization of empty single-valued text elements (ST, LT, UT, UR) writing "Value":[null] instead of omitting the Value member (#2162)
 - Fix EndOfStreamException when reading a DICOM file from an unseekable stream whose length is an exact multiple of the 4096 bytes (#2214)
-
+- Observe per-connection RunningDicomService task exception in DicomServer to prevent UnobservedTaskException leaks on malformed PDUs (#2148)
+- Fix rendering of VOI LUT Sequences with a signed input whose first mapped value is encoded as US (e.g. 0xF800 = -2048), and derive the XA/XRF window without the Modality LUT, which is not applied for display (#2218)
+ 
 ### 5.2.6 (2026-03-30)
 - Fix FrameGeometry initialization to handle empty position and orientation arrays (#2067)
 - Add Icon Image Sequence generation for DICOMDIR with IIconGenerator interface (#654)

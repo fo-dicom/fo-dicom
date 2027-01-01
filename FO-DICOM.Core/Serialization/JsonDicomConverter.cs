@@ -610,7 +610,8 @@ namespace FellowOakDicom.Serialization
         /// that have not yet been assigned to an element constructed from a string.
         /// </remarks>
         private static bool IsEmptySingleValuedTextElement(DicomElement elem)
-            => elem is DicomStringElement and not DicomMultiStringElement
+            => elem is DicomStringElement
+               && !(elem is DicomMultiStringElement)
                && string.IsNullOrEmpty(elem.Get<string>());
 
         private static void WriteJsonElement<T>(Utf8JsonWriter writer, DicomElement elem, WriteValue<T> writeValue)

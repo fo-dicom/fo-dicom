@@ -105,7 +105,7 @@ namespace FellowOakDicom.Imaging.LUT
             }
 
             // LUT Data need not be monotonically increasing, so the output range spans all entries rather than the first and last.
-            if (_LUTDataArray is { Length: > 0 })
+            if (_LUTDataArray != null && _LUTDataArray.Length > 0)
             {
                 (MinimumOutputValue, MaximumOutputValue) = LutDataRange.Of(_LUTDataArray, 0, _nrOfEntries);
             }
@@ -118,9 +118,17 @@ namespace FellowOakDicom.Imaging.LUT
         internal (double Minimum, double Maximum) GetOutputRange(double from, double to)
         {
             var last = Math.Min(_nrOfEntries, _LUTDataArray.Length) - 1;
-            var start = Math.Clamp((int)Math.Floor(Math.Min(from, to)) - _firstInputValue, 0, last);
-            var end = Math.Clamp((int)Math.Ceiling(Math.Max(from, to)) - _firstInputValue, 0, last);
+            var start = Clamp((int)Math.Floor(Math.Min(from, to)) - _firstInputValue, 0, last);
+            var end = Clamp((int)Math.Ceiling(Math.Max(from, to)) - _firstInputValue, 0, last);
             return LutDataRange.Of(_LUTDataArray, start, end - start + 1);
+        }
+
+
+        public static T Clamp<T>(T val, T min, T max) where T : IComparable<T>
+        {
+            if (val.CompareTo(min) < 0) return min;
+            else if (val.CompareTo(max) > 0) return max;
+            else return val;
         }
 
         #endregion
