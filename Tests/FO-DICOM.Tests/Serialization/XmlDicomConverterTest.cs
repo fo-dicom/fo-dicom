@@ -64,6 +64,23 @@ namespace FellowOakDicom.Tests.Serialization
         }
 
         [Fact]
+        public void TestOtherVeryLongXmlSerialization()
+        {
+            var dataset = new DicomDataset
+            {
+                new DicomOtherVeryLong(DicomTag.ExtendedOffsetTable, 0UL, 0x0102030405060708UL)
+            };
+
+            var finalXml = new StringBuilder();
+            finalXml.AppendLine(@"<DicomAttribute tag=""7FE00001"" vr=""OV"" keyword=""ExtendedOffsetTable"">");
+            finalXml.AppendLine(@"<InlineBinary>AAAAAAAAAAAIBwYFBAMCAQ==</InlineBinary>");
+            finalXml.AppendLine(@"</DicomAttribute>");
+
+            string xml = DicomXML.ConvertDicomToXML(dataset);
+            Assert.Contains(finalXml.ToString(), xml);
+        }
+
+        [Fact]
         public void TestSequenceXmlSerialization()
         {
             var file = DicomFile.Open(TestData.Resolve("DICOMDIR"));
