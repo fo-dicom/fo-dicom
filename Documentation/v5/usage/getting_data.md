@@ -55,7 +55,8 @@ DicomDataset in a typed way.
   *param index:* Item index (for multi-valued elements).    
   *param elementValue:* Element value corresponding to tag.    
   *returns:* Returns `true` if the element value could be exctracted,
-  otherwise `false`.
+  otherwise `false`. For nullable value types (`T?`), a missing tag or empty
+  element converts to `null` and returns `true`.
 
 
 * `public T GetValueOrDefault<T>(DicomTag tag, int index, T defaultValue)`
@@ -66,8 +67,9 @@ DicomDataset in a typed way.
   *param tag:* Requested DICOM tag.    
   *param index:* Item index (for multi-valued elements).    
   *param defaultValue:* Value that is returned if the requested element value
-  does not exist.
-
+  does not exist. For nullable value types this still returns the caller-supplied
+  default when the element is missing or empty.
+  
 
 * `public T[] GetValues<T>(DicomTag tag)`
 
@@ -104,6 +106,8 @@ DicomDataset in a typed way.
   *param tag:* Requested DICOM tag.    
   *param elementValue:* Element value corresponding to tag.    
   *returns:* Returns `true` if the element values could be exctracted, otherwise `false`.
+  For nullable value types (`T?`), a missing tag or empty element converts to `null`
+  and returns `true`. Non-nullable types still return `false`.
 
 
 * `public T GetSingleValueOrDefault<T>(DicomTag tag, T defaultValue)`
@@ -113,7 +117,8 @@ DicomDataset in a typed way.
   *type T:* Type of the return value. This cannot be an array type.    
   *param tag:* Requested DICOM tag.    
   *param defaultValue:* Value that is returned if the requested element value
-  does not exist.
+  does not exist. For nullable value types this still returns the caller-supplied
+  default when the element is missing or empty.
   
 
 * `public string GetString(DicomTag tag)`

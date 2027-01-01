@@ -34,6 +34,14 @@ namespace FellowOakDicom
 
         public uint Length => (uint)(Buffer?.Size ?? 0);
 
+        /// <summary>
+        /// Get element value(s).
+        /// </summary>
+        /// <typeparam name="T">
+        /// Return value type. Nullable value types (<c>T?</c>) are converted through the underlying type.
+        /// </typeparam>
+        /// <param name="item">Item index, if applicable.</param>
+        /// <returns>Value(s) of type <typeparamref name="T"/>, at position <paramref name="item"/> if applicable.</returns>
         public abstract T Get<T>(int item = -1);
 
         public override void Validate()
@@ -168,9 +176,11 @@ namespace FellowOakDicom
             if (typeof(T) == typeof(PhotometricInterpretation)) return (T)(object)PhotometricInterpretation.Parse(StringValue);
             if (typeof(T) == typeof(DicomTransferSyntax)) return (T)(object)DicomTransferSyntax.Parse(StringValue);
 
-            if (typeof(T).GetTypeInfo().IsEnum)
+            // If nullable, need to apply conversions on underlying type (#212, #2233)
+            var t = Nullable.GetUnderlyingType(typeof(T)) ?? typeof(T);
+            if (t.GetTypeInfo().IsEnum)
             {
-                return (T)Enum.Parse(typeof(T), StringValue.Replace("\0", string.Empty), true);
+                return (T)Enum.Parse(t, StringValue.Replace("\0", string.Empty), true);
             }
 
             throw new InvalidCastException($"Unable to convert DICOM {ValueRepresentation.Code} value to '{typeof(T).Name}'");
@@ -479,6 +489,11 @@ namespace FellowOakDicom
                 return (T)(object)_values;
             }
 
+            if (typeof(T) == typeof(DateTime?[]))
+            {
+                return (T)(object)_values.Select(v => (DateTime?)v).ToArray();
+            }
+
             return base.Get<T>(item);
         }
 
@@ -539,6 +554,11 @@ namespace FellowOakDicom
             {
                 // Is there a way to avoid this cast?
                 return (T)(object)ByteConverter.ToArray<Tv>(Buffer);
+            }
+
+            if (typeof(T) == typeof(Tv?[]))
+            {
+                return (T)(object)ByteConverter.ToArray<Tv>(Buffer).Select(v => (Tv?)v).ToArray();
             }
 
             if (typeof(T) == typeof(string))
@@ -1123,8 +1143,12 @@ namespace FellowOakDicom
                 _values = parsed;
             }
 
-            if (typeof(T) == typeof(int) || typeof(T) == typeof(object))
+            // If nullable, need to apply conversions on underlying type (#212, #2233)
+            var requested = Nullable.GetUnderlyingType(typeof(T)) ?? typeof(T);
+            if (requested == typeof(int) || typeof(T) == typeof(object))
             {
+                if (item < 0 || item >= Count) throw new ArgumentOutOfRangeException(nameof(item), "Index is outside the range of available value items");
+
                 return (T)(object)_values[item];
             }
 
@@ -1257,29 +1281,41 @@ namespace FellowOakDicom
         {
             if (!typeof(T).IsArray && item == -1) item = 0;
 
-            if (typeof(T) == typeof(short)) return (T)(object)ByteConverter.Get<short>(Buffer, item);
+            // If nullable, need to apply conversions on underlying type (#212, #2233)
+            var t = typeof(T);
+            var isArray = t.IsArray;
+            var valueType = isArray
+                ? (Nullable.GetUnderlyingType(t.GetElementType()) ?? t.GetElementType())
+                : (Nullable.GetUnderlyingType(t) ?? t);
+            var isNullableArray = isArray && Nullable.GetUnderlyingType(t.GetElementType()) != null;
 
-            if (typeof(T) == typeof(short[])) return (T)(object)ByteConverter.ToArray<short>(Buffer);
-
-            if (typeof(T) == typeof(ushort)) return (T)(object)ByteConverter.Get<ushort>(Buffer, item);
-
-            if (typeof(T) == typeof(ushort[])) return (T)(object)ByteConverter.ToArray<ushort>(Buffer);
-
-            if (typeof(T) == typeof(int)) return (T)(object)ByteConverter.Get<int>(Buffer, item);
-
-            if (typeof(T) == typeof(int[])) return (T)(object)ByteConverter.ToArray<int>(Buffer);
-
-            if (typeof(T) == typeof(uint)) return (T)(object)ByteConverter.Get<uint>(Buffer, item);
-
-            if (typeof(T) == typeof(uint[])) return (T)(object)ByteConverter.ToArray<uint>(Buffer);
-
-            if (typeof(T) == typeof(float)) return (T)(object)ByteConverter.Get<float>(Buffer, item);
-
-            if (typeof(T) == typeof(float[])) return (T)(object)ByteConverter.ToArray<float>(Buffer);
-
-            if (typeof(T) == typeof(double)) return (T)(object)ByteConverter.Get<double>(Buffer, item);
-
-            if (typeof(T) == typeof(double[])) return (T)(object)ByteConverter.ToArray<double>(Buffer);
+            if (!isArray)
+            {
+                if (valueType == typeof(short)) return (T)(object)ByteConverter.Get<short>(Buffer, item);
+                if (valueType == typeof(ushort)) return (T)(object)ByteConverter.Get<ushort>(Buffer, item);
+                if (valueType == typeof(int)) return (T)(object)ByteConverter.Get<int>(Buffer, item);
+                if (valueType == typeof(uint)) return (T)(object)ByteConverter.Get<uint>(Buffer, item);
+                if (valueType == typeof(float)) return (T)(object)ByteConverter.Get<float>(Buffer, item);
+                if (valueType == typeof(double)) return (T)(object)ByteConverter.Get<double>(Buffer, item);
+            }
+            else if (!isNullableArray)
+            {
+                if (valueType == typeof(short)) return (T)(object)ByteConverter.ToArray<short>(Buffer);
+                if (valueType == typeof(ushort)) return (T)(object)ByteConverter.ToArray<ushort>(Buffer);
+                if (valueType == typeof(int)) return (T)(object)ByteConverter.ToArray<int>(Buffer);
+                if (valueType == typeof(uint)) return (T)(object)ByteConverter.ToArray<uint>(Buffer);
+                if (valueType == typeof(float)) return (T)(object)ByteConverter.ToArray<float>(Buffer);
+                if (valueType == typeof(double)) return (T)(object)ByteConverter.ToArray<double>(Buffer);
+            }
+            else
+            {
+                if (valueType == typeof(short)) return (T)(object)ByteConverter.ToArray<short>(Buffer).Select(v => (short?)v).ToArray();
+                if (valueType == typeof(ushort)) return (T)(object)ByteConverter.ToArray<ushort>(Buffer).Select(v => (ushort?)v).ToArray();
+                if (valueType == typeof(int)) return (T)(object)ByteConverter.ToArray<int>(Buffer).Select(v => (int?)v).ToArray();
+                if (valueType == typeof(uint)) return (T)(object)ByteConverter.ToArray<uint>(Buffer).Select(v => (uint?)v).ToArray();
+                if (valueType == typeof(float)) return (T)(object)ByteConverter.ToArray<float>(Buffer).Select(v => (float?)v).ToArray();
+                if (valueType == typeof(double)) return (T)(object)ByteConverter.ToArray<double>(Buffer).Select(v => (double?)v).ToArray();
+            }
 
             return base.Get<T>(item);
         }
@@ -1641,7 +1677,10 @@ namespace FellowOakDicom
 
         public override T Get<T>(int item = -1)
         {
-            if (typeof(T) == typeof(int) || typeof(T) == typeof(int[])) return (T)(object)base.Get<T>(item);
+            if (typeof(T) == typeof(int) || typeof(T) == typeof(int[]) || typeof(T) == typeof(int?) || typeof(T) == typeof(int?[]))
+            {
+                return (T)(object)base.Get<T>(item);
+            }
 
             return base.Get<T>(item);
         }
@@ -2015,7 +2054,10 @@ namespace FellowOakDicom
 
         public override T Get<T>(int item = -1)
         {
-            if (typeof(T) == typeof(int) || typeof(T) == typeof(int[])) return (T)(object)base.Get<T>(item);
+            if (typeof(T) == typeof(int) || typeof(T) == typeof(int[]) || typeof(T) == typeof(int?) || typeof(T) == typeof(int?[]))
+            {
+                return (T)(object)base.Get<T>(item);
+            }
 
             return base.Get<T>(item);
         }

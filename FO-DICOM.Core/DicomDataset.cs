@@ -367,7 +367,10 @@ namespace FellowOakDicom
         /// <summary>
         /// Gets the <paramref name="index"/>-th element value of the specified <paramref name="tag"/>.
         /// </summary>
-        /// <typeparam name="T">Type of the return value. This cannot be an array type.</typeparam>
+        /// <typeparam name="T">
+        /// Type of the return value. This cannot be an array type.
+        /// Nullable value types (<c>T?</c>) are converted through the underlying type.
+        /// </typeparam>
         /// <param name="tag">Requested DICOM tag.</param>
         /// <param name="index">Item index (for multi-valued elements).</param>
         /// <returns>Element value corresponding to <paramref name="tag"/>.</returns>
@@ -404,68 +407,69 @@ namespace FellowOakDicom
         /// <summary>
         /// Tries to get the <paramref name="index"/>-th element value of the specified <paramref name="tag"/>.
         /// </summary>
-        /// <typeparam name="T">Type of the return value. This cannot be an array type.</typeparam>
+        /// <typeparam name="T">
+        /// Type of the return value. This cannot be an array type.
+        /// Nullable value types (<c>T?</c>) are converted through the underlying type.
+        /// </typeparam>
         /// <param name="tag">Requested DICOM tag.</param>
         /// <param name="index">Item index (for multi-valued elements).</param>
         /// <param name="elementValue">Element value corresponding to <paramref name="tag"/>.</param>
-        /// <returns>Returns <code>true</code> if the element value could be exctracted, otherwise <code>false</code>.</returns>
+        /// <returns>
+        /// Returns <code>true</code> if the element value could be extracted, otherwise <code>false</code>.
+        /// When <typeparamref name="T"/> is a nullable value type, a missing tag or empty element is a successful
+        /// conversion to <code>null</code> and this method returns <code>true</code>.
+        /// Non-nullable value types keep the previous behavior and return <code>false</code> in that case.
+        /// </returns>
         public bool TryGetValue<T>(DicomTag tag, int index, out T elementValue)
         {
-            if (index < 0 || typeof(T).GetTypeInfo().IsArray)
+            if (TryGetPresentValue(tag, index, out elementValue))
             {
-                elementValue = default(T);
-                return false;
+                return true;
             }
 
-            if (!TryValidatePrivate(ref tag))
+            if (index >= 0
+                && !typeof(T).GetTypeInfo().IsArray
+                && IsNullableValueType(typeof(T))
+                && IsMissingOrEmptyValue(tag, index))
             {
                 elementValue = default(T);
-                return false;
-            }
-            if (!_items.TryGetValue(tag, out DicomItem item))
-            {
-                elementValue = default(T);
-                return false;
+                return true;
             }
 
-            if (item is DicomElement element && index < element.Count)
-            {
-                try
-                {
-                    elementValue = element.Get<T>(index);
-                    return true;
-                }
-                catch
-                {
-                    elementValue = default(T);
-                    return false;
-                }
-            }
-            else
-            {
-                elementValue = default(T);
-                return false;
-            }
+            elementValue = default(T);
+            return false;
         }
 
 
         /// <summary>
         /// Gets the <paramref name="index"/>-th element value of the specified <paramref name="tag"/> or the provided <paramref name="defaultValue"/> if the requested value is not contained in the dataset.
         /// </summary>
-        /// <typeparam name="T">Type of the return value. This cannot be an array type.</typeparam>
+        /// <typeparam name="T">
+        /// Type of the return value. This cannot be an array type.
+        /// Nullable value types (<c>T?</c>) are converted through the underlying type.
+        /// </typeparam>
         /// <param name="tag">Requested DICOM tag.</param>
         /// <param name="index">Item index (for multi-valued elements).</param>
         /// <param name="defaultValue">Value that is returned if the requested element value does not exist.</param>
+        /// <returns>
+        /// The element value when it is present and convertible; otherwise <paramref name="defaultValue"/>.
+        /// A missing tag or empty element returns <paramref name="defaultValue"/> even when <typeparamref name="T"/>
+        /// is a nullable value type. This method does not use the nullable <see cref="TryGetValue{T}"/> result,
+        /// which reports success with <code>null</code> for a missing or empty value.
+        /// </returns>
         public T GetValueOrDefault<T>(DicomTag tag, int index, T defaultValue)
         {
-            return TryGetValue<T>(tag, index, out T dummy) ? dummy : defaultValue;
+            return TryGetPresentValue(tag, index, out T dummy) ? dummy : defaultValue;
         }
 
 
         /// <summary>
         /// Gets the array of element values of the specified <paramref name="tag"/>.
         /// </summary>
-        /// <typeparam name="T">Type of the return value. This cannot be an array type.</typeparam>
+        /// <typeparam name="T">
+        /// Type of the return value. This cannot be an array type.
+        /// Nullable value types (<c>T?</c>) are converted through the underlying type.
+        /// </typeparam>
         /// <param name="tag">Requested DICOM tag.</param>
         /// <returns>Element values corresponding to <paramref name="tag"/>.</returns>
         /// <exception cref="DicomDataException">If the dataset does not contain <paramref name="tag"/>.</exception>
@@ -493,7 +497,10 @@ namespace FellowOakDicom
         /// <summary>
         /// Tries to get the array of element values of the specified <paramref name="tag"/>.
         /// </summary>
-        /// <typeparam name="T">Type of the return value. This cannot be an array type.</typeparam>
+        /// <typeparam name="T">
+        /// Type of the return value. This cannot be an array type.
+        /// Nullable value types (<c>T?</c>) are converted through the underlying type.
+        /// </typeparam>
         /// <param name="tag">Requested DICOM tag.</param>
         /// <param name="values">Element values corresponding to <paramref name="tag"/>.</param>
         /// <returns>Returns <code>true</code> if the element values could be extracted, otherwise <code>false</code>.</returns>
@@ -541,7 +548,10 @@ namespace FellowOakDicom
         /// <summary>
         /// Gets the element value of the specified <paramref name="tag"/>, whose value multiplicity has to be 1.
         /// </summary>
-        /// <typeparam name="T">Type of the return value. This cannot be an array type.</typeparam>
+        /// <typeparam name="T">
+        /// Type of the return value. This cannot be an array type.
+        /// Nullable value types (<c>T?</c>) are converted through the underlying type.
+        /// </typeparam>
         /// <param name="tag">Requested DICOM tag.</param>
         /// <returns>Element values corresponding to <paramref name="tag"/>.</returns>
         /// <exception cref="DicomDataException">If the dataset does not contain <paramref name="tag"/>, is empty or is multi-valued.</exception>
@@ -571,59 +581,56 @@ namespace FellowOakDicom
         /// <summary>
         /// Tries to get the element value of the specified <paramref name="tag"/>, whose value multiplicity has to be 1.
         /// </summary>
-        /// <typeparam name="T">Type of the return value. This cannot be an array type.</typeparam>
+        /// <typeparam name="T">
+        /// Type of the return value. This cannot be an array type.
+        /// Nullable value types (<c>T?</c>) are converted through the underlying type.
+        /// </typeparam>
         /// <param name="tag">Requested DICOM tag.</param>
         /// <param name="elementValue">Element value corresponding to <paramref name="tag"/>.</param>
-        /// <returns>Returns <code>true</code> if the element values could be exctracted, otherwise <code>false</code>.</returns>
+        /// <returns>
+        /// Returns <code>true</code> if the element values could be extracted, otherwise <code>false</code>.
+        /// When <typeparamref name="T"/> is a nullable value type, a missing tag or empty element is a successful
+        /// conversion to <code>null</code> and this method returns <code>true</code>.
+        /// Non-nullable value types keep the previous behavior and return <code>false</code> in that case.
+        /// </returns>
         public bool TryGetSingleValue<T>(DicomTag tag, out T value)
         {
-            if (typeof(T).GetTypeInfo().IsArray)
+            if (TryGetPresentSingleValue(tag, out value))
             {
-                value = default(T);
-                return false;
+                return true;
             }
 
-            if (!TryValidatePrivate(ref tag))
+            if (!typeof(T).GetTypeInfo().IsArray
+                && IsNullableValueType(typeof(T))
+                && IsMissingOrEmptySingleValue(tag))
             {
                 value = default(T);
-                return false;
-            }
-            if (!_items.TryGetValue(tag, out DicomItem item))
-            {
-                value = default(T);
-                return false;
+                return true;
             }
 
-            if (item is DicomElement element && element.Count == 1)
-            {
-                try
-                {
-                    value = element.Get<T>(0);
-                    return true;
-                }
-                catch
-                {
-                    value = default(T);
-                    return false;
-                }
-            }
-            else
-            {
-                value = default(T);
-                return false;
-            }
+            value = default(T);
+            return false;
         }
 
 
         /// <summary>
         /// Gets the element value of the specified <paramref name="tag"/>, whose value multiplicity has to be 1, or the provided <paramref name="defaultValue"/> if the element value does not exist.
         /// </summary>
-        /// <typeparam name="T">Type of the return value. This cannot be an array type.</typeparam>
+        /// <typeparam name="T">
+        /// Type of the return value. This cannot be an array type.
+        /// Nullable value types (<c>T?</c>) are converted through the underlying type.
+        /// </typeparam>
         /// <param name="tag">Requested DICOM tag.</param>
         /// <param name="defaultValue">Value that is returned if the requested element value does not exist.</param>
+        /// <returns>
+        /// The element value when it is present and convertible; otherwise <paramref name="defaultValue"/>.
+        /// A missing tag or empty element returns <paramref name="defaultValue"/> even when <typeparamref name="T"/>
+        /// is a nullable value type. This method does not use the nullable <see cref="TryGetSingleValue{T}"/> result,
+        /// which reports success with <code>null</code> for a missing or empty value.
+        /// </returns>
         public T GetSingleValueOrDefault<T>(DicomTag tag, T defaultValue)
         {
-            return TryGetSingleValue<T>(tag, out T dummy) ? dummy : defaultValue;
+            return TryGetPresentSingleValue(tag, out T dummy) ? dummy : defaultValue;
         }
 
 
@@ -689,6 +696,111 @@ namespace FellowOakDicom
                 stringValue = null;
                 return false;
             }
+        }
+
+        private static bool IsNullableValueType(Type type)
+            => Nullable.GetUnderlyingType(type) != null;
+
+        private bool TryGetPresentValue<T>(DicomTag tag, int index, out T elementValue)
+        {
+            if (index < 0 || typeof(T).GetTypeInfo().IsArray)
+            {
+                elementValue = default(T);
+                return false;
+            }
+
+            if (!TryValidatePrivate(ref tag))
+            {
+                elementValue = default(T);
+                return false;
+            }
+            if (!_items.TryGetValue(tag, out DicomItem item))
+            {
+                elementValue = default(T);
+                return false;
+            }
+
+            if (item is DicomElement element && index < element.Count)
+            {
+                try
+                {
+                    elementValue = element.Get<T>(index);
+                    return true;
+                }
+                catch
+                {
+                    elementValue = default(T);
+                    return false;
+                }
+            }
+
+            elementValue = default(T);
+            return false;
+        }
+
+        private bool TryGetPresentSingleValue<T>(DicomTag tag, out T value)
+        {
+            if (typeof(T).GetTypeInfo().IsArray)
+            {
+                value = default(T);
+                return false;
+            }
+
+            if (!TryValidatePrivate(ref tag))
+            {
+                value = default(T);
+                return false;
+            }
+            if (!_items.TryGetValue(tag, out DicomItem item))
+            {
+                value = default(T);
+                return false;
+            }
+
+            if (item is DicomElement element && element.Count == 1)
+            {
+                try
+                {
+                    value = element.Get<T>(0);
+                    return true;
+                }
+                catch
+                {
+                    value = default(T);
+                    return false;
+                }
+            }
+
+            value = default(T);
+            return false;
+        }
+
+        private bool IsMissingOrEmptyValue(DicomTag tag, int index)
+        {
+            if (!TryValidatePrivate(ref tag))
+            {
+                return false;
+            }
+            if (!_items.TryGetValue(tag, out DicomItem item))
+            {
+                return true;
+            }
+
+            return item is DicomElement element && element.Count == 0 && index >= 0;
+        }
+
+        private bool IsMissingOrEmptySingleValue(DicomTag tag)
+        {
+            if (!TryValidatePrivate(ref tag))
+            {
+                return false;
+            }
+            if (!_items.TryGetValue(tag, out DicomItem item))
+            {
+                return true;
+            }
+
+            return item is DicomElement element && element.Count == 0;
         }
 
         private DicomTag ValidatePrivate(DicomTag tag)
