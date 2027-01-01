@@ -1,4 +1,5 @@
 ### 6.0.0-alpha1 (TBD)
+- Support nullable value types (`T?`) in `DicomDataset` and `DicomElement` Get/TryGet APIs for all convertible types; `TryGet*` returns true with null when a nullable value is missing or empty, while `Get*OrDefault` still returns the caller-supplied default (#2233)
 - Fix DicomXML writing Attribute Tag (AT) values as "(gggg,eeee)" instead of the "GGGGEEEE" form PS3.19 requires
 - Fix SkiaSharpImage.Render leaving an SKImage with a native copy of the pixels to the finalizer, and remove an unused managed copy of the pixels (#2225)
 - Fix rendering of VOI LUT Sequences with a signed input whose first mapped value is encoded as US (e.g. 0xF800 = -2048), and derive the XA/XRF window without the Modality LUT, which is not applied for display (#2218)
