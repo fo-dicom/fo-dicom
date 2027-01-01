@@ -122,22 +122,18 @@ namespace FellowOakDicom.Serialization
                 for (int i = 0; i < item.Count; i++)
                 {
                     xmlOutput.AppendLine($@"<PersonName number=""{i + 1}"">");
-                    xmlOutput.AppendLine(@"<Alphabetic>");
+                    // PS3.19 A.1.5: the Alphabetic, Ideographic and Phonetic groups are separate elements
+                    var componentGroups = (item.Get<string>(i) ?? string.Empty).Split('=');
+                    WritePersonNameComponents(xmlOutput, "Alphabetic", item.Tag, componentGroups[0]);
+                    if (componentGroups.Length > 1 && !string.IsNullOrEmpty(componentGroups[1]))
+                    {
+                        WritePersonNameComponents(xmlOutput, "Ideographic", item.Tag, componentGroups[1]);
+                    }
+                    if (componentGroups.Length > 2 && !string.IsNullOrEmpty(componentGroups[2]))
+                    {
+                        WritePersonNameComponents(xmlOutput, "Phonetic", item.Tag, componentGroups[2]);
+                    }
 
-                    var person = new DicomPersonName(item.Tag, item.Get<string>(i));
-
-                    string lastName = person.Last;
-                    if (!string.IsNullOrEmpty(lastName)) xmlOutput.AppendLine($@"<FamilyName>{EscapeXml(lastName)}</FamilyName>");
-                    string givenName = person.First;
-                    if (!string.IsNullOrEmpty(givenName)) xmlOutput.AppendLine($@"<GivenName>{EscapeXml(givenName)}</GivenName>");
-                    string middleName = person.Middle;
-                    if (!string.IsNullOrEmpty(middleName)) xmlOutput.AppendLine($@"<MiddleName>{EscapeXml(middleName)}</MiddleName>");
-                    string prefixName = person.Prefix;
-                    if (!string.IsNullOrEmpty(prefixName)) xmlOutput.AppendLine($@"<NamePrefix>{EscapeXml(prefixName)}</NamePrefix>");
-                    string suffixName = person.Suffix;
-                    if (!string.IsNullOrEmpty(suffixName)) xmlOutput.AppendLine($@"<NameSuffix>{EscapeXml(suffixName)}</NameSuffix>");
-
-                    xmlOutput.AppendLine(@"</Alphabetic>");
                     xmlOutput.AppendLine(@"</PersonName>");
                 }
             }
@@ -160,6 +156,26 @@ namespace FellowOakDicom.Serialization
             }
 
             xmlOutput.AppendLine(@"</DicomAttribute>");
+        }
+
+        private static void WritePersonNameComponents(StringBuilder xmlOutput, string groupName, DicomTag tag, string componentGroup)
+        {
+            xmlOutput.AppendLine($@"<{groupName}>");
+
+            var person = new DicomPersonName(tag, componentGroup);
+
+            string lastName = person.Last;
+            if (!string.IsNullOrEmpty(lastName)) xmlOutput.AppendLine($@"<FamilyName>{EscapeXml(lastName)}</FamilyName>");
+            string givenName = person.First;
+            if (!string.IsNullOrEmpty(givenName)) xmlOutput.AppendLine($@"<GivenName>{EscapeXml(givenName)}</GivenName>");
+            string middleName = person.Middle;
+            if (!string.IsNullOrEmpty(middleName)) xmlOutput.AppendLine($@"<MiddleName>{EscapeXml(middleName)}</MiddleName>");
+            string prefixName = person.Prefix;
+            if (!string.IsNullOrEmpty(prefixName)) xmlOutput.AppendLine($@"<NamePrefix>{EscapeXml(prefixName)}</NamePrefix>");
+            string suffixName = person.Suffix;
+            if (!string.IsNullOrEmpty(suffixName)) xmlOutput.AppendLine($@"<NameSuffix>{EscapeXml(suffixName)}</NameSuffix>");
+
+            xmlOutput.AppendLine($@"</{groupName}>");
         }
 
         private static void WriteDicomAttribute(StringBuilder xmlOutput, DicomItem item)

@@ -45,6 +45,64 @@ namespace FellowOakDicom.Tests.Serialization
         }
 
         [Fact]
+        public void TestPersonNameComponentGroupsXmlSerialization()
+        {
+            var dataset = new DicomDataset
+            {
+                new DicomPersonName(DicomTag.PatientName, "Yamada^Tarou=山田^太郎=やまだ^たろう")
+            };
+
+            var expected = new StringBuilder();
+            expected.AppendLine(@"<PersonName number=""1"">");
+            expected.AppendLine(@"<Alphabetic>");
+            expected.AppendLine(@"<FamilyName>Yamada</FamilyName>");
+            expected.AppendLine(@"<GivenName>Tarou</GivenName>");
+            expected.AppendLine(@"</Alphabetic>");
+            expected.AppendLine(@"<Ideographic>");
+            expected.AppendLine(@"<FamilyName>山田</FamilyName>");
+            expected.AppendLine(@"<GivenName>太郎</GivenName>");
+            expected.AppendLine(@"</Ideographic>");
+            expected.AppendLine(@"<Phonetic>");
+            expected.AppendLine(@"<FamilyName>やまだ</FamilyName>");
+            expected.AppendLine(@"<GivenName>たろう</GivenName>");
+            expected.AppendLine(@"</Phonetic>");
+            expected.AppendLine(@"</PersonName>");
+
+            string xml = DicomXML.ConvertDicomToXML(dataset);
+            Assert.Contains(expected.ToString(), xml);
+        }
+
+        [Fact]
+        public void TestPersonNameWithoutIdeographicGroupXmlSerialization()
+        {
+            var dataset = new DicomDataset
+            {
+                new DicomPersonName(DicomTag.OtherPatientNames, new[] { "Yamada^Tarou==やまだ^たろう", "Smith^John" })
+            };
+
+            var expected = new StringBuilder();
+            expected.AppendLine(@"<PersonName number=""1"">");
+            expected.AppendLine(@"<Alphabetic>");
+            expected.AppendLine(@"<FamilyName>Yamada</FamilyName>");
+            expected.AppendLine(@"<GivenName>Tarou</GivenName>");
+            expected.AppendLine(@"</Alphabetic>");
+            expected.AppendLine(@"<Phonetic>");
+            expected.AppendLine(@"<FamilyName>やまだ</FamilyName>");
+            expected.AppendLine(@"<GivenName>たろう</GivenName>");
+            expected.AppendLine(@"</Phonetic>");
+            expected.AppendLine(@"</PersonName>");
+            expected.AppendLine(@"<PersonName number=""2"">");
+            expected.AppendLine(@"<Alphabetic>");
+            expected.AppendLine(@"<FamilyName>Smith</FamilyName>");
+            expected.AppendLine(@"<GivenName>John</GivenName>");
+            expected.AppendLine(@"</Alphabetic>");
+            expected.AppendLine(@"</PersonName>");
+
+            string xml = DicomXML.ConvertDicomToXML(dataset);
+            Assert.Contains(expected.ToString(), xml);
+        }
+      
+        [Fact]
         public void TestAttributeTagXmlSerialization()
         {
             var privateTag = new DicomTag(0x0029, 0x1001, "MYPRIVATE");
