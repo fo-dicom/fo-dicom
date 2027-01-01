@@ -45,6 +45,25 @@ namespace FellowOakDicom.Tests.Serialization
         }
 
         [Fact]
+        public void TestAttributeTagXmlSerialization()
+        {
+            var privateTag = new DicomTag(0x0029, 0x1001, "MYPRIVATE");
+            var dataset = new DicomDataset
+            {
+                new DicomAttributeTag(DicomTag.FrameIncrementPointer, DicomTag.FrameTime, privateTag)
+            };
+
+            var finalXml = new StringBuilder();
+            finalXml.AppendLine(@"<DicomAttribute tag=""00280009"" vr=""AT"" keyword=""FrameIncrementPointer"">");
+            finalXml.AppendLine(@"<Value number=""1"">00181063</Value>");
+            finalXml.AppendLine(@"<Value number=""2"">00291001</Value>");
+            finalXml.AppendLine(@"</DicomAttribute>");
+
+            string xml = DicomXML.ConvertDicomToXML(dataset);
+            Assert.Contains(finalXml.ToString(), xml);
+        }
+
+        [Fact]
         public void TestSequenceXmlSerialization()
         {
             var file = DicomFile.Open(TestData.Resolve("DICOMDIR"));

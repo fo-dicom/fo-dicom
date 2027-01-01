@@ -1,5 +1,7 @@
 ### 6.0.0-alpha1 (TBD)
 - Fix `GetSingleValueOrDefault<DateTime?>` returning null for DA, DT and TM values that are present in the dataset (#2233)
+- Fix DicomXML writing Attribute Tag (AT) values as "(gggg,eeee)" instead of the "GGGGEEEE" form PS3.19 requires
+- Fix SkiaSharpImage.Render leaving an SKImage with a native copy of the pixels to the finalizer, and remove an unused managed copy of the pixels (#2225)
 - Fix rendering of VOI LUT Sequences with a signed input whose first mapped value is encoded as US (e.g. 0xF800 = -2048), and derive the XA/XRF window without the Modality LUT, which is not applied for display (#2218)
 - Fix rendering of YBR_PARTIAL_422, signed 8-bit and narrow-allocated grayscale, High Bit, negative rescale slope, non-increasing Modality/VOI LUT sequences and `UseVOILUT` (#2172)
 - Fix SwapByteBuffer.GetByteRange swapping bytes beyond the requested count when the output array is larger than count (#2198)
@@ -25,6 +27,7 @@
 - Add `Span<byte>` overloads `Endian.SwapBytes(int, Span<byte>)`, `Endian.SwapBytes2`, `Endian.SwapBytes4` and new `Endian.SwapBytes8`, and vectorize byte swapping for 2, 4 and 8 byte units (#2199)
 - Fix DICOM JSON serialization of empty single-valued text elements (ST, LT, UT, UR) writing "Value":[null] instead of omitting the Value member (#2162)
 - Fix EndOfStreamException when reading a DICOM file from an unseekable stream whose length is an exact multiple of the 4096 bytes (#2214)
+- Fix `DicomUniqueIdentifier.Get<T>()` throwing IndexOutOfRangeException when no item index is given, and throw ArgumentOutOfRangeException like the other elements when the first value of an empty UI, DA, DT or TM element is requested (#2231)
 
 ### 5.2.6 (2026-03-30)
 - Fix FrameGeometry initialization to handle empty position and orientation arrays (#2067)

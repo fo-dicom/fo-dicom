@@ -467,7 +467,7 @@ namespace FellowOakDicom
             var t = Nullable.GetUnderlyingType(typeof(T)) ?? typeof(T);
             if (t == typeof(DateTime) || typeof(T) == typeof(object))
             {
-                if (item == -1) return (T)((object)_values[0]);
+                if (item == -1) item = 0;
 
                 if (item < 0 || item >= Count) throw new ArgumentOutOfRangeException(nameof(item), "Index is outside the range of available value items");
 
@@ -1878,6 +1878,10 @@ namespace FellowOakDicom
 
             if (typeof(T) == typeof(DicomTransferSyntax))
             {
+                if (item == -1) item = 0;
+
+                if (item < 0 || item >= Count) throw new ArgumentOutOfRangeException(nameof(item), "Index is outside the range of available value items");
+
                 return (T)(object)DicomTransferSyntax.Lookup(_values[item]);
             }
 
@@ -1888,6 +1892,10 @@ namespace FellowOakDicom
 
             if (typeof(T) == typeof(DicomUID) || typeof(T) == typeof(object))
             {
+                if (item == -1) item = 0;
+
+                if (item < 0 || item >= Count) throw new ArgumentOutOfRangeException(nameof(item), "Index is outside the range of available value items");
+
                 return (T)(object)_values[item];
             }
 
