@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use fo-dicom in your research, please cite it using the metadata below."
+title: "Fellow Oak DICOM (fo-dicom)"
+type: software
+authors:
+  - name: "fo-dicom contributors"
+abstract: "Fellow Oak DICOM for .NET, .NET Core, Universal Windows, Android, iOS, Mono and Unity"
+keywords:
+  - dicom
+  - medical-imaging
+  - c-sharp
+  - dot-net
+  - netstandard
+license: MS-PL
+version: "5.2.6"
+date-released: "2026-03-30"
+repository-code: "https://github.com/fo-dicom/fo-dicom"
+url: "https://fo-dicom.github.io/stable/v5/index.html"

@@ -437,3 +437,9 @@ finally
 If you are new to DICOM, then take a look at the DICOM tutorial of Saravanan Subramanian:
 https://saravanansubramanian.com/dicomtutorials/
 The author is also using fo-dicom in some code samples.
+
+### Citation
+
+If you use fo-dicom in your research, please cite it using the
+metadata in [`CITATION.cff`](CITATION.cff) (this is what powers
+GitHub's "Cite this repository" button).
