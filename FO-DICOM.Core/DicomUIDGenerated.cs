@@ -166,6 +166,9 @@ namespace FellowOakDicom
             _uids.Add(DicomUID.CTImageStorage.UID, DicomUID.CTImageStorage);
             _uids.Add(DicomUID.EnhancedCTImageStorage.UID, DicomUID.EnhancedCTImageStorage);
             _uids.Add(DicomUID.LegacyConvertedEnhancedCTImageStorage.UID, DicomUID.LegacyConvertedEnhancedCTImageStorage);
+            _uids.Add(DicomUID.CTImageStorageForProcessing.UID, DicomUID.CTImageStorageForProcessing);
+            _uids.Add(DicomUID.EnhancedCTImageStorageForProcessing.UID, DicomUID.EnhancedCTImageStorageForProcessing);
+            _uids.Add(DicomUID.LegacyConvertedEnhancedCTImageStorageForProcessing.UID, DicomUID.LegacyConvertedEnhancedCTImageStorageForProcessing);
             _uids.Add(DicomUID.UltrasoundMultiFrameImageStorageRetiredRETIRED.UID, DicomUID.UltrasoundMultiFrameImageStorageRetiredRETIRED);
             _uids.Add(DicomUID.UltrasoundMultiFrameImageStorage.UID, DicomUID.UltrasoundMultiFrameImageStorage);
             _uids.Add(DicomUID.MRImageStorage.UID, DicomUID.MRImageStorage);
@@ -1943,6 +1946,12 @@ namespace FellowOakDicom
             _uids.Add(DicomUID.UltrasoundZScorePopulationIndex12027.UID, DicomUID.UltrasoundZScorePopulationIndex12027);
             _uids.Add(DicomUID.FetalUltrasoundZScoreReferenceAuthority12028.UID, DicomUID.FetalUltrasoundZScoreReferenceAuthority12028);
             _uids.Add(DicomUID.MetalArtifactReductionAlgorithmFamily10036.UID, DicomUID.MetalArtifactReductionAlgorithmFamily10036);
+            _uids.Add(DicomUID.ImageQualityReferenceParameter10037.UID, DicomUID.ImageQualityReferenceParameter10037);
+            _uids.Add(DicomUID.InstanceApprovalAssertion9590.UID, DicomUID.InstanceApprovalAssertion9590);
+            _uids.Add(DicomUID.ROIAssertion9591.UID, DicomUID.ROIAssertion9591);
+            _uids.Add(DicomUID.RTAsserterRole9592.UID, DicomUID.RTAsserterRole9592);
+            _uids.Add(DicomUID.AutomatedAssertionDevice9593.UID, DicomUID.AutomatedAssertionDevice9593);
+            _uids.Add(DicomUID.LymphNodeGroup7599.UID, DicomUID.LymphNodeGroup7599);
         }
 
         ///<summary>SOP Class: Verification SOP Class</summary>
@@ -2347,11 +2356,11 @@ namespace FellowOakDicom
         ///<summary>SOP Class: Stored Print Storage SOP Class (Retired)</summary>
         public static readonly DicomUID StoredPrintStorageRETIRED = new DicomUID("1.2.840.10008.5.1.1.27", "Stored Print Storage SOP Class (Retired)", DicomUidType.SOPClass, true);
 
-        ///<summary>SOP Class: Hardcopy Grayscale Image Storage SOP Class (Retired)</summary>
-        public static readonly DicomUID HardcopyGrayscaleImageStorageRETIRED = new DicomUID("1.2.840.10008.5.1.1.29", "Hardcopy Grayscale Image Storage SOP Class (Retired)", DicomUidType.SOPClass, true);
+        ///<summary>Image Storage SOP Class: Hardcopy Grayscale Image Storage SOP Class (Retired)</summary>
+        public static readonly DicomUID HardcopyGrayscaleImageStorageRETIRED = new DicomUID("1.2.840.10008.5.1.1.29", "Hardcopy Grayscale Image Storage SOP Class (Retired)", DicomUidType.ImageStorageSOPClass, true);
 
-        ///<summary>SOP Class: Hardcopy Color Image Storage SOP Class (Retired)</summary>
-        public static readonly DicomUID HardcopyColorImageStorageRETIRED = new DicomUID("1.2.840.10008.5.1.1.30", "Hardcopy Color Image Storage SOP Class (Retired)", DicomUidType.SOPClass, true);
+        ///<summary>Image Storage SOP Class: Hardcopy Color Image Storage SOP Class (Retired)</summary>
+        public static readonly DicomUID HardcopyColorImageStorageRETIRED = new DicomUID("1.2.840.10008.5.1.1.30", "Hardcopy Color Image Storage SOP Class (Retired)", DicomUidType.ImageStorageSOPClass, true);
 
         ///<summary>SOP Class: Pull Print Request SOP Class (Retired)</summary>
         public static readonly DicomUID PullPrintRequestRETIRED = new DicomUID("1.2.840.10008.5.1.1.31", "Pull Print Request SOP Class (Retired)", DicomUidType.SOPClass, true);
@@ -2368,485 +2377,494 @@ namespace FellowOakDicom
         ///<summary>Well-known SOP Instance: Display System SOP Instance</summary>
         public static readonly DicomUID DisplaySystemInstance = new DicomUID("1.2.840.10008.5.1.1.40.1", "Display System SOP Instance", DicomUidType.SOPInstance, false);
 
-        ///<summary>SOP Class: Computed Radiography Image Storage</summary>
-        public static readonly DicomUID ComputedRadiographyImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.1", "Computed Radiography Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Computed Radiography Image Storage</summary>
+        public static readonly DicomUID ComputedRadiographyImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.1", "Computed Radiography Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Digital X-Ray Image Storage - For Presentation</summary>
-        public static readonly DicomUID DigitalXRayImageStorageForPresentation = new DicomUID("1.2.840.10008.5.1.4.1.1.1.1", "Digital X-Ray Image Storage - For Presentation", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Digital X-Ray Image Storage - For Presentation</summary>
+        public static readonly DicomUID DigitalXRayImageStorageForPresentation = new DicomUID("1.2.840.10008.5.1.4.1.1.1.1", "Digital X-Ray Image Storage - For Presentation", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Digital X-Ray Image Storage - For Processing</summary>
-        public static readonly DicomUID DigitalXRayImageStorageForProcessing = new DicomUID("1.2.840.10008.5.1.4.1.1.1.1.1", "Digital X-Ray Image Storage - For Processing", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Digital X-Ray Image Storage - For Processing</summary>
+        public static readonly DicomUID DigitalXRayImageStorageForProcessing = new DicomUID("1.2.840.10008.5.1.4.1.1.1.1.1", "Digital X-Ray Image Storage - For Processing", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Digital Mammography X-Ray Image Storage - For Presentation</summary>
-        public static readonly DicomUID DigitalMammographyXRayImageStorageForPresentation = new DicomUID("1.2.840.10008.5.1.4.1.1.1.2", "Digital Mammography X-Ray Image Storage - For Presentation", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Digital Mammography X-Ray Image Storage - For Presentation</summary>
+        public static readonly DicomUID DigitalMammographyXRayImageStorageForPresentation = new DicomUID("1.2.840.10008.5.1.4.1.1.1.2", "Digital Mammography X-Ray Image Storage - For Presentation", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Digital Mammography X-Ray Image Storage - For Processing</summary>
-        public static readonly DicomUID DigitalMammographyXRayImageStorageForProcessing = new DicomUID("1.2.840.10008.5.1.4.1.1.1.2.1", "Digital Mammography X-Ray Image Storage - For Processing", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Digital Mammography X-Ray Image Storage - For Processing</summary>
+        public static readonly DicomUID DigitalMammographyXRayImageStorageForProcessing = new DicomUID("1.2.840.10008.5.1.4.1.1.1.2.1", "Digital Mammography X-Ray Image Storage - For Processing", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Digital Intra-Oral X-Ray Image Storage - For Presentation</summary>
-        public static readonly DicomUID DigitalIntraOralXRayImageStorageForPresentation = new DicomUID("1.2.840.10008.5.1.4.1.1.1.3", "Digital Intra-Oral X-Ray Image Storage - For Presentation", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Digital Intra-Oral X-Ray Image Storage - For Presentation</summary>
+        public static readonly DicomUID DigitalIntraOralXRayImageStorageForPresentation = new DicomUID("1.2.840.10008.5.1.4.1.1.1.3", "Digital Intra-Oral X-Ray Image Storage - For Presentation", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Digital Intra-Oral X-Ray Image Storage - For Processing</summary>
-        public static readonly DicomUID DigitalIntraOralXRayImageStorageForProcessing = new DicomUID("1.2.840.10008.5.1.4.1.1.1.3.1", "Digital Intra-Oral X-Ray Image Storage - For Processing", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Digital Intra-Oral X-Ray Image Storage - For Processing</summary>
+        public static readonly DicomUID DigitalIntraOralXRayImageStorageForProcessing = new DicomUID("1.2.840.10008.5.1.4.1.1.1.3.1", "Digital Intra-Oral X-Ray Image Storage - For Processing", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: CT Image Storage</summary>
-        public static readonly DicomUID CTImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.2", "CT Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: CT Image Storage</summary>
+        public static readonly DicomUID CTImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.2", "CT Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Enhanced CT Image Storage</summary>
-        public static readonly DicomUID EnhancedCTImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.2.1", "Enhanced CT Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Enhanced CT Image Storage</summary>
+        public static readonly DicomUID EnhancedCTImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.2.1", "Enhanced CT Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Legacy Converted Enhanced CT Image Storage</summary>
-        public static readonly DicomUID LegacyConvertedEnhancedCTImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.2.2", "Legacy Converted Enhanced CT Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Legacy Converted Enhanced CT Image Storage</summary>
+        public static readonly DicomUID LegacyConvertedEnhancedCTImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.2.2", "Legacy Converted Enhanced CT Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Ultrasound Multi-frame Image Storage (Retired)</summary>
-        public static readonly DicomUID UltrasoundMultiFrameImageStorageRetiredRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.3", "Ultrasound Multi-frame Image Storage (Retired)", DicomUidType.SOPClass, true);
+        ///<summary>Image Storage SOP Class: CT Image Storage - For Processing</summary>
+        public static readonly DicomUID CTImageStorageForProcessing = new DicomUID("1.2.840.10008.5.1.4.1.1.2.3", "CT Image Storage - For Processing", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Ultrasound Multi-frame Image Storage</summary>
-        public static readonly DicomUID UltrasoundMultiFrameImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.3.1", "Ultrasound Multi-frame Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Enhanced CT Image Storage - For Processing</summary>
+        public static readonly DicomUID EnhancedCTImageStorageForProcessing = new DicomUID("1.2.840.10008.5.1.4.1.1.2.4", "Enhanced CT Image Storage - For Processing", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: MR Image Storage</summary>
-        public static readonly DicomUID MRImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.4", "MR Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Legacy Converted Enhanced CT Image Storage - For Processing</summary>
+        public static readonly DicomUID LegacyConvertedEnhancedCTImageStorageForProcessing = new DicomUID("1.2.840.10008.5.1.4.1.1.2.5", "Legacy Converted Enhanced CT Image Storage - For Processing", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Enhanced MR Image Storage</summary>
-        public static readonly DicomUID EnhancedMRImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.4.1", "Enhanced MR Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Ultrasound Multi-frame Image Storage (Retired)</summary>
+        public static readonly DicomUID UltrasoundMultiFrameImageStorageRetiredRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.3", "Ultrasound Multi-frame Image Storage (Retired)", DicomUidType.ImageStorageSOPClass, true);
 
-        ///<summary>SOP Class: MR Spectroscopy Storage</summary>
-        public static readonly DicomUID MRSpectroscopyStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.4.2", "MR Spectroscopy Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Ultrasound Multi-frame Image Storage</summary>
+        public static readonly DicomUID UltrasoundMultiFrameImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.3.1", "Ultrasound Multi-frame Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Enhanced MR Color Image Storage</summary>
-        public static readonly DicomUID EnhancedMRColorImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.4.3", "Enhanced MR Color Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: MR Image Storage</summary>
+        public static readonly DicomUID MRImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.4", "MR Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Legacy Converted Enhanced MR Image Storage</summary>
-        public static readonly DicomUID LegacyConvertedEnhancedMRImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.4.4", "Legacy Converted Enhanced MR Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Enhanced MR Image Storage</summary>
+        public static readonly DicomUID EnhancedMRImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.4.1", "Enhanced MR Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Nuclear Medicine Image Storage (Retired)</summary>
-        public static readonly DicomUID NuclearMedicineImageStorageRetiredRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.5", "Nuclear Medicine Image Storage (Retired)", DicomUidType.SOPClass, true);
+        ///<summary>Image Storage SOP Class: MR Spectroscopy Storage</summary>
+        public static readonly DicomUID MRSpectroscopyStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.4.2", "MR Spectroscopy Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Ultrasound Image Storage (Retired)</summary>
-        public static readonly DicomUID UltrasoundImageStorageRetiredRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.6", "Ultrasound Image Storage (Retired)", DicomUidType.SOPClass, true);
+        ///<summary>Image Storage SOP Class: Enhanced MR Color Image Storage</summary>
+        public static readonly DicomUID EnhancedMRColorImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.4.3", "Enhanced MR Color Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Ultrasound Image Storage</summary>
-        public static readonly DicomUID UltrasoundImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.6.1", "Ultrasound Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Legacy Converted Enhanced MR Image Storage</summary>
+        public static readonly DicomUID LegacyConvertedEnhancedMRImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.4.4", "Legacy Converted Enhanced MR Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Enhanced US Volume Storage</summary>
-        public static readonly DicomUID EnhancedUSVolumeStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.6.2", "Enhanced US Volume Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Nuclear Medicine Image Storage (Retired)</summary>
+        public static readonly DicomUID NuclearMedicineImageStorageRetiredRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.5", "Nuclear Medicine Image Storage (Retired)", DicomUidType.ImageStorageSOPClass, true);
 
-        ///<summary>SOP Class: Photoacoustic Image Storage </summary>
-        public static readonly DicomUID PhotoacousticImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.6.3", "Photoacoustic Image Storage ", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Ultrasound Image Storage (Retired)</summary>
+        public static readonly DicomUID UltrasoundImageStorageRetiredRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.6", "Ultrasound Image Storage (Retired)", DicomUidType.ImageStorageSOPClass, true);
 
-        ///<summary>SOP Class: Secondary Capture Image Storage</summary>
-        public static readonly DicomUID SecondaryCaptureImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.7", "Secondary Capture Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Ultrasound Image Storage</summary>
+        public static readonly DicomUID UltrasoundImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.6.1", "Ultrasound Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Multi-frame Single Bit Secondary Capture Image Storage</summary>
-        public static readonly DicomUID MultiFrameSingleBitSecondaryCaptureImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.7.1", "Multi-frame Single Bit Secondary Capture Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Enhanced US Volume Storage</summary>
+        public static readonly DicomUID EnhancedUSVolumeStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.6.2", "Enhanced US Volume Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Multi-frame Grayscale Byte Secondary Capture Image Storage</summary>
-        public static readonly DicomUID MultiFrameGrayscaleByteSecondaryCaptureImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.7.2", "Multi-frame Grayscale Byte Secondary Capture Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Photoacoustic Image Storage </summary>
+        public static readonly DicomUID PhotoacousticImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.6.3", "Photoacoustic Image Storage ", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Multi-frame Grayscale Word Secondary Capture Image Storage</summary>
-        public static readonly DicomUID MultiFrameGrayscaleWordSecondaryCaptureImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.7.3", "Multi-frame Grayscale Word Secondary Capture Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Secondary Capture Image Storage</summary>
+        public static readonly DicomUID SecondaryCaptureImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.7", "Secondary Capture Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Multi-frame True Color Secondary Capture Image Storage</summary>
-        public static readonly DicomUID MultiFrameTrueColorSecondaryCaptureImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.7.4", "Multi-frame True Color Secondary Capture Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Multi-frame Single Bit Secondary Capture Image Storage</summary>
+        public static readonly DicomUID MultiFrameSingleBitSecondaryCaptureImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.7.1", "Multi-frame Single Bit Secondary Capture Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Standalone Overlay Storage (Retired)</summary>
-        public static readonly DicomUID StandaloneOverlayStorageRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.8", "Standalone Overlay Storage (Retired)", DicomUidType.SOPClass, true);
+        ///<summary>Image Storage SOP Class: Multi-frame Grayscale Byte Secondary Capture Image Storage</summary>
+        public static readonly DicomUID MultiFrameGrayscaleByteSecondaryCaptureImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.7.2", "Multi-frame Grayscale Byte Secondary Capture Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Standalone Curve Storage (Retired)</summary>
-        public static readonly DicomUID StandaloneCurveStorageRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.9", "Standalone Curve Storage (Retired)", DicomUidType.SOPClass, true);
+        ///<summary>Image Storage SOP Class: Multi-frame Grayscale Word Secondary Capture Image Storage</summary>
+        public static readonly DicomUID MultiFrameGrayscaleWordSecondaryCaptureImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.7.3", "Multi-frame Grayscale Word Secondary Capture Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Waveform Storage - Trial (Retired)</summary>
-        public static readonly DicomUID WaveformStorageTrialRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.9.1", "Waveform Storage - Trial (Retired)", DicomUidType.SOPClass, true);
+        ///<summary>Image Storage SOP Class: Multi-frame True Color Secondary Capture Image Storage</summary>
+        public static readonly DicomUID MultiFrameTrueColorSecondaryCaptureImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.7.4", "Multi-frame True Color Secondary Capture Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: 12-lead ECG Waveform Storage</summary>
-        public static readonly DicomUID TwelveLeadECGWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.1.1", "12-lead ECG Waveform Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Standalone Overlay Storage (Retired)</summary>
+        public static readonly DicomUID StandaloneOverlayStorageRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.8", "Standalone Overlay Storage (Retired)", DicomUidType.StorageSOPClass, true);
 
-        ///<summary>SOP Class: General ECG Waveform Storage</summary>
-        public static readonly DicomUID GeneralECGWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.1.2", "General ECG Waveform Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Standalone Curve Storage (Retired)</summary>
+        public static readonly DicomUID StandaloneCurveStorageRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.9", "Standalone Curve Storage (Retired)", DicomUidType.StorageSOPClass, true);
 
-        ///<summary>SOP Class: Ambulatory ECG Waveform Storage</summary>
-        public static readonly DicomUID AmbulatoryECGWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.1.3", "Ambulatory ECG Waveform Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Waveform Storage - Trial (Retired)</summary>
+        public static readonly DicomUID WaveformStorageTrialRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.9.1", "Waveform Storage - Trial (Retired)", DicomUidType.StorageSOPClass, true);
 
-        ///<summary>SOP Class: General 32-bit ECG Waveform Storage</summary>
-        public static readonly DicomUID General32bitECGWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.1.4", "General 32-bit ECG Waveform Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: 12-lead ECG Waveform Storage</summary>
+        public static readonly DicomUID TwelveLeadECGWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.1.1", "12-lead ECG Waveform Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Hemodynamic Waveform Storage</summary>
-        public static readonly DicomUID HemodynamicWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.2.1", "Hemodynamic Waveform Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: General ECG Waveform Storage</summary>
+        public static readonly DicomUID GeneralECGWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.1.2", "General ECG Waveform Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Cardiac Electrophysiology Waveform Storage</summary>
-        public static readonly DicomUID CardiacElectrophysiologyWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.3.1", "Cardiac Electrophysiology Waveform Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Ambulatory ECG Waveform Storage</summary>
+        public static readonly DicomUID AmbulatoryECGWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.1.3", "Ambulatory ECG Waveform Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Basic Voice Audio Waveform Storage</summary>
-        public static readonly DicomUID BasicVoiceAudioWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.4.1", "Basic Voice Audio Waveform Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: General 32-bit ECG Waveform Storage</summary>
+        public static readonly DicomUID General32bitECGWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.1.4", "General 32-bit ECG Waveform Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: General Audio Waveform Storage</summary>
-        public static readonly DicomUID GeneralAudioWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.4.2", "General Audio Waveform Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Hemodynamic Waveform Storage</summary>
+        public static readonly DicomUID HemodynamicWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.2.1", "Hemodynamic Waveform Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Arterial Pulse Waveform Storage</summary>
-        public static readonly DicomUID ArterialPulseWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.5.1", "Arterial Pulse Waveform Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Cardiac Electrophysiology Waveform Storage</summary>
+        public static readonly DicomUID CardiacElectrophysiologyWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.3.1", "Cardiac Electrophysiology Waveform Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Respiratory Waveform Storage</summary>
-        public static readonly DicomUID RespiratoryWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.6.1", "Respiratory Waveform Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Basic Voice Audio Waveform Storage</summary>
+        public static readonly DicomUID BasicVoiceAudioWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.4.1", "Basic Voice Audio Waveform Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Multi-channel Respiratory Waveform Storage</summary>
-        public static readonly DicomUID MultichannelRespiratoryWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.6.2", "Multi-channel Respiratory Waveform Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: General Audio Waveform Storage</summary>
+        public static readonly DicomUID GeneralAudioWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.4.2", "General Audio Waveform Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Routine Scalp Electroencephalogram Waveform Storage</summary>
-        public static readonly DicomUID RoutineScalpElectroencephalogramWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.7.1", "Routine Scalp Electroencephalogram Waveform Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Arterial Pulse Waveform Storage</summary>
+        public static readonly DicomUID ArterialPulseWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.5.1", "Arterial Pulse Waveform Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Electromyogram Waveform Storage</summary>
-        public static readonly DicomUID ElectromyogramWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.7.2", "Electromyogram Waveform Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Respiratory Waveform Storage</summary>
+        public static readonly DicomUID RespiratoryWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.6.1", "Respiratory Waveform Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Electrooculogram Waveform Storage</summary>
-        public static readonly DicomUID ElectrooculogramWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.7.3", "Electrooculogram Waveform Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Multi-channel Respiratory Waveform Storage</summary>
+        public static readonly DicomUID MultichannelRespiratoryWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.6.2", "Multi-channel Respiratory Waveform Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Sleep Electroencephalogram Waveform Storage</summary>
-        public static readonly DicomUID SleepElectroencephalogramWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.7.4", "Sleep Electroencephalogram Waveform Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Routine Scalp Electroencephalogram Waveform Storage</summary>
+        public static readonly DicomUID RoutineScalpElectroencephalogramWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.7.1", "Routine Scalp Electroencephalogram Waveform Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Body Position Waveform Storage</summary>
-        public static readonly DicomUID BodyPositionWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.8.1", "Body Position Waveform Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Electromyogram Waveform Storage</summary>
+        public static readonly DicomUID ElectromyogramWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.7.2", "Electromyogram Waveform Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Waveform Presentation State Storage</summary>
-        public static readonly DicomUID WaveformPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.100.1", "Waveform Presentation State Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Electrooculogram Waveform Storage</summary>
+        public static readonly DicomUID ElectrooculogramWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.7.3", "Electrooculogram Waveform Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Waveform Acquisition Presentation State Storage</summary>
-        public static readonly DicomUID WaveformAcquisitionPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.100.2", "Waveform Acquisition Presentation State Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Sleep Electroencephalogram Waveform Storage</summary>
+        public static readonly DicomUID SleepElectroencephalogramWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.7.4", "Sleep Electroencephalogram Waveform Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Standalone Modality LUT Storage (Retired)</summary>
-        public static readonly DicomUID StandaloneModalityLUTStorageRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.10", "Standalone Modality LUT Storage (Retired)", DicomUidType.SOPClass, true);
+        ///<summary>Storage SOP Class: Body Position Waveform Storage</summary>
+        public static readonly DicomUID BodyPositionWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.8.1", "Body Position Waveform Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Standalone VOI LUT Storage (Retired)</summary>
-        public static readonly DicomUID StandaloneVOILUTStorageRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.11", "Standalone VOI LUT Storage (Retired)", DicomUidType.SOPClass, true);
+        ///<summary>Storage SOP Class: Waveform Presentation State Storage</summary>
+        public static readonly DicomUID WaveformPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.100.1", "Waveform Presentation State Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Grayscale Softcopy Presentation State Storage</summary>
-        public static readonly DicomUID GrayscaleSoftcopyPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.1", "Grayscale Softcopy Presentation State Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Waveform Acquisition Presentation State Storage</summary>
+        public static readonly DicomUID WaveformAcquisitionPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.9.100.2", "Waveform Acquisition Presentation State Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Color Softcopy Presentation State Storage</summary>
-        public static readonly DicomUID ColorSoftcopyPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.2", "Color Softcopy Presentation State Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Standalone Modality LUT Storage (Retired)</summary>
+        public static readonly DicomUID StandaloneModalityLUTStorageRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.10", "Standalone Modality LUT Storage (Retired)", DicomUidType.StorageSOPClass, true);
 
-        ///<summary>SOP Class: Pseudo-Color Softcopy Presentation State Storage</summary>
-        public static readonly DicomUID PseudoColorSoftcopyPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.3", "Pseudo-Color Softcopy Presentation State Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Standalone VOI LUT Storage (Retired)</summary>
+        public static readonly DicomUID StandaloneVOILUTStorageRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.11", "Standalone VOI LUT Storage (Retired)", DicomUidType.StorageSOPClass, true);
 
-        ///<summary>SOP Class: Blending Softcopy Presentation State Storage</summary>
-        public static readonly DicomUID BlendingSoftcopyPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.4", "Blending Softcopy Presentation State Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Grayscale Softcopy Presentation State Storage</summary>
+        public static readonly DicomUID GrayscaleSoftcopyPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.1", "Grayscale Softcopy Presentation State Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: XA/XRF Grayscale Softcopy Presentation State Storage</summary>
-        public static readonly DicomUID XAXRFGrayscaleSoftcopyPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.5", "XA/XRF Grayscale Softcopy Presentation State Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Color Softcopy Presentation State Storage</summary>
+        public static readonly DicomUID ColorSoftcopyPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.2", "Color Softcopy Presentation State Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Grayscale Planar MPR Volumetric Presentation State Storage</summary>
-        public static readonly DicomUID GrayscalePlanarMPRVolumetricPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.6", "Grayscale Planar MPR Volumetric Presentation State Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Pseudo-Color Softcopy Presentation State Storage</summary>
+        public static readonly DicomUID PseudoColorSoftcopyPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.3", "Pseudo-Color Softcopy Presentation State Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Compositing Planar MPR Volumetric Presentation State Storage</summary>
-        public static readonly DicomUID CompositingPlanarMPRVolumetricPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.7", "Compositing Planar MPR Volumetric Presentation State Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Blending Softcopy Presentation State Storage</summary>
+        public static readonly DicomUID BlendingSoftcopyPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.4", "Blending Softcopy Presentation State Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Advanced Blending Presentation State Storage</summary>
-        public static readonly DicomUID AdvancedBlendingPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.8", "Advanced Blending Presentation State Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: XA/XRF Grayscale Softcopy Presentation State Storage</summary>
+        public static readonly DicomUID XAXRFGrayscaleSoftcopyPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.5", "XA/XRF Grayscale Softcopy Presentation State Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Volume Rendering Volumetric Presentation State Storage</summary>
-        public static readonly DicomUID VolumeRenderingVolumetricPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.9", "Volume Rendering Volumetric Presentation State Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Grayscale Planar MPR Volumetric Presentation State Storage</summary>
+        public static readonly DicomUID GrayscalePlanarMPRVolumetricPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.6", "Grayscale Planar MPR Volumetric Presentation State Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Segmented Volume Rendering Volumetric Presentation State Storage</summary>
-        public static readonly DicomUID SegmentedVolumeRenderingVolumetricPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.10", "Segmented Volume Rendering Volumetric Presentation State Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Compositing Planar MPR Volumetric Presentation State Storage</summary>
+        public static readonly DicomUID CompositingPlanarMPRVolumetricPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.7", "Compositing Planar MPR Volumetric Presentation State Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Multiple Volume Rendering Volumetric Presentation State Storage</summary>
-        public static readonly DicomUID MultipleVolumeRenderingVolumetricPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.11", "Multiple Volume Rendering Volumetric Presentation State Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Advanced Blending Presentation State Storage</summary>
+        public static readonly DicomUID AdvancedBlendingPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.8", "Advanced Blending Presentation State Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Variable Modality LUT Softcopy Presentation State Storage</summary>
-        public static readonly DicomUID VariableModalityLUTSoftcopyPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.12", "Variable Modality LUT Softcopy Presentation State Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Volume Rendering Volumetric Presentation State Storage</summary>
+        public static readonly DicomUID VolumeRenderingVolumetricPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.9", "Volume Rendering Volumetric Presentation State Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: X-Ray Angiographic Image Storage</summary>
-        public static readonly DicomUID XRayAngiographicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.12.1", "X-Ray Angiographic Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Segmented Volume Rendering Volumetric Presentation State Storage</summary>
+        public static readonly DicomUID SegmentedVolumeRenderingVolumetricPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.10", "Segmented Volume Rendering Volumetric Presentation State Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Enhanced XA Image Storage</summary>
-        public static readonly DicomUID EnhancedXAImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.12.1.1", "Enhanced XA Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Multiple Volume Rendering Volumetric Presentation State Storage</summary>
+        public static readonly DicomUID MultipleVolumeRenderingVolumetricPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.11", "Multiple Volume Rendering Volumetric Presentation State Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: X-Ray Radiofluoroscopic Image Storage</summary>
-        public static readonly DicomUID XRayRadiofluoroscopicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.12.2", "X-Ray Radiofluoroscopic Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Variable Modality LUT Softcopy Presentation State Storage</summary>
+        public static readonly DicomUID VariableModalityLUTSoftcopyPresentationStateStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.11.12", "Variable Modality LUT Softcopy Presentation State Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Enhanced XRF Image Storage</summary>
-        public static readonly DicomUID EnhancedXRFImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.12.2.1", "Enhanced XRF Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: X-Ray Angiographic Image Storage</summary>
+        public static readonly DicomUID XRayAngiographicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.12.1", "X-Ray Angiographic Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: X-Ray Angiographic Bi-Plane Image Storage (Retired)</summary>
-        public static readonly DicomUID XRayAngiographicBiPlaneImageStorageRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.12.3", "X-Ray Angiographic Bi-Plane Image Storage (Retired)", DicomUidType.SOPClass, true);
+        ///<summary>Image Storage SOP Class: Enhanced XA Image Storage</summary>
+        public static readonly DicomUID EnhancedXAImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.12.1.1", "Enhanced XA Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: X-Ray 3D Angiographic Image Storage</summary>
-        public static readonly DicomUID XRay3DAngiographicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.13.1.1", "X-Ray 3D Angiographic Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: X-Ray Radiofluoroscopic Image Storage</summary>
+        public static readonly DicomUID XRayRadiofluoroscopicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.12.2", "X-Ray Radiofluoroscopic Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: X-Ray 3D Craniofacial Image Storage</summary>
-        public static readonly DicomUID XRay3DCraniofacialImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.13.1.2", "X-Ray 3D Craniofacial Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Enhanced XRF Image Storage</summary>
+        public static readonly DicomUID EnhancedXRFImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.12.2.1", "Enhanced XRF Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Breast Tomosynthesis Image Storage</summary>
-        public static readonly DicomUID BreastTomosynthesisImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.13.1.3", "Breast Tomosynthesis Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: X-Ray Angiographic Bi-Plane Image Storage (Retired)</summary>
+        public static readonly DicomUID XRayAngiographicBiPlaneImageStorageRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.12.3", "X-Ray Angiographic Bi-Plane Image Storage (Retired)", DicomUidType.ImageStorageSOPClass, true);
 
-        ///<summary>SOP Class: Breast Projection X-Ray Image Storage - For Presentation</summary>
-        public static readonly DicomUID BreastProjectionXRayImageStorageForPresentation = new DicomUID("1.2.840.10008.5.1.4.1.1.13.1.4", "Breast Projection X-Ray Image Storage - For Presentation", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: X-Ray 3D Angiographic Image Storage</summary>
+        public static readonly DicomUID XRay3DAngiographicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.13.1.1", "X-Ray 3D Angiographic Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Breast Projection X-Ray Image Storage - For Processing</summary>
-        public static readonly DicomUID BreastProjectionXRayImageStorageForProcessing = new DicomUID("1.2.840.10008.5.1.4.1.1.13.1.5", "Breast Projection X-Ray Image Storage - For Processing", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: X-Ray 3D Craniofacial Image Storage</summary>
+        public static readonly DicomUID XRay3DCraniofacialImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.13.1.2", "X-Ray 3D Craniofacial Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Intravascular Optical Coherence Tomography Image Storage - For Presentation</summary>
-        public static readonly DicomUID IntravascularOpticalCoherenceTomographyImageStorageForPresentation = new DicomUID("1.2.840.10008.5.1.4.1.1.14.1", "Intravascular Optical Coherence Tomography Image Storage - For Presentation", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Breast Tomosynthesis Image Storage</summary>
+        public static readonly DicomUID BreastTomosynthesisImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.13.1.3", "Breast Tomosynthesis Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Intravascular Optical Coherence Tomography Image Storage - For Processing</summary>
-        public static readonly DicomUID IntravascularOpticalCoherenceTomographyImageStorageForProcessing = new DicomUID("1.2.840.10008.5.1.4.1.1.14.2", "Intravascular Optical Coherence Tomography Image Storage - For Processing", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Breast Projection X-Ray Image Storage - For Presentation</summary>
+        public static readonly DicomUID BreastProjectionXRayImageStorageForPresentation = new DicomUID("1.2.840.10008.5.1.4.1.1.13.1.4", "Breast Projection X-Ray Image Storage - For Presentation", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Nuclear Medicine Image Storage</summary>
-        public static readonly DicomUID NuclearMedicineImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.20", "Nuclear Medicine Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Breast Projection X-Ray Image Storage - For Processing</summary>
+        public static readonly DicomUID BreastProjectionXRayImageStorageForProcessing = new DicomUID("1.2.840.10008.5.1.4.1.1.13.1.5", "Breast Projection X-Ray Image Storage - For Processing", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Parametric Map Storage</summary>
-        public static readonly DicomUID ParametricMapStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.30", "Parametric Map Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Intravascular Optical Coherence Tomography Image Storage - For Presentation</summary>
+        public static readonly DicomUID IntravascularOpticalCoherenceTomographyImageStorageForPresentation = new DicomUID("1.2.840.10008.5.1.4.1.1.14.1", "Intravascular Optical Coherence Tomography Image Storage - For Presentation", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Raw Data Storage</summary>
-        public static readonly DicomUID RawDataStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.66", "Raw Data Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Intravascular Optical Coherence Tomography Image Storage - For Processing</summary>
+        public static readonly DicomUID IntravascularOpticalCoherenceTomographyImageStorageForProcessing = new DicomUID("1.2.840.10008.5.1.4.1.1.14.2", "Intravascular Optical Coherence Tomography Image Storage - For Processing", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Spatial Registration Storage</summary>
-        public static readonly DicomUID SpatialRegistrationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.66.1", "Spatial Registration Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Nuclear Medicine Image Storage</summary>
+        public static readonly DicomUID NuclearMedicineImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.20", "Nuclear Medicine Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Spatial Fiducials Storage</summary>
-        public static readonly DicomUID SpatialFiducialsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.66.2", "Spatial Fiducials Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Parametric Map Storage</summary>
+        public static readonly DicomUID ParametricMapStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.30", "Parametric Map Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Deformable Spatial Registration Storage</summary>
-        public static readonly DicomUID DeformableSpatialRegistrationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.66.3", "Deformable Spatial Registration Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Raw Data Storage</summary>
+        public static readonly DicomUID RawDataStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.66", "Raw Data Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Segmentation Storage</summary>
-        public static readonly DicomUID SegmentationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.66.4", "Segmentation Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Spatial Registration Storage</summary>
+        public static readonly DicomUID SpatialRegistrationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.66.1", "Spatial Registration Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Surface Segmentation Storage</summary>
-        public static readonly DicomUID SurfaceSegmentationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.66.5", "Surface Segmentation Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Spatial Fiducials Storage</summary>
+        public static readonly DicomUID SpatialFiducialsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.66.2", "Spatial Fiducials Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Tractography Results Storage</summary>
-        public static readonly DicomUID TractographyResultsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.66.6", "Tractography Results Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Deformable Spatial Registration Storage</summary>
+        public static readonly DicomUID DeformableSpatialRegistrationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.66.3", "Deformable Spatial Registration Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Label Map Segmentation Storage</summary>
-        public static readonly DicomUID LabelMapSegmentationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.66.7", "Label Map Segmentation Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Segmentation Storage</summary>
+        public static readonly DicomUID SegmentationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.66.4", "Segmentation Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Height Map Segmentation Storage</summary>
-        public static readonly DicomUID HeightMapSegmentationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.66.8", "Height Map Segmentation Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Surface Segmentation Storage</summary>
+        public static readonly DicomUID SurfaceSegmentationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.66.5", "Surface Segmentation Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Real World Value Mapping Storage</summary>
-        public static readonly DicomUID RealWorldValueMappingStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.67", "Real World Value Mapping Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Tractography Results Storage</summary>
+        public static readonly DicomUID TractographyResultsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.66.6", "Tractography Results Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Surface Scan Mesh Storage</summary>
-        public static readonly DicomUID SurfaceScanMeshStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.68.1", "Surface Scan Mesh Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Label Map Segmentation Storage</summary>
+        public static readonly DicomUID LabelMapSegmentationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.66.7", "Label Map Segmentation Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Surface Scan Point Cloud Storage</summary>
-        public static readonly DicomUID SurfaceScanPointCloudStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.68.2", "Surface Scan Point Cloud Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Height Map Segmentation Storage</summary>
+        public static readonly DicomUID HeightMapSegmentationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.66.8", "Height Map Segmentation Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: VL Image Storage - Trial (Retired)</summary>
-        public static readonly DicomUID VLImageStorageTrialRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1", "VL Image Storage - Trial (Retired)", DicomUidType.SOPClass, true);
+        ///<summary>Storage SOP Class: Real World Value Mapping Storage</summary>
+        public static readonly DicomUID RealWorldValueMappingStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.67", "Real World Value Mapping Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: VL Multi-frame Image Storage - Trial (Retired)</summary>
-        public static readonly DicomUID VLMultiFrameImageStorageTrialRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.77.2", "VL Multi-frame Image Storage - Trial (Retired)", DicomUidType.SOPClass, true);
+        ///<summary>Storage SOP Class: Surface Scan Mesh Storage</summary>
+        public static readonly DicomUID SurfaceScanMeshStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.68.1", "Surface Scan Mesh Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: VL Endoscopic Image Storage</summary>
-        public static readonly DicomUID VLEndoscopicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.1", "VL Endoscopic Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Surface Scan Point Cloud Storage</summary>
+        public static readonly DicomUID SurfaceScanPointCloudStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.68.2", "Surface Scan Point Cloud Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Video Endoscopic Image Storage</summary>
-        public static readonly DicomUID VideoEndoscopicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.1.1", "Video Endoscopic Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: VL Image Storage - Trial (Retired)</summary>
+        public static readonly DicomUID VLImageStorageTrialRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1", "VL Image Storage - Trial (Retired)", DicomUidType.ImageStorageSOPClass, true);
 
-        ///<summary>SOP Class: VL Microscopic Image Storage</summary>
-        public static readonly DicomUID VLMicroscopicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.2", "VL Microscopic Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: VL Multi-frame Image Storage - Trial (Retired)</summary>
+        public static readonly DicomUID VLMultiFrameImageStorageTrialRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.77.2", "VL Multi-frame Image Storage - Trial (Retired)", DicomUidType.ImageStorageSOPClass, true);
 
-        ///<summary>SOP Class: Video Microscopic Image Storage</summary>
-        public static readonly DicomUID VideoMicroscopicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.2.1", "Video Microscopic Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: VL Endoscopic Image Storage</summary>
+        public static readonly DicomUID VLEndoscopicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.1", "VL Endoscopic Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: VL Slide-Coordinates Microscopic Image Storage</summary>
-        public static readonly DicomUID VLSlideCoordinatesMicroscopicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.3", "VL Slide-Coordinates Microscopic Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Video Endoscopic Image Storage</summary>
+        public static readonly DicomUID VideoEndoscopicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.1.1", "Video Endoscopic Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: VL Photographic Image Storage</summary>
-        public static readonly DicomUID VLPhotographicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.4", "VL Photographic Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: VL Microscopic Image Storage</summary>
+        public static readonly DicomUID VLMicroscopicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.2", "VL Microscopic Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Video Photographic Image Storage</summary>
-        public static readonly DicomUID VideoPhotographicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.4.1", "Video Photographic Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Video Microscopic Image Storage</summary>
+        public static readonly DicomUID VideoMicroscopicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.2.1", "Video Microscopic Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Ophthalmic Photography 8 Bit Image Storage</summary>
-        public static readonly DicomUID OphthalmicPhotography8BitImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.5.1", "Ophthalmic Photography 8 Bit Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: VL Slide-Coordinates Microscopic Image Storage</summary>
+        public static readonly DicomUID VLSlideCoordinatesMicroscopicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.3", "VL Slide-Coordinates Microscopic Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Ophthalmic Photography 16 Bit Image Storage</summary>
-        public static readonly DicomUID OphthalmicPhotography16BitImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.5.2", "Ophthalmic Photography 16 Bit Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: VL Photographic Image Storage</summary>
+        public static readonly DicomUID VLPhotographicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.4", "VL Photographic Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Stereometric Relationship Storage</summary>
-        public static readonly DicomUID StereometricRelationshipStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.5.3", "Stereometric Relationship Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Video Photographic Image Storage</summary>
+        public static readonly DicomUID VideoPhotographicImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.4.1", "Video Photographic Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Ophthalmic Tomography Image Storage</summary>
-        public static readonly DicomUID OphthalmicTomographyImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.5.4", "Ophthalmic Tomography Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Ophthalmic Photography 8 Bit Image Storage</summary>
+        public static readonly DicomUID OphthalmicPhotography8BitImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.5.1", "Ophthalmic Photography 8 Bit Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Wide Field Ophthalmic Photography Stereographic Projection Image Storage</summary>
-        public static readonly DicomUID WideFieldOphthalmicPhotographyStereographicProjectionImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.5.5", "Wide Field Ophthalmic Photography Stereographic Projection Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Ophthalmic Photography 16 Bit Image Storage</summary>
+        public static readonly DicomUID OphthalmicPhotography16BitImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.5.2", "Ophthalmic Photography 16 Bit Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Wide Field Ophthalmic Photography 3D Coordinates Image Storage</summary>
-        public static readonly DicomUID WideFieldOphthalmicPhotography3DCoordinatesImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.5.6", "Wide Field Ophthalmic Photography 3D Coordinates Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Stereometric Relationship Storage</summary>
+        public static readonly DicomUID StereometricRelationshipStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.5.3", "Stereometric Relationship Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Ophthalmic Optical Coherence Tomography En Face Image Storage</summary>
-        public static readonly DicomUID OphthalmicOpticalCoherenceTomographyEnFaceImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.5.7", "Ophthalmic Optical Coherence Tomography En Face Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Ophthalmic Tomography Image Storage</summary>
+        public static readonly DicomUID OphthalmicTomographyImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.5.4", "Ophthalmic Tomography Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Ophthalmic Optical Coherence Tomography B-scan Volume Analysis Storage</summary>
-        public static readonly DicomUID OphthalmicOpticalCoherenceTomographyBscanVolumeAnalysisStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.5.8", "Ophthalmic Optical Coherence Tomography B-scan Volume Analysis Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Wide Field Ophthalmic Photography Stereographic Projection Image Storage</summary>
+        public static readonly DicomUID WideFieldOphthalmicPhotographyStereographicProjectionImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.5.5", "Wide Field Ophthalmic Photography Stereographic Projection Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: VL Whole Slide Microscopy Image Storage</summary>
-        public static readonly DicomUID VLWholeSlideMicroscopyImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.6", "VL Whole Slide Microscopy Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Wide Field Ophthalmic Photography 3D Coordinates Image Storage</summary>
+        public static readonly DicomUID WideFieldOphthalmicPhotography3DCoordinatesImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.5.6", "Wide Field Ophthalmic Photography 3D Coordinates Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Dermoscopic Photography Image Storage</summary>
-        public static readonly DicomUID DermoscopicPhotographyImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.7", "Dermoscopic Photography Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Ophthalmic Optical Coherence Tomography En Face Image Storage</summary>
+        public static readonly DicomUID OphthalmicOpticalCoherenceTomographyEnFaceImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.5.7", "Ophthalmic Optical Coherence Tomography En Face Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Confocal Microscopy Image Storage</summary>
-        public static readonly DicomUID ConfocalMicroscopyImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.8", "Confocal Microscopy Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Ophthalmic Optical Coherence Tomography B-scan Volume Analysis Storage</summary>
+        public static readonly DicomUID OphthalmicOpticalCoherenceTomographyBscanVolumeAnalysisStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.5.8", "Ophthalmic Optical Coherence Tomography B-scan Volume Analysis Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Confocal Microscopy Tiled Pyramidal Image Storage</summary>
-        public static readonly DicomUID ConfocalMicroscopyTiledPyramidalImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.9", "Confocal Microscopy Tiled Pyramidal Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: VL Whole Slide Microscopy Image Storage</summary>
+        public static readonly DicomUID VLWholeSlideMicroscopyImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.6", "VL Whole Slide Microscopy Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Lensometry Measurements Storage</summary>
-        public static readonly DicomUID LensometryMeasurementsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.78.1", "Lensometry Measurements Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Dermoscopic Photography Image Storage</summary>
+        public static readonly DicomUID DermoscopicPhotographyImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.7", "Dermoscopic Photography Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Autorefraction Measurements Storage</summary>
-        public static readonly DicomUID AutorefractionMeasurementsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.78.2", "Autorefraction Measurements Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Confocal Microscopy Image Storage</summary>
+        public static readonly DicomUID ConfocalMicroscopyImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.8", "Confocal Microscopy Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Keratometry Measurements Storage</summary>
-        public static readonly DicomUID KeratometryMeasurementsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.78.3", "Keratometry Measurements Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Confocal Microscopy Tiled Pyramidal Image Storage</summary>
+        public static readonly DicomUID ConfocalMicroscopyTiledPyramidalImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.77.1.9", "Confocal Microscopy Tiled Pyramidal Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Subjective Refraction Measurements Storage</summary>
-        public static readonly DicomUID SubjectiveRefractionMeasurementsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.78.4", "Subjective Refraction Measurements Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Lensometry Measurements Storage</summary>
+        public static readonly DicomUID LensometryMeasurementsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.78.1", "Lensometry Measurements Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Visual Acuity Measurements Storage</summary>
-        public static readonly DicomUID VisualAcuityMeasurementsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.78.5", "Visual Acuity Measurements Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Autorefraction Measurements Storage</summary>
+        public static readonly DicomUID AutorefractionMeasurementsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.78.2", "Autorefraction Measurements Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Spectacle Prescription Report Storage</summary>
-        public static readonly DicomUID SpectaclePrescriptionReportStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.78.6", "Spectacle Prescription Report Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Keratometry Measurements Storage</summary>
+        public static readonly DicomUID KeratometryMeasurementsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.78.3", "Keratometry Measurements Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Ophthalmic Axial Measurements Storage</summary>
-        public static readonly DicomUID OphthalmicAxialMeasurementsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.78.7", "Ophthalmic Axial Measurements Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Subjective Refraction Measurements Storage</summary>
+        public static readonly DicomUID SubjectiveRefractionMeasurementsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.78.4", "Subjective Refraction Measurements Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Intraocular Lens Calculations Storage</summary>
-        public static readonly DicomUID IntraocularLensCalculationsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.78.8", "Intraocular Lens Calculations Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Visual Acuity Measurements Storage</summary>
+        public static readonly DicomUID VisualAcuityMeasurementsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.78.5", "Visual Acuity Measurements Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Macular Grid Thickness and Volume Report Storage</summary>
-        public static readonly DicomUID MacularGridThicknessAndVolumeReportStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.79.1", "Macular Grid Thickness and Volume Report Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Spectacle Prescription Report Storage</summary>
+        public static readonly DicomUID SpectaclePrescriptionReportStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.78.6", "Spectacle Prescription Report Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Ophthalmic Visual Field Static Perimetry Measurements Storage</summary>
-        public static readonly DicomUID OphthalmicVisualFieldStaticPerimetryMeasurementsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.80.1", "Ophthalmic Visual Field Static Perimetry Measurements Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Ophthalmic Axial Measurements Storage</summary>
+        public static readonly DicomUID OphthalmicAxialMeasurementsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.78.7", "Ophthalmic Axial Measurements Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Ophthalmic Thickness Map Storage</summary>
-        public static readonly DicomUID OphthalmicThicknessMapStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.81.1", "Ophthalmic Thickness Map Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Intraocular Lens Calculations Storage</summary>
+        public static readonly DicomUID IntraocularLensCalculationsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.78.8", "Intraocular Lens Calculations Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Corneal Topography Map Storage</summary>
-        public static readonly DicomUID CornealTopographyMapStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.82.1", "Corneal Topography Map Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Macular Grid Thickness and Volume Report Storage</summary>
+        public static readonly DicomUID MacularGridThicknessAndVolumeReportStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.79.1", "Macular Grid Thickness and Volume Report Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Text SR Storage - Trial (Retired)</summary>
-        public static readonly DicomUID TextSRStorageTrialRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.88.1", "Text SR Storage - Trial (Retired)", DicomUidType.SOPClass, true);
+        ///<summary>Storage SOP Class: Ophthalmic Visual Field Static Perimetry Measurements Storage</summary>
+        public static readonly DicomUID OphthalmicVisualFieldStaticPerimetryMeasurementsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.80.1", "Ophthalmic Visual Field Static Perimetry Measurements Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Audio SR Storage - Trial (Retired)</summary>
-        public static readonly DicomUID AudioSRStorageTrialRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.88.2", "Audio SR Storage - Trial (Retired)", DicomUidType.SOPClass, true);
+        ///<summary>Image Storage SOP Class: Ophthalmic Thickness Map Storage</summary>
+        public static readonly DicomUID OphthalmicThicknessMapStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.81.1", "Ophthalmic Thickness Map Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Detail SR Storage - Trial (Retired)</summary>
-        public static readonly DicomUID DetailSRStorageTrialRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.88.3", "Detail SR Storage - Trial (Retired)", DicomUidType.SOPClass, true);
+        ///<summary>Image Storage SOP Class: Corneal Topography Map Storage</summary>
+        public static readonly DicomUID CornealTopographyMapStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.82.1", "Corneal Topography Map Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Comprehensive SR Storage - Trial (Retired)</summary>
-        public static readonly DicomUID ComprehensiveSRStorageTrialRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.88.4", "Comprehensive SR Storage - Trial (Retired)", DicomUidType.SOPClass, true);
+        ///<summary>Storage SOP Class: Text SR Storage - Trial (Retired)</summary>
+        public static readonly DicomUID TextSRStorageTrialRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.88.1", "Text SR Storage - Trial (Retired)", DicomUidType.StorageSOPClass, true);
 
-        ///<summary>SOP Class: Basic Text SR Storage</summary>
-        public static readonly DicomUID BasicTextSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.11", "Basic Text SR Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Audio SR Storage - Trial (Retired)</summary>
+        public static readonly DicomUID AudioSRStorageTrialRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.88.2", "Audio SR Storage - Trial (Retired)", DicomUidType.StorageSOPClass, true);
 
-        ///<summary>SOP Class: Enhanced SR Storage</summary>
-        public static readonly DicomUID EnhancedSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.22", "Enhanced SR Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Detail SR Storage - Trial (Retired)</summary>
+        public static readonly DicomUID DetailSRStorageTrialRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.88.3", "Detail SR Storage - Trial (Retired)", DicomUidType.StorageSOPClass, true);
 
-        ///<summary>SOP Class: Comprehensive SR Storage</summary>
-        public static readonly DicomUID ComprehensiveSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.33", "Comprehensive SR Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Comprehensive SR Storage - Trial (Retired)</summary>
+        public static readonly DicomUID ComprehensiveSRStorageTrialRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.88.4", "Comprehensive SR Storage - Trial (Retired)", DicomUidType.StorageSOPClass, true);
 
-        ///<summary>SOP Class: Comprehensive 3D SR Storage</summary>
-        public static readonly DicomUID Comprehensive3DSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.34", "Comprehensive 3D SR Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Basic Text SR Storage</summary>
+        public static readonly DicomUID BasicTextSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.11", "Basic Text SR Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Extensible SR Storage</summary>
-        public static readonly DicomUID ExtensibleSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.35", "Extensible SR Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Enhanced SR Storage</summary>
+        public static readonly DicomUID EnhancedSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.22", "Enhanced SR Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Procedure Log Storage</summary>
-        public static readonly DicomUID ProcedureLogStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.40", "Procedure Log Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Comprehensive SR Storage</summary>
+        public static readonly DicomUID ComprehensiveSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.33", "Comprehensive SR Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Mammography CAD SR Storage</summary>
-        public static readonly DicomUID MammographyCADSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.50", "Mammography CAD SR Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Comprehensive 3D SR Storage</summary>
+        public static readonly DicomUID Comprehensive3DSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.34", "Comprehensive 3D SR Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Key Object Selection Document Storage</summary>
-        public static readonly DicomUID KeyObjectSelectionDocumentStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.59", "Key Object Selection Document Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Extensible SR Storage</summary>
+        public static readonly DicomUID ExtensibleSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.35", "Extensible SR Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Chest CAD SR Storage</summary>
-        public static readonly DicomUID ChestCADSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.65", "Chest CAD SR Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Procedure Log Storage</summary>
+        public static readonly DicomUID ProcedureLogStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.40", "Procedure Log Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: X-Ray Radiation Dose SR Storage</summary>
-        public static readonly DicomUID XRayRadiationDoseSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.67", "X-Ray Radiation Dose SR Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Mammography CAD SR Storage</summary>
+        public static readonly DicomUID MammographyCADSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.50", "Mammography CAD SR Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Radiopharmaceutical Radiation Dose SR Storage</summary>
-        public static readonly DicomUID RadiopharmaceuticalRadiationDoseSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.68", "Radiopharmaceutical Radiation Dose SR Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Key Object Selection Document Storage</summary>
+        public static readonly DicomUID KeyObjectSelectionDocumentStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.59", "Key Object Selection Document Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Colon CAD SR Storage</summary>
-        public static readonly DicomUID ColonCADSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.69", "Colon CAD SR Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Chest CAD SR Storage</summary>
+        public static readonly DicomUID ChestCADSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.65", "Chest CAD SR Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Implantation Plan SR Storage</summary>
-        public static readonly DicomUID ImplantationPlanSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.70", "Implantation Plan SR Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: X-Ray Radiation Dose SR Storage</summary>
+        public static readonly DicomUID XRayRadiationDoseSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.67", "X-Ray Radiation Dose SR Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Acquisition Context SR Storage</summary>
-        public static readonly DicomUID AcquisitionContextSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.71", "Acquisition Context SR Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Radiopharmaceutical Radiation Dose SR Storage</summary>
+        public static readonly DicomUID RadiopharmaceuticalRadiationDoseSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.68", "Radiopharmaceutical Radiation Dose SR Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Simplified Adult Echo SR Storage</summary>
-        public static readonly DicomUID SimplifiedAdultEchoSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.72", "Simplified Adult Echo SR Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Colon CAD SR Storage</summary>
+        public static readonly DicomUID ColonCADSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.69", "Colon CAD SR Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Patient Radiation Dose SR Storage</summary>
-        public static readonly DicomUID PatientRadiationDoseSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.73", "Patient Radiation Dose SR Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Implantation Plan SR Storage</summary>
+        public static readonly DicomUID ImplantationPlanSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.70", "Implantation Plan SR Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Planned Imaging Agent Administration SR Storage</summary>
-        public static readonly DicomUID PlannedImagingAgentAdministrationSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.74", "Planned Imaging Agent Administration SR Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Acquisition Context SR Storage</summary>
+        public static readonly DicomUID AcquisitionContextSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.71", "Acquisition Context SR Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Performed Imaging Agent Administration SR Storage</summary>
-        public static readonly DicomUID PerformedImagingAgentAdministrationSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.75", "Performed Imaging Agent Administration SR Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Simplified Adult Echo SR Storage</summary>
+        public static readonly DicomUID SimplifiedAdultEchoSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.72", "Simplified Adult Echo SR Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Enhanced X-Ray Radiation Dose SR Storage</summary>
-        public static readonly DicomUID EnhancedXRayRadiationDoseSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.76", "Enhanced X-Ray Radiation Dose SR Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Patient Radiation Dose SR Storage</summary>
+        public static readonly DicomUID PatientRadiationDoseSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.73", "Patient Radiation Dose SR Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Waveform Annotation SR Storage</summary>
-        public static readonly DicomUID WaveformAnnotationSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.77", "Waveform Annotation SR Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Planned Imaging Agent Administration SR Storage</summary>
+        public static readonly DicomUID PlannedImagingAgentAdministrationSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.74", "Planned Imaging Agent Administration SR Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Content Assessment Results Storage</summary>
-        public static readonly DicomUID ContentAssessmentResultsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.90.1", "Content Assessment Results Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Performed Imaging Agent Administration SR Storage</summary>
+        public static readonly DicomUID PerformedImagingAgentAdministrationSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.75", "Performed Imaging Agent Administration SR Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Microscopy Bulk Simple Annotations Storage</summary>
-        public static readonly DicomUID MicroscopyBulkSimpleAnnotationsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.91.1", "Microscopy Bulk Simple Annotations Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Enhanced X-Ray Radiation Dose SR Storage</summary>
+        public static readonly DicomUID EnhancedXRayRadiationDoseSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.76", "Enhanced X-Ray Radiation Dose SR Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Encapsulated PDF Storage</summary>
-        public static readonly DicomUID EncapsulatedPDFStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.104.1", "Encapsulated PDF Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Waveform Annotation SR Storage</summary>
+        public static readonly DicomUID WaveformAnnotationSRStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.88.77", "Waveform Annotation SR Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Encapsulated CDA Storage</summary>
-        public static readonly DicomUID EncapsulatedCDAStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.104.2", "Encapsulated CDA Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Content Assessment Results Storage</summary>
+        public static readonly DicomUID ContentAssessmentResultsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.90.1", "Content Assessment Results Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Encapsulated STL Storage</summary>
-        public static readonly DicomUID EncapsulatedSTLStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.104.3", "Encapsulated STL Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Microscopy Bulk Simple Annotations Storage</summary>
+        public static readonly DicomUID MicroscopyBulkSimpleAnnotationsStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.91.1", "Microscopy Bulk Simple Annotations Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Encapsulated OBJ Storage</summary>
-        public static readonly DicomUID EncapsulatedOBJStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.104.4", "Encapsulated OBJ Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Encapsulated PDF Storage</summary>
+        public static readonly DicomUID EncapsulatedPDFStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.104.1", "Encapsulated PDF Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Encapsulated MTL Storage</summary>
-        public static readonly DicomUID EncapsulatedMTLStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.104.5", "Encapsulated MTL Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Encapsulated CDA Storage</summary>
+        public static readonly DicomUID EncapsulatedCDAStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.104.2", "Encapsulated CDA Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Positron Emission Tomography Image Storage</summary>
-        public static readonly DicomUID PositronEmissionTomographyImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.128", "Positron Emission Tomography Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Encapsulated STL Storage</summary>
+        public static readonly DicomUID EncapsulatedSTLStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.104.3", "Encapsulated STL Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Legacy Converted Enhanced PET Image Storage</summary>
-        public static readonly DicomUID LegacyConvertedEnhancedPETImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.128.1", "Legacy Converted Enhanced PET Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Encapsulated OBJ Storage</summary>
+        public static readonly DicomUID EncapsulatedOBJStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.104.4", "Encapsulated OBJ Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Standalone PET Curve Storage (Retired)</summary>
-        public static readonly DicomUID StandalonePETCurveStorageRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.129", "Standalone PET Curve Storage (Retired)", DicomUidType.SOPClass, true);
+        ///<summary>Storage SOP Class: Encapsulated MTL Storage</summary>
+        public static readonly DicomUID EncapsulatedMTLStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.104.5", "Encapsulated MTL Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Enhanced PET Image Storage</summary>
-        public static readonly DicomUID EnhancedPETImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.130", "Enhanced PET Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Positron Emission Tomography Image Storage</summary>
+        public static readonly DicomUID PositronEmissionTomographyImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.128", "Positron Emission Tomography Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Basic Structured Display Storage</summary>
-        public static readonly DicomUID BasicStructuredDisplayStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.131", "Basic Structured Display Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Legacy Converted Enhanced PET Image Storage</summary>
+        public static readonly DicomUID LegacyConvertedEnhancedPETImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.128.1", "Legacy Converted Enhanced PET Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: CT Defined Procedure Protocol Storage</summary>
-        public static readonly DicomUID CTDefinedProcedureProtocolStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.200.1", "CT Defined Procedure Protocol Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Standalone PET Curve Storage (Retired)</summary>
+        public static readonly DicomUID StandalonePETCurveStorageRETIRED = new DicomUID("1.2.840.10008.5.1.4.1.1.129", "Standalone PET Curve Storage (Retired)", DicomUidType.StorageSOPClass, true);
 
-        ///<summary>SOP Class: CT Performed Procedure Protocol Storage</summary>
-        public static readonly DicomUID CTPerformedProcedureProtocolStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.200.2", "CT Performed Procedure Protocol Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Enhanced PET Image Storage</summary>
+        public static readonly DicomUID EnhancedPETImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.130", "Enhanced PET Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Protocol Approval Storage</summary>
-        public static readonly DicomUID ProtocolApprovalStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.200.3", "Protocol Approval Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Basic Structured Display Storage</summary>
+        public static readonly DicomUID BasicStructuredDisplayStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.131", "Basic Structured Display Storage", DicomUidType.StorageSOPClass, false);
+
+        ///<summary>Storage SOP Class: CT Defined Procedure Protocol Storage</summary>
+        public static readonly DicomUID CTDefinedProcedureProtocolStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.200.1", "CT Defined Procedure Protocol Storage", DicomUidType.StorageSOPClass, false);
+
+        ///<summary>Storage SOP Class: CT Performed Procedure Protocol Storage</summary>
+        public static readonly DicomUID CTPerformedProcedureProtocolStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.200.2", "CT Performed Procedure Protocol Storage", DicomUidType.StorageSOPClass, false);
+
+        ///<summary>Storage SOP Class: Protocol Approval Storage</summary>
+        public static readonly DicomUID ProtocolApprovalStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.200.3", "Protocol Approval Storage", DicomUidType.StorageSOPClass, false);
 
         ///<summary>SOP Class: Protocol Approval Information Model - FIND</summary>
         public static readonly DicomUID ProtocolApprovalInformationModelFind = new DicomUID("1.2.840.10008.5.1.4.1.1.200.4", "Protocol Approval Information Model - FIND", DicomUidType.SOPClass, false);
@@ -2857,14 +2875,14 @@ namespace FellowOakDicom
         ///<summary>SOP Class: Protocol Approval Information Model - GET</summary>
         public static readonly DicomUID ProtocolApprovalInformationModelGet = new DicomUID("1.2.840.10008.5.1.4.1.1.200.6", "Protocol Approval Information Model - GET", DicomUidType.SOPClass, false);
 
-        ///<summary>SOP Class: XA Defined Procedure Protocol Storage</summary>
-        public static readonly DicomUID XADefinedProcedureProtocolStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.200.7", "XA Defined Procedure Protocol Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: XA Defined Procedure Protocol Storage</summary>
+        public static readonly DicomUID XADefinedProcedureProtocolStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.200.7", "XA Defined Procedure Protocol Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: XA Performed Procedure Protocol Storage</summary>
-        public static readonly DicomUID XAPerformedProcedureProtocolStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.200.8", "XA Performed Procedure Protocol Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: XA Performed Procedure Protocol Storage</summary>
+        public static readonly DicomUID XAPerformedProcedureProtocolStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.200.8", "XA Performed Procedure Protocol Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Inventory Storage</summary>
-        public static readonly DicomUID InventoryStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.201.1", "Inventory Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Inventory Storage</summary>
+        public static readonly DicomUID InventoryStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.201.1", "Inventory Storage", DicomUidType.StorageSOPClass, false);
 
         ///<summary>SOP Class: Inventory - FIND</summary>
         public static readonly DicomUID InventoryFind = new DicomUID("1.2.840.10008.5.1.4.1.1.201.2", "Inventory - FIND", DicomUidType.SOPClass, false);
@@ -2884,116 +2902,116 @@ namespace FellowOakDicom
         ///<summary>Well-known SOP Instance: Storage Management SOP Instance</summary>
         public static readonly DicomUID StorageManagementInstance = new DicomUID("1.2.840.10008.5.1.4.1.1.201.1.1", "Storage Management SOP Instance", DicomUidType.SOPInstance, false);
 
-        ///<summary>SOP Class: RT Image Storage</summary>
-        public static readonly DicomUID RTImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.1", "RT Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: RT Image Storage</summary>
+        public static readonly DicomUID RTImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.1", "RT Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: RT Dose Storage</summary>
-        public static readonly DicomUID RTDoseStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.2", "RT Dose Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: RT Dose Storage</summary>
+        public static readonly DicomUID RTDoseStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.2", "RT Dose Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: RT Structure Set Storage</summary>
-        public static readonly DicomUID RTStructureSetStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.3", "RT Structure Set Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: RT Structure Set Storage</summary>
+        public static readonly DicomUID RTStructureSetStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.3", "RT Structure Set Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: RT Beams Treatment Record Storage</summary>
-        public static readonly DicomUID RTBeamsTreatmentRecordStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.4", "RT Beams Treatment Record Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: RT Beams Treatment Record Storage</summary>
+        public static readonly DicomUID RTBeamsTreatmentRecordStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.4", "RT Beams Treatment Record Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: RT Plan Storage</summary>
-        public static readonly DicomUID RTPlanStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.5", "RT Plan Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: RT Plan Storage</summary>
+        public static readonly DicomUID RTPlanStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.5", "RT Plan Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: RT Brachy Treatment Record Storage</summary>
-        public static readonly DicomUID RTBrachyTreatmentRecordStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.6", "RT Brachy Treatment Record Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: RT Brachy Treatment Record Storage</summary>
+        public static readonly DicomUID RTBrachyTreatmentRecordStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.6", "RT Brachy Treatment Record Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: RT Treatment Summary Record Storage</summary>
-        public static readonly DicomUID RTTreatmentSummaryRecordStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.7", "RT Treatment Summary Record Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: RT Treatment Summary Record Storage</summary>
+        public static readonly DicomUID RTTreatmentSummaryRecordStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.7", "RT Treatment Summary Record Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: RT Ion Plan Storage</summary>
-        public static readonly DicomUID RTIonPlanStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.8", "RT Ion Plan Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: RT Ion Plan Storage</summary>
+        public static readonly DicomUID RTIonPlanStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.8", "RT Ion Plan Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: RT Ion Beams Treatment Record Storage</summary>
-        public static readonly DicomUID RTIonBeamsTreatmentRecordStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.9", "RT Ion Beams Treatment Record Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: RT Ion Beams Treatment Record Storage</summary>
+        public static readonly DicomUID RTIonBeamsTreatmentRecordStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.9", "RT Ion Beams Treatment Record Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: RT Physician Intent Storage</summary>
-        public static readonly DicomUID RTPhysicianIntentStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.10", "RT Physician Intent Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: RT Physician Intent Storage</summary>
+        public static readonly DicomUID RTPhysicianIntentStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.10", "RT Physician Intent Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: RT Segment Annotation Storage</summary>
-        public static readonly DicomUID RTSegmentAnnotationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.11", "RT Segment Annotation Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: RT Segment Annotation Storage</summary>
+        public static readonly DicomUID RTSegmentAnnotationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.11", "RT Segment Annotation Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: RT Radiation Set Storage</summary>
-        public static readonly DicomUID RTRadiationSetStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.12", "RT Radiation Set Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: RT Radiation Set Storage</summary>
+        public static readonly DicomUID RTRadiationSetStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.12", "RT Radiation Set Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: C-Arm Photon-Electron Radiation Storage</summary>
-        public static readonly DicomUID CArmPhotonElectronRadiationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.13", "C-Arm Photon-Electron Radiation Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: C-Arm Photon-Electron Radiation Storage</summary>
+        public static readonly DicomUID CArmPhotonElectronRadiationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.13", "C-Arm Photon-Electron Radiation Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Tomotherapeutic Radiation Storage</summary>
-        public static readonly DicomUID TomotherapeuticRadiationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.14", "Tomotherapeutic Radiation Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Tomotherapeutic Radiation Storage</summary>
+        public static readonly DicomUID TomotherapeuticRadiationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.14", "Tomotherapeutic Radiation Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Robotic-Arm Radiation Storage</summary>
-        public static readonly DicomUID RoboticArmRadiationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.15", "Robotic-Arm Radiation Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Robotic-Arm Radiation Storage</summary>
+        public static readonly DicomUID RoboticArmRadiationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.15", "Robotic-Arm Radiation Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: RT Radiation Record Set Storage</summary>
-        public static readonly DicomUID RTRadiationRecordSetStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.16", "RT Radiation Record Set Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: RT Radiation Record Set Storage</summary>
+        public static readonly DicomUID RTRadiationRecordSetStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.16", "RT Radiation Record Set Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: RT Radiation Salvage Record Storage</summary>
-        public static readonly DicomUID RTRadiationSalvageRecordStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.17", "RT Radiation Salvage Record Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: RT Radiation Salvage Record Storage</summary>
+        public static readonly DicomUID RTRadiationSalvageRecordStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.17", "RT Radiation Salvage Record Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Tomotherapeutic Radiation Record Storage</summary>
-        public static readonly DicomUID TomotherapeuticRadiationRecordStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.18", "Tomotherapeutic Radiation Record Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Tomotherapeutic Radiation Record Storage</summary>
+        public static readonly DicomUID TomotherapeuticRadiationRecordStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.18", "Tomotherapeutic Radiation Record Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: C-Arm Photon-Electron Radiation Record Storage</summary>
-        public static readonly DicomUID CArmPhotonElectronRadiationRecordStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.19", "C-Arm Photon-Electron Radiation Record Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: C-Arm Photon-Electron Radiation Record Storage</summary>
+        public static readonly DicomUID CArmPhotonElectronRadiationRecordStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.19", "C-Arm Photon-Electron Radiation Record Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Robotic Radiation Record Storage</summary>
-        public static readonly DicomUID RoboticRadiationRecordStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.20", "Robotic Radiation Record Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Robotic Radiation Record Storage</summary>
+        public static readonly DicomUID RoboticRadiationRecordStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.20", "Robotic Radiation Record Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: RT Radiation Set Delivery Instruction Storage</summary>
-        public static readonly DicomUID RTRadiationSetDeliveryInstructionStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.21", "RT Radiation Set Delivery Instruction Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: RT Radiation Set Delivery Instruction Storage</summary>
+        public static readonly DicomUID RTRadiationSetDeliveryInstructionStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.21", "RT Radiation Set Delivery Instruction Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: RT Treatment Preparation Storage</summary>
-        public static readonly DicomUID RTTreatmentPreparationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.22", "RT Treatment Preparation Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: RT Treatment Preparation Storage</summary>
+        public static readonly DicomUID RTTreatmentPreparationStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.22", "RT Treatment Preparation Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: Enhanced RT Image Storage</summary>
-        public static readonly DicomUID EnhancedRTImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.23", "Enhanced RT Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Enhanced RT Image Storage</summary>
+        public static readonly DicomUID EnhancedRTImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.23", "Enhanced RT Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Enhanced Continuous RT Image Storage</summary>
-        public static readonly DicomUID EnhancedContinuousRTImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.24", "Enhanced Continuous RT Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Enhanced Continuous RT Image Storage</summary>
+        public static readonly DicomUID EnhancedContinuousRTImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.24", "Enhanced Continuous RT Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: RT Patient Position Acquisition Instruction Storage</summary>
-        public static readonly DicomUID RTPatientPositionAcquisitionInstructionStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.25", "RT Patient Position Acquisition Instruction Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: RT Patient Position Acquisition Instruction Storage</summary>
+        public static readonly DicomUID RTPatientPositionAcquisitionInstructionStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.481.25", "RT Patient Position Acquisition Instruction Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: DICOS CT Image Storage</summary>
-        public static readonly DicomUID DICOSCTImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.501.1", "DICOS CT Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: DICOS CT Image Storage</summary>
+        public static readonly DicomUID DICOSCTImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.501.1", "DICOS CT Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: DICOS Digital X-Ray Image Storage - For Presentation</summary>
-        public static readonly DicomUID DICOSDigitalXRayImageStorageForPresentation = new DicomUID("1.2.840.10008.5.1.4.1.1.501.2.1", "DICOS Digital X-Ray Image Storage - For Presentation", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: DICOS Digital X-Ray Image Storage - For Presentation</summary>
+        public static readonly DicomUID DICOSDigitalXRayImageStorageForPresentation = new DicomUID("1.2.840.10008.5.1.4.1.1.501.2.1", "DICOS Digital X-Ray Image Storage - For Presentation", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: DICOS Digital X-Ray Image Storage - For Processing</summary>
-        public static readonly DicomUID DICOSDigitalXRayImageStorageForProcessing = new DicomUID("1.2.840.10008.5.1.4.1.1.501.2.2", "DICOS Digital X-Ray Image Storage - For Processing", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: DICOS Digital X-Ray Image Storage - For Processing</summary>
+        public static readonly DicomUID DICOSDigitalXRayImageStorageForProcessing = new DicomUID("1.2.840.10008.5.1.4.1.1.501.2.2", "DICOS Digital X-Ray Image Storage - For Processing", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: DICOS Threat Detection Report Storage</summary>
-        public static readonly DicomUID DICOSThreatDetectionReportStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.501.3", "DICOS Threat Detection Report Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: DICOS Threat Detection Report Storage</summary>
+        public static readonly DicomUID DICOSThreatDetectionReportStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.501.3", "DICOS Threat Detection Report Storage", DicomUidType.StorageSOPClass, false);
 
-        ///<summary>SOP Class: DICOS 2D AIT Storage</summary>
-        public static readonly DicomUID DICOS2DAITStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.501.4", "DICOS 2D AIT Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: DICOS 2D AIT Storage</summary>
+        public static readonly DicomUID DICOS2DAITStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.501.4", "DICOS 2D AIT Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: DICOS 3D AIT Storage</summary>
-        public static readonly DicomUID DICOS3DAITStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.501.5", "DICOS 3D AIT Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: DICOS 3D AIT Storage</summary>
+        public static readonly DicomUID DICOS3DAITStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.501.5", "DICOS 3D AIT Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: DICOS Quadrupole Resonance (QR) Storage</summary>
-        public static readonly DicomUID DICOSQuadrupoleResonanceStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.501.6", "DICOS Quadrupole Resonance (QR) Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: DICOS Quadrupole Resonance (QR) Storage</summary>
+        public static readonly DicomUID DICOSQuadrupoleResonanceStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.501.6", "DICOS Quadrupole Resonance (QR) Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Eddy Current Image Storage</summary>
-        public static readonly DicomUID EddyCurrentImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.601.1", "Eddy Current Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Eddy Current Image Storage</summary>
+        public static readonly DicomUID EddyCurrentImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.601.1", "Eddy Current Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Eddy Current Multi-frame Image Storage</summary>
-        public static readonly DicomUID EddyCurrentMultiFrameImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.601.2", "Eddy Current Multi-frame Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Eddy Current Multi-frame Image Storage</summary>
+        public static readonly DicomUID EddyCurrentMultiFrameImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.601.2", "Eddy Current Multi-frame Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Thermography Image Storage</summary>
-        public static readonly DicomUID ThermographyImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.601.3", "Thermography Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Thermography Image Storage</summary>
+        public static readonly DicomUID ThermographyImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.601.3", "Thermography Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Thermography Multi-frame Image Storage</summary>
-        public static readonly DicomUID ThermographyMultiFrameImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.601.4", "Thermography Multi-frame Image Storage", DicomUidType.SOPClass, false);
+        ///<summary>Image Storage SOP Class: Thermography Multi-frame Image Storage</summary>
+        public static readonly DicomUID ThermographyMultiFrameImageStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.601.4", "Thermography Multi-frame Image Storage", DicomUidType.ImageStorageSOPClass, false);
 
-        ///<summary>SOP Class: Ultrasound Waveform Storage</summary>
-        public static readonly DicomUID UltrasoundWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.601.5", "Ultrasound Waveform Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Ultrasound Waveform Storage</summary>
+        public static readonly DicomUID UltrasoundWaveformStorage = new DicomUID("1.2.840.10008.5.1.4.1.1.601.5", "Ultrasound Waveform Storage", DicomUidType.StorageSOPClass, false);
 
         ///<summary>SOP Class: Patient Root Query/Retrieve Information Model - FIND</summary>
         public static readonly DicomUID PatientRootQueryRetrieveInformationModelFind = new DicomUID("1.2.840.10008.5.1.4.1.2.1.1", "Patient Root Query/Retrieve Information Model - FIND", DicomUidType.SOPClass, false);
@@ -3106,8 +3124,8 @@ namespace FellowOakDicom
         ///<summary>SOP Class: Unified Procedure Step - Query SOP Class</summary>
         public static readonly DicomUID UnifiedProcedureStepQuery = new DicomUID("1.2.840.10008.5.1.4.34.6.5", "Unified Procedure Step - Query SOP Class", DicomUidType.SOPClass, false);
 
-        ///<summary>SOP Class: RT Beams Delivery Instruction Storage</summary>
-        public static readonly DicomUID RTBeamsDeliveryInstructionStorage = new DicomUID("1.2.840.10008.5.1.4.34.7", "RT Beams Delivery Instruction Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: RT Beams Delivery Instruction Storage</summary>
+        public static readonly DicomUID RTBeamsDeliveryInstructionStorage = new DicomUID("1.2.840.10008.5.1.4.34.7", "RT Beams Delivery Instruction Storage", DicomUidType.StorageSOPClass, false);
 
         ///<summary>SOP Class: RT Conventional Machine Verification</summary>
         public static readonly DicomUID RTConventionalMachineVerification = new DicomUID("1.2.840.10008.5.1.4.34.8", "RT Conventional Machine Verification", DicomUidType.SOPClass, false);
@@ -3115,8 +3133,8 @@ namespace FellowOakDicom
         ///<summary>SOP Class: RT Ion Machine Verification</summary>
         public static readonly DicomUID RTIonMachineVerification = new DicomUID("1.2.840.10008.5.1.4.34.9", "RT Ion Machine Verification", DicomUidType.SOPClass, false);
 
-        ///<summary>SOP Class: RT Brachy Application Setup Delivery Instruction Storage</summary>
-        public static readonly DicomUID RTBrachyApplicationSetupDeliveryInstructionStorage = new DicomUID("1.2.840.10008.5.1.4.34.10", "RT Brachy Application Setup Delivery Instruction Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: RT Brachy Application Setup Delivery Instruction Storage</summary>
+        public static readonly DicomUID RTBrachyApplicationSetupDeliveryInstructionStorage = new DicomUID("1.2.840.10008.5.1.4.34.10", "RT Brachy Application Setup Delivery Instruction Storage", DicomUidType.StorageSOPClass, false);
 
         ///<summary>SOP Class: General Relevant Patient Information Query</summary>
         public static readonly DicomUID GeneralRelevantPatientInformationQuery = new DicomUID("1.2.840.10008.5.1.4.37.1", "General Relevant Patient Information Query", DicomUidType.SOPClass, false);
@@ -3127,8 +3145,8 @@ namespace FellowOakDicom
         ///<summary>SOP Class: Cardiac Relevant Patient Information Query</summary>
         public static readonly DicomUID CardiacRelevantPatientInformationQuery = new DicomUID("1.2.840.10008.5.1.4.37.3", "Cardiac Relevant Patient Information Query", DicomUidType.SOPClass, false);
 
-        ///<summary>SOP Class: Hanging Protocol Storage</summary>
-        public static readonly DicomUID HangingProtocolStorage = new DicomUID("1.2.840.10008.5.1.4.38.1", "Hanging Protocol Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Hanging Protocol Storage</summary>
+        public static readonly DicomUID HangingProtocolStorage = new DicomUID("1.2.840.10008.5.1.4.38.1", "Hanging Protocol Storage", DicomUidType.StorageSOPClass, false);
 
         ///<summary>SOP Class: Hanging Protocol Information Model - FIND</summary>
         public static readonly DicomUID HangingProtocolInformationModelFind = new DicomUID("1.2.840.10008.5.1.4.38.2", "Hanging Protocol Information Model - FIND", DicomUidType.SOPClass, false);
@@ -3139,8 +3157,8 @@ namespace FellowOakDicom
         ///<summary>SOP Class: Hanging Protocol Information Model - GET</summary>
         public static readonly DicomUID HangingProtocolInformationModelGet = new DicomUID("1.2.840.10008.5.1.4.38.4", "Hanging Protocol Information Model - GET", DicomUidType.SOPClass, false);
 
-        ///<summary>SOP Class: Color Palette Storage</summary>
-        public static readonly DicomUID ColorPaletteStorage = new DicomUID("1.2.840.10008.5.1.4.39.1", "Color Palette Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Color Palette Storage</summary>
+        public static readonly DicomUID ColorPaletteStorage = new DicomUID("1.2.840.10008.5.1.4.39.1", "Color Palette Storage", DicomUidType.StorageSOPClass, false);
 
         ///<summary>SOP Class: Color Palette Query/Retrieve Information Model - FIND</summary>
         public static readonly DicomUID ColorPaletteQueryRetrieveInformationModelFind = new DicomUID("1.2.840.10008.5.1.4.39.2", "Color Palette Query/Retrieve Information Model - FIND", DicomUidType.SOPClass, false);
@@ -3157,8 +3175,8 @@ namespace FellowOakDicom
         ///<summary>SOP Class: Substance Approval Query SOP Class</summary>
         public static readonly DicomUID SubstanceApprovalQuery = new DicomUID("1.2.840.10008.5.1.4.42", "Substance Approval Query SOP Class", DicomUidType.SOPClass, false);
 
-        ///<summary>SOP Class: Generic Implant Template Storage</summary>
-        public static readonly DicomUID GenericImplantTemplateStorage = new DicomUID("1.2.840.10008.5.1.4.43.1", "Generic Implant Template Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Generic Implant Template Storage</summary>
+        public static readonly DicomUID GenericImplantTemplateStorage = new DicomUID("1.2.840.10008.5.1.4.43.1", "Generic Implant Template Storage", DicomUidType.StorageSOPClass, false);
 
         ///<summary>SOP Class: Generic Implant Template Information Model - FIND</summary>
         public static readonly DicomUID GenericImplantTemplateInformationModelFind = new DicomUID("1.2.840.10008.5.1.4.43.2", "Generic Implant Template Information Model - FIND", DicomUidType.SOPClass, false);
@@ -3169,8 +3187,8 @@ namespace FellowOakDicom
         ///<summary>SOP Class: Generic Implant Template Information Model - GET</summary>
         public static readonly DicomUID GenericImplantTemplateInformationModelGet = new DicomUID("1.2.840.10008.5.1.4.43.4", "Generic Implant Template Information Model - GET", DicomUidType.SOPClass, false);
 
-        ///<summary>SOP Class: Implant Assembly Template Storage</summary>
-        public static readonly DicomUID ImplantAssemblyTemplateStorage = new DicomUID("1.2.840.10008.5.1.4.44.1", "Implant Assembly Template Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Implant Assembly Template Storage</summary>
+        public static readonly DicomUID ImplantAssemblyTemplateStorage = new DicomUID("1.2.840.10008.5.1.4.44.1", "Implant Assembly Template Storage", DicomUidType.StorageSOPClass, false);
 
         ///<summary>SOP Class: Implant Assembly Template Information Model - FIND</summary>
         public static readonly DicomUID ImplantAssemblyTemplateInformationModelFind = new DicomUID("1.2.840.10008.5.1.4.44.2", "Implant Assembly Template Information Model - FIND", DicomUidType.SOPClass, false);
@@ -3181,8 +3199,8 @@ namespace FellowOakDicom
         ///<summary>SOP Class: Implant Assembly Template Information Model - GET</summary>
         public static readonly DicomUID ImplantAssemblyTemplateInformationModelGet = new DicomUID("1.2.840.10008.5.1.4.44.4", "Implant Assembly Template Information Model - GET", DicomUidType.SOPClass, false);
 
-        ///<summary>SOP Class: Implant Template Group Storage</summary>
-        public static readonly DicomUID ImplantTemplateGroupStorage = new DicomUID("1.2.840.10008.5.1.4.45.1", "Implant Template Group Storage", DicomUidType.SOPClass, false);
+        ///<summary>Storage SOP Class: Implant Template Group Storage</summary>
+        public static readonly DicomUID ImplantTemplateGroupStorage = new DicomUID("1.2.840.10008.5.1.4.45.1", "Implant Template Group Storage", DicomUidType.StorageSOPClass, false);
 
         ///<summary>SOP Class: Implant Template Group Information Model - FIND</summary>
         public static readonly DicomUID ImplantTemplateGroupInformationModelFind = new DicomUID("1.2.840.10008.5.1.4.45.2", "Implant Template Group Information Model - FIND", DicomUidType.SOPClass, false);
@@ -7728,6 +7746,24 @@ namespace FellowOakDicom
 
         ///<summary>Context Group Name: Metal Artifact Reduction Algorithm Family (10036)</summary>
         public static readonly DicomUID MetalArtifactReductionAlgorithmFamily10036 = new DicomUID("1.2.840.10008.6.1.1571", "Metal Artifact Reduction Algorithm Family (10036)", DicomUidType.ContextGroupName, false);
+
+        ///<summary>Context Group Name: Image Quality Reference Parameter (10037)</summary>
+        public static readonly DicomUID ImageQualityReferenceParameter10037 = new DicomUID("1.2.840.10008.6.1.1572", "Image Quality Reference Parameter (10037)", DicomUidType.ContextGroupName, false);
+
+        ///<summary>Context Group Name: Instance Approval Assertion (9590)</summary>
+        public static readonly DicomUID InstanceApprovalAssertion9590 = new DicomUID("1.2.840.10008.6.1.1573", "Instance Approval Assertion (9590)", DicomUidType.ContextGroupName, false);
+
+        ///<summary>Context Group Name: ROI Assertion (9591)</summary>
+        public static readonly DicomUID ROIAssertion9591 = new DicomUID("1.2.840.10008.6.1.1574", "ROI Assertion (9591)", DicomUidType.ContextGroupName, false);
+
+        ///<summary>Context Group Name: RT Asserter Role (9592)</summary>
+        public static readonly DicomUID RTAsserterRole9592 = new DicomUID("1.2.840.10008.6.1.1575", "RT Asserter Role (9592)", DicomUidType.ContextGroupName, false);
+
+        ///<summary>Context Group Name: Automated Assertion Device (9593)</summary>
+        public static readonly DicomUID AutomatedAssertionDevice9593 = new DicomUID("1.2.840.10008.6.1.1576", "Automated Assertion Device (9593)", DicomUidType.ContextGroupName, false);
+
+        ///<summary>Context Group Name: Lymph Node Group (7599)</summary>
+        public static readonly DicomUID LymphNodeGroup7599 = new DicomUID("1.2.840.10008.6.1.1577", "Lymph Node Group (7599)", DicomUidType.ContextGroupName, false);
 
     }
 }

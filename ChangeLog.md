@@ -1,32 +1,35 @@
 ### 6.0.0-alpha1 (TBD)
-- Fix DicomXML writing Attribute Tag (AT) values as "(gggg,eeee)" instead of the "GGGGEEEE" form PS3.19 requires
-- Fix SkiaSharpImage.Render leaving an SKImage with a native copy of the pixels to the finalizer, and remove an unused managed copy of the pixels (#2225)
-- Fix rendering of VOI LUT Sequences with a signed input whose first mapped value is encoded as US (e.g. 0xF800 = -2048), and derive the XA/XRF window without the Modality LUT, which is not applied for display (#2218)
-- Fix rendering of YBR_PARTIAL_422, signed 8-bit and narrow-allocated grayscale, High Bit, negative rescale slope, non-increasing Modality/VOI LUT sequences and `UseVOILUT` (#2172)
 - Fix SwapByteBuffer.GetByteRange swapping bytes beyond the requested count when the output array is larger than count (#2198)
-- Bound the inflated size of a deflated dataset in DicomReader to prevent memory exhaustion from a crafted Deflated Explicit VR Little Endian file; the limit is configurable through `DicomFile.MaxInflatedDatasetLength` and defaults to 512 MiB (#2166)
-- Update fo-dicom.Imaging.ImageSharp to ImageSharp 4.1.3 and add its assembly-scoped Six Labors Community build-time license.
 - breaking change: remove obsolete classes and methods (#2124)
-- Observe per-connection RunningDicomService task exception in DicomServer to prevent UnobservedTaskException leaks on malformed PDUs (#2149)
-- Fix RawPDU.ToString throwing FormatException on .NET 8+ (Enum.TryFormat now rejects multi-character format specs like `X2`) by casting the enum to its underlying byte (#2147)
-- Add depth guard to DicomReader to prevent unbounded SQ recursion (#2114)
 - breaking change: update targetframeworks to net8, net9 and net10, netstandard2.0 is dropped
 - make fo-dicom.core AOT compilant (#2005)
 - Performance optimizations in FO-DICOM.Core
+- breaking change: types Geometry3D, Point3D, etc are replaced by generic Geometry<T>, Point3<T>etc.
+- remove IEquatable from DicomDataset, because this prevents the overloaded Equals methods from being invoked (#2119)
+- more performant logging via generated logger methods (#2130)
+- Remove weak TLS version from default implementation (#2127)
+- Add Span<byte> overloads Endian.SwapBytes(int, Span<byte>), Endian.SwapBytes2, Endian.SwapBytes4 and new Endian.SwapBytes8, and vectorize byte swapping for 2, 4 and 8 byte units (#2199)
 - use decimal in FrameGeometry instead of double to avoid rounding erors (#2085)
-- breaking change: types `Geometry3D`, `Point3D`, etc are replaced by generic `Geometry<T>`, `Point3<T>`etc.
+
+### 5.2.7 (2027-01-01)
+- Fix rendering of YBR_PARTIAL_422, signed 8-bit and narrow-allocated grayscale, High Bit, negative rescale slope, non-increasing Modality/VOI LUT sequences and `UseVOILUT` (#2172)
+- Fix rendering of non-monotonic and inverted VOI/Modality LUTs (e.g. XA DSA rendered completely white), signed VOI LUT first mapped value, VOI LUT applied while UseVOILUT is disabled, and XA/XRF window derived from the Modality LUT (#2218)
+- Update fo-dicom.Imaging.ImageSharp to ImageSharp 4.1.3 and add its assembly-scoped Six Labors Community build-time license.
+- Bound the inflated size of a deflated dataset in DicomReader to prevent memory exhaustion from a crafted Deflated Explicit VR Little Endian file; the limit is configurable through `DicomFile.MaxInflatedDatasetLength` and defaults to 512 MiB  (#2166)
+- Fix RawPDU.ToString throwing FormatException on .NET 8+ (Enum.TryFormat now rejects multi-character format specs like `X2`) by casting the enum to its underlying byte (#2146)
+- Add depth guard to DicomReader to prevent unbounded SQ recursion (#2114)
 - new encapsulated pixeldata is now always stored correctly as OB (#2117)
 - breaking change: DicomPixelData.Create(dataset, bool) is split up to DicomPixelData.CreateNew(dataset) and DicomPixelData.CreateFromDataset(dataset)
-- remove IEquatable<DicomDataset> from DicomDataset, because this prevents the overloaded Equals methods from being invoked (#2119)
 - Release resource and semaphore if creating a SCP failes (#2116)
-- more performant logging via generated logger methods (#2130)
 - DicomCodeValue now also handles LongCodeValue and UrnCodeValue correctly (#2125)
-- Remove weak TLS version from default implementation (#2127)
 - Fix `ByteBufferByteSource.GetBytes` copying too many bytes and advancing `Position` too far when a read spans more than one buffer, and reject an output buffer too small for `count` bytes at `index` before reading (#2200)
-- Add `Span<byte>` overloads `Endian.SwapBytes(int, Span<byte>)`, `Endian.SwapBytes2`, `Endian.SwapBytes4` and new `Endian.SwapBytes8`, and vectorize byte swapping for 2, 4 and 8 byte units (#2199)
 - Fix DICOM JSON serialization of empty single-valued text elements (ST, LT, UT, UR) writing "Value":[null] instead of omitting the Value member (#2162)
 - Fix EndOfStreamException when reading a DICOM file from an unseekable stream whose length is an exact multiple of the 4096 bytes (#2214)
+- Observe per-connection RunningDicomService task exception in DicomServer to prevent UnobservedTaskException leaks on malformed PDUs (#2148)
+- Fix rendering of VOI LUT Sequences with a signed input whose first mapped value is encoded as US (e.g. 0xF800 = -2048), and derive the XA/XRF window without the Modality LUT, which is not applied for display (#2218)
 - Fix `DicomUniqueIdentifier.Get<T>()` throwing IndexOutOfRangeException when no item index is given, and throw ArgumentOutOfRangeException like the other elements when the first value of an empty UI, DA, DT or TM element is requested (#2231)
+- Fix DicomXML writing Attribute Tag (AT) values as "(gggg,eeee)" instead of the "GGGGEEEE" form PS3.19 requires
+- Fix SkiaSharpImage.Render leaving an SKImage with a native copy of the pixels to the finalizer, and remove an unused managed copy of the pixels (#2225)
 
 ### 5.2.6 (2026-03-30)
 - Fix FrameGeometry initialization to handle empty position and orientation arrays (#2067)
